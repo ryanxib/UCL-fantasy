@@ -73,7 +73,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600}
  <div class="bar"><input id="q" type="search" placeholder="Search player" style="flex:1 1 160px">
   <select id="fpos"><option value="">All positions</option><option>GK</option><option>DEF</option><option>MID</option><option>FWD</option></select>
   <select id="fclub"><option value="">All clubs</option></select>
-  <select id="fmin"><option value="0">Any start chance</option><option value="0.5" selected>Start 50%+</option><option value="0.8">Start 80%+</option></select>
+  <select id="fmin"><option value="0" selected>Any minutes</option><option value="90">90+ min</option><option value="270">270+ min</option></select>
   <label class="note"><input type="checkbox" id="fsl"> Shortlist only</label><b class="note" id="slbar"></b></div>
  <div class="scroll"><table id="pt"></table></div>
  <p class="note" id="dbg"></p>
@@ -83,16 +83,16 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600}
  <div class="bar"><input id="sq" type="search" placeholder="Search player" style="flex:1 1 160px">
   <select id="spos"><option value="">All positions</option><option>GK</option><option>DEF</option><option>MID</option><option>FWD</option></select>
   <select id="sclub"><option value="">All clubs</option></select>
-  <select id="smin"><option value="0">Any start chance</option><option value="0.5" selected>Start 50%+</option><option value="0.8">Start 80%+</option></select>
+  <select id="smin"><option value="0" selected>Any minutes</option><option value="90">90+ min</option><option value="270">270+ min</option></select>
   <label class="note"><input type="checkbox" id="s90"> Per 90</label><label class="note"><input type="checkbox" id="smd"> Points by matchday</label><label class="note"><input type="checkbox" id="ssl"> Shortlist only</label></div>
  <div class="scroll"><table id="st"></table></div>
  <p class="note" id="sinfo"></p>
- <p class="note"><b>UCL season</b> = UEFA match stats for this season's league phase (matchdays played so far). <b>Pts</b> = those stats scored with the FanTeam table (display only; clean sheet and goals conceded are unknown for subs, so a little low). <b>Per 90</b> needs 180+ minutes, otherwise –. <b>xP / Start / Price</b> = this slate's projection. Domestic season stats: not loaded yet. Nothing here changes xP.</p>
+ <p class="note"><b>UCL season</b> = UEFA match stats for this season's league phase (matchdays played so far). <b>Pts</b> = those stats scored with the FanTeam table (display only; clean sheet and goals conceded are unknown for subs, so a little low). <b>Per 90</b> needs 180+ minutes, otherwise –. The list covers every club, not only this slate. Open a player in the Players tab and tap Stats → to jump here. Domestic season stats: not loaded yet. Nothing here changes xP.</p>
 </section>
 <section id="teams" hidden>
- <div class="bar"><label class="note"><input type="checkbox" id="tsl"> This slate's clubs only</label><label class="note"><input type="checkbox" id="ttot"> Totals instead of per game</label><span class="note" id="tinfo"></span></div>
+ <div class="bar"><label class="note"><input type="checkbox" id="ttot"> Totals instead of per game</label><span class="note" id="tinfo"></span></div>
  <div class="scroll"><table id="tt"></table></div>
- <p class="note"><b>This week</b> = bookmaker-implied numbers for this slate's game (xG = expected goals, CS = clean sheet chance, Win). <b>UCL season</b> = UEFA team stats, league phase so far. Box = shots inside the penalty area (on and off target). Big = big chances. Poss = average possession. <b>No xG exists in the UEFA feed</b>, so shots, shots in the box and big chances are the quality guide. Slate clubs sit at the top until you sort a column.</p>
+ <p class="note">All 36 clubs, whatever the slate. <b>UCL season</b> = UEFA team stats, league phase so far. Box = shots inside the penalty area (on and off target). Big = big chances. Poss = average possession. <b>No xG exists in the UEFA feed</b>, so shots, shots in the box and big chances are the quality guide. Click a column to sort.</p>
 </section>
 <section id="fixtures" hidden><div class="grid" id="fx"></div><p class="note">From bookmaker lines and props. Bars = expected goals. CS = clean sheet chance. Top scorers = anytime-goal chance (book mean, margin included, so a little high) for players with 50%+ start chance.</p></section>
 <section id="shortlist" hidden>
@@ -284,42 +284,40 @@ function showBuild(){const b=state.builds;if(!b||!b.lineups){$('#sheets').innerH
 $('#go').onclick=()=>{if(Object.keys(state.sl).filter(i=>$('#poolSel').value!=='core'||state.sl[i].core).length<SZ()){$('#bmsg').textContent='Shortlist (or tick Core on) at least '+SZ()+' players first.';return}if(D.meta.lock&&Date.now()>new Date(D.meta.lock).getTime()){$('#bmsg').textContent='This slate has locked.';return}$('#bmsg').textContent='Building…';setTimeout(()=>{build();$('#bmsg').textContent=''},20)};
 $('#copy').onclick=async()=>{const b=state.builds;if(!b)return;const t=b.lineups.map((l,k)=>'Entry '+(k+1)+'\n'+l.ids.map(i=>byId[i]).map(p=>p.p+' '+p.n+' ('+p.c+')'+(HC()?(p.id===l.cap?' C':p.id===l.vc?' VC':''):'')).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);$('#bmsg').textContent='Copied'}catch(e){$('#bmsg').textContent='Copy blocked by the browser'}};
 // ---- stats + teams tabs (UCL season, UEFA data; display only, not in xP)
-let ST=null,ssort={k:'xp',d:-1},tsort={k:null,d:-1},sFocus=null;
+let ST=null,ssort={k:'pts',d:-1},tsort={k:null,d:-1},sFocus=null;
 const per90=(v,m)=>m>=180?v/m*90:null;
 function sRows(){const q=$('#sq').value.toLowerCase(),po=$('#spos').value,cl=$('#sclub').value,mn=+$('#smin').value,so=$('#ssl').checked,p90=$('#s90').checked;
- return P.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!po||p.p===po)&&(!cl||p.c===cl)&&((p.ps??0)>=mn||sFocus===p.id)&&(!so||state.sl[p.id])).map(p=>{const u=ST&&ST.players[p.id]||null,r={id:p.id,n:p.n,c:p.c,p:p.p,pr:p.pr,xp:p.xp,ps:p.ps,has:!!u};
-  if(u){r.apps=u.apps;r.min=u.min;r.pts=u.pts;r.avg=u.apps?u.pts/u.apps:null;r.m=u.m||{};for(const k of ['g','a','sh','sot','tk','sv','yc','rc'])r[k]=p90&&k!=='yc'&&k!=='rc'?per90(u[k],u.min):u[k]}return r})}
-function renderStats(){const body=$('#st');if(!body)return;if(!D){body.innerHTML='';return}
+ if(!ST)return[];return ST.players.filter(u=>(!q||u.n.toLowerCase().includes(q))&&(!po||u.p===po)&&(!cl||u.c===cl)&&(u.min>=mn||sFocus===u.pid)&&(!so||(u.pid&&state.sl[u.pid]))).map(u=>{const r={id:u.pid?+u.pid:null,n:u.n,c:u.c,p:u.p,apps:u.apps,starts:u.starts,min:u.min,pts:u.pts,avg:u.apps?u.pts/u.apps:null,m:u.m||{}};
+  for(const k of ['g','a','sh','sot','tk','sv','yc','rc'])r[k]=p90&&k!=='yc'&&k!=='rc'?per90(u[k],u.min):u[k];return r})}
+function renderStats(){const body=$('#st');if(!body)return;
  if(!ST){body.innerHTML='<tbody><tr><td class="note">Stats file not loaded.</td></tr></tbody>';return}
  const smd=$('#smd').checked,mds=ST.mds||[];
- const C=[['n','Player',''],['c','Club',''],['p','Pos',''],['pr','Price','n'],['xp','xP','n'],['ps','Start','n'],['apps','Apps','n'],['min','Min','n'],['pts','Pts','n'],['avg','Avg','n'],['g','G','n'],['a','A','n'],['sh','Sh','n'],['sot','SoT','n'],['tk','Tk','n'],['sv','Sv','n'],['yc','YC','n'],['rc','RC','n']];
+ const C=[['n','Player',''],['c','Club',''],['p','Pos',''],['apps','Apps','n'],['starts','St','n'],['min','Min','n'],['pts','Pts','n'],['avg','Avg','n'],['g','G','n'],['a','A','n'],['sh','Sh','n'],['sot','SoT','n'],['tk','Tk','n'],['sv','Sv','n'],['yc','YC','n'],['rc','RC','n']];
  if(smd)mds.forEach(k=>C.push(['md_'+k,k.replace('MD','M'),'n']));
- const R=sRows();R.forEach(r=>{if(r.m)for(const k of mds)r['md_'+k]=r.m[k]??null});
+ const R=sRows();R.forEach(r=>{for(const k of mds)r['md_'+k]=r.m[k]??null});
  const k=ssort.k;R.sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(x>y?1:x<y?-1:0)*ssort.d});
- const p90=$('#s90').checked,fm=(k,v)=>v==null?'–':(k==='n'||k==='c'||k==='p')?esc(v):k==='pr'?f(v):k==='ps'?pc(v):(k==='xp'||k==='avg')?f(v,2):(k==='pts'||k.startsWith('md_'))?f(v):(p90&&['g','a','sh','sot','tk','sv'].includes(k))?f(v,2):String(Math.round(v*100)/100);
+ const p90=$('#s90').checked,fm=(k,v)=>v==null?'–':(k==='n'||k==='c'||k==='p')?esc(v):k==='avg'?f(v,2):(k==='pts'||k.startsWith('md_'))?f(v):(p90&&['g','a','sh','sot','tk','sv'].includes(k))?f(v,2):String(Math.round(v*100)/100);
  const g=(n,c)=>`<th colspan="${c}" style="text-align:center;color:var(--ink);cursor:default">${n}</th>`;
- let t='<thead><tr>'+g('',3)+g('This week',3)+g('UCL season (UEFA stats)'+(p90?' · per 90':''),C.length-6)+'</tr><tr>'+C.map(c=>`<th class="${c[2]}" data-k="${c[0]}">${c[1]}${ssort.k===c[0]?(ssort.d<0?' ▾':' ▴'):''}</th>`).join('')+'</tr></thead><tbody>';
- for(const r of R.slice(0,300))t+=`<tr class="pl" data-id="${r.id}" ${sFocus===r.id?'style="background:var(--chip);outline:2px solid var(--gold)"':''}>`+C.map(c=>`<td class="${c[2]}">${c[0]==='n'?(state.sl[r.id]?'★ ':'')+esc(r.n)+(r.has?'':' <span class="tag" title="No UCL appearance yet or not linked">–</span>'):fm(c[0],r[c[0]])}</td>`).join('')+'</tr>';
+ let t='<thead><tr>'+g('',3)+g('UCL season (UEFA stats)'+(p90?' · per 90':''),C.length-3)+'</tr><tr>'+C.map(c=>`<th class="${c[2]}" data-k="${c[0]}">${c[1]}${ssort.k===c[0]?(ssort.d<0?' ▾':' ▴'):''}</th>`).join('')+'</tr></thead><tbody>';
+ for(const r of R.slice(0,800))t+=`<tr class="pl" ${sFocus!=null&&sFocus===r.id?'data-focus="1" style="background:var(--chip);outline:2px solid var(--gold)"':''}>`+C.map(c=>`<td class="${c[2]}">${c[0]==='n'?(r.id&&state.sl[r.id]?'★ ':'')+esc(r.n):fm(c[0],r[c[0]])}</td>`).join('')+'</tr>';
  body.innerHTML=t+'</tbody>';
- $('#sinfo').textContent=R.length+' players · '+R.filter(r=>r.has).length+' with UCL minutes · UEFA stats '+(ST.mds||[]).join(', ')+' · built '+ST.built_utc;
- const fr=sFocus&&body.querySelector('tr[data-id="'+sFocus+'"]');if(fr){fr.scrollIntoView({block:'center'});sFocus=null}}
-function goStats(id){sFocus=id;$('#sq').value='';$('#spos').value='';$('#sclub').value='';$('#ssl').checked=false;tab('stats')}
+ $('#sinfo').textContent=R.length+' of '+ST.players.length+' players with UCL minutes'+""+' · UEFA stats '+(ST.mds||[]).join(', ')+' · built '+ST.built_utc;
+ const fr=body.querySelector('tr[data-focus]');if(fr){fr.scrollIntoView({block:'center'});sFocus=null}}
+function goStats(id){sFocus=id;$('#sq').value='';$('#spos').value='';$('#sclub').value='';$('#smin').value='0';$('#ssl').checked=false;tab('stats')}
 ['#sq','#spos','#sclub','#smin','#s90','#smd','#ssl'].forEach(s=>$(s).addEventListener('input',renderStats));
 $('#st').onclick=e=>{const th=e.target.closest('th');if(th&&th.dataset.k){ssort={k:th.dataset.k,d:ssort.k===th.dataset.k?-ssort.d:-1};renderStats()}};
 function renderTeams(){const body=$('#tt');if(!ST){body.innerHTML='<tbody><tr><td class="note">Stats file not loaded.</td></tr></tbody>';return}
- const fx={};if(D)(D.fixtures||[]).forEach(g=>{fx[g.h]={o:g.a,x:g.xgh,xa:g.xga,cs:g.csh,w:g.ph,home:1};fx[g.a]={o:g.h,x:g.xga,xa:g.xgh,cs:g.csa,w:g.pa,home:0}});
- const tot=$('#ttot').checked,so=$('#tsl').checked,pg=(v,n)=>tot?v:(n?v/n:null);
- let R=ST.teams.map(t=>{const w=fx[t.code]||null,n=t.p;return{club:t.club,code:t.code,slate:!!w,opp:w?(w.home?'v ':'@ ')+w.o:'',x:w?w.x:null,xa:w?w.xa:null,cs:w?w.cs:null,win:w?w.w:null,p:n,wdl:t.w+'-'+t.d+'-'+t.l,pts:t.pts,gf:t.gf,ga:t.ga,gd:t.gf-t.ga,gfg:pg(t.gf,n),gag:pg(t.ga,n),sh:pg(t.sh,n),sot:pg(t.sot,n),box:pg(t.box,n),big:pg(t.big,n),sha:pg(t.sha,n),sota:pg(t.sota,n),cs_s:t.cs,cor:pg(t.cor,n),poss:t.poss,yc:pg(t.yc,n)}});
- if(so)R=R.filter(r=>r.slate);
- const k=tsort.k;R.sort((a,b)=>{if(!k){if(a.slate!==b.slate)return a.slate?-1:1;return b.pts-a.pts||b.gd-a.gd}const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(x>y?1:x<y?-1:0)*tsort.d});
- const d1=v=>v==null?'–':tot?String(Math.round(v)):f(v,1),C=[['club','Club',''],['opp','Opp',''],['x','xG','n'],['xa','xGA','n'],['cs','CS%','n'],['win','Win%','n'],['p','P','n'],['wdl','W-D-L',''],['pts','Pts','n'],['gf','GF','n'],['ga','GA','n'],['gd','GD','n'],['sh','Sh','n'],['sot','SoT','n'],['box','Box','n'],['big','Big','n'],['sha','Sh vs','n'],['sota','SoT vs','n'],['cs_s','CS','n'],['cor','Cor','n'],['poss','Poss%','n'],['yc','YC','n']];
- const fm=(c,v,r)=>c==='club'?(r.slate?'<b>'+esc(v)+'</b>':esc(v)):c==='opp'?esc(v):v==null?'–':c==='x'||c==='xa'?f(v,2):c==='cs'||c==='win'?pc(v):c==='wdl'?v:['sh','sot','box','big','sha','sota','cor','yc'].includes(c)?d1(v):c==='poss'?f(v,0):String(v);
- const g=(n,c)=>`<th colspan="${c}" style="text-align:center;color:var(--ink);cursor:default">${n}</th>`;
- let t='<thead><tr>'+g('',1)+g('This week (bookmakers)',5)+g('UCL season (UEFA stats)'+(tot?' · totals':' · per game'),C.length-6)+'</tr><tr>'+C.map(c=>`<th class="${c[2]}" data-k="${c[0]}">${c[1]}${tsort.k===c[0]?(tsort.d<0?' ▾':' ▴'):''}</th>`).join('')+'</tr></thead><tbody>';
- for(const r of R)t+=`<tr ${r.slate?'style="background:var(--chip)"':''}>`+C.map(c=>`<td class="${c[2]}">${fm(c[0],r[c[0]],r)}</td>`).join('')+'</tr>';
+ const tot=$('#ttot').checked,pg=(v,n)=>tot?v:(n?v/n:null);
+ const R=ST.teams.map(t=>{const n=t.p;return{club:t.club,p:n,wdl:t.w+'-'+t.d+'-'+t.l,pts:t.pts,gf:t.gf,ga:t.ga,gd:t.gf-t.ga,sh:pg(t.sh,n),sot:pg(t.sot,n),box:pg(t.box,n),big:pg(t.big,n),sha:pg(t.sha,n),sota:pg(t.sota,n),cs_s:t.cs,cor:pg(t.cor,n),poss:t.poss,yc:pg(t.yc,n)}});
+ const k=tsort.k||'pts';R.sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;const c=(x>y?1:x<y?-1:0)*(tsort.k?tsort.d:-1);return c||b.pts-a.pts||b.gd-a.gd});
+ const d1=v=>v==null?'–':tot?String(Math.round(v)):f(v,1),C=[['club','Club',''],['p','P','n'],['wdl','W-D-L',''],['pts','Pts','n'],['gf','GF','n'],['ga','GA','n'],['gd','GD','n'],['sh','Sh','n'],['sot','SoT','n'],['box','Box','n'],['big','Big','n'],['sha','Sh vs','n'],['sota','SoT vs','n'],['cs_s','CS','n'],['cor','Cor','n'],['poss','Poss%','n'],['yc','YC','n']];
+ const fm=(c,v)=>c==='club'?esc(v):v==null?'–':c==='wdl'?v:['sh','sot','box','big','sha','sota','cor','yc'].includes(c)?d1(v):c==='poss'?f(v,0):String(v);
+ const kk=tsort.k||'pts',sd=tsort.k?tsort.d:-1;
+ let t='<thead><tr>'+C.map(c=>`<th class="${c[2]}" data-k="${c[0]}">${c[1]}${kk===c[0]?(sd<0?' ▾':' ▴'):''}</th>`).join('')+'</tr></thead><tbody>';
+ for(const r of R)t+='<tr>'+C.map(c=>`<td class="${c[2]}">${fm(c[0],r[c[0]])}</td>`).join('')+'</tr>';
  body.innerHTML=t+'</tbody>';$('#tinfo').textContent=R.length+' clubs · UEFA stats '+(ST.mds||[]).join(', ')+' · built '+ST.built_utc}
 $('#tt').onclick=e=>{const th=e.target.closest('th');if(th&&th.dataset.k){tsort={k:th.dataset.k,d:tsort.k===th.dataset.k?-tsort.d:-1};renderTeams()}};
-['#tsl','#ttot'].forEach(s=>$(s).addEventListener('input',renderTeams));
+['#ttot'].forEach(s=>$(s).addEventListener('input',renderTeams));
 // ---- load: manifest -> matchday -> slate
 let MAN=null;const DEFS={};
 function applyCfg(){for(const k of CFG)if(state.cfg&&state.cfg[k]!=null)$('#'+k).value=state.cfg[k]}
@@ -344,7 +342,7 @@ async function loadSlate(id){
  ['capMax','capPool','defMode','pairL','pairN','gdMax','stkDef','ddP','ddS','prB'].forEach(k=>hide(k,early));
  const lk=new Date(m.lock);
  $('#sub').textContent=`${m.name} · ${SZ()} players · Budget ${m.budget}M · max ${m.max_club} per club${m.captains?' · captain '+m.captains+'x':' · no captain'} · lock ${lk.toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${m.frozen?'FROZEN projection':'projection NOT frozen (pre-XI until refreshed)'} · data ${m.built_utc} · props ${m.props_utc}`+(Date.now()>lk.getTime()?' · LOCKED':'');
- $('#fclub').innerHTML='<option value="">All clubs</option>';$('#sclub').innerHTML='<option value="">All clubs</option>';[...new Set(P.map(p=>p.c))].sort().forEach(c=>{$('#fclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`);$('#sclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`)});
+ $('#fclub').innerHTML='<option value="">All clubs</option>';[...new Set(P.map(p=>p.c))].sort().forEach(c=>$('#fclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
  $('#addl').innerHTML=P.slice().sort((a,b)=>b.xp-a.xp).map(p=>`<option value="${esc(p.n+' · '+p.c+' '+p.p)}">`).join('');
  const old=$('#notes');if(old)old.remove();const el=document.createElement('p');el.id='notes';el.className='note';el.innerHTML=(m.notes||[]).map(esc).join('<br>');$('#players').appendChild(el);
  all();renderStats();renderTeams();$('#save').textContent='Saved on this device';
@@ -354,7 +352,7 @@ function fillSlates(rnd){const md=MAN.matchdays.find(d=>String(d.round)===String
  $('#slSel').innerHTML=md.slates.map(s=>`<option value="${s.id}">${esc(s.name)}${s.kind==='early'?' (6 players)':''}${s.status==='ready'?'':' · no projection yet'}</option>`).join('');return md}
 (async()=>{CFG.forEach(k=>DEFS[k]=$('#'+k).value);
  try{const r=await fetch('data.json');MAN=await r.json()}catch(e){$('#sub').textContent='Could not load the data file.';return}
- try{const r=await fetch('stats.json');ST=await r.json()}catch(e){ST=null}
+ try{const r=await fetch('stats.json');ST=await r.json();$('#sclub').innerHTML='<option value="">All clubs</option>'+ST.teams.map(t=>t.club).sort().map(c=>`<option>${esc(c)}</option>`).join('')}catch(e){ST=null}
  $('#mdSel').innerHTML=MAN.matchdays.map(d=>`<option value="${d.round}">${esc(d.label)}</option>`).join('');
  let want=null;try{want=localStorage.getItem('ucl_slate')}catch(e){}
  const hit=MAN.matchdays.find(d=>d.slates.some(s=>String(s.id)===String(want)));

@@ -185,3 +185,9 @@
   `ucl_probe.yml` workflow (it would commit raw prices; not needed once stage 1 lands).
 - Credits left on the shared Odds API key at end of the probe: 18660 (24 Nov 04:40 UTC).
 - METHOD.md scoring copied from `epl.dfs` METHOD.md and marked TBC for UCL.
+
+## 2026-12-08 - Stats and Teams tabs now cover all clubs, not the slate
+- Ryan's request: Stats and Teams tabs show everything, independent of slate; Players tab links into Stats.
+- `scripts/make_planner_stats.py`: stats.json `players` is now a list of every UEFA player with minutes (785; 766 linked to a FanTeam id, field `pid`), with name, club, position.
+- `planner/index.html`: Stats tab lists all players (club filter = all 36 clubs, minutes filter, per 90, points by matchday, shortlist-only still works via pid); removed This-week columns. Teams tab lists all 36 clubs, no slate pinning, no bookmaker columns, no slate filter. Players tab 'Stats ->' link unchanged (jumps by FanTeam id).
+- Tested headless against an artifact-layout copy: no JS errors, search, MD columns, per-90, link jump OK.

@@ -23,3 +23,5 @@
 5. DEF / MID may run 0.3-0.4 high (24 Nov level check): calibrate in stage 4, not by eye.
 6. Stage 3 builder = the planner page (adapted Weekly Special), not `lineup_build.py`. PLAN.md to be updated.
 7. Raw prices policy (option A): review at stage 4. UEFA stats MD5 not pulled yet (`requests/uefa_stats.txt`).
+
+- 2026-12-08 14:xx: Stats/Teams tabs are global (all clubs/players). Refresh still needs stats.json rebuilt after each matchday.

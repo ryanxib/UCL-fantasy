@@ -2,7 +2,7 @@
 Usage: python scripts/make_planner_stats.py
 Reads: data/clean/uefa/player_match.csv, data/clean/uefa/team_match.csv, every pool in data/raw/fanteam/pool_*.csv (contests.csv),
        model/scoring.py (points scored with the confirmed FanTeam table; see make_planner_data.season for the approximations).
-Writes: planner/stats.json  {players: {fanteam_pid: {...}}, teams: [{club, code, ...}], mds, built_utc}
+Writes: planner/stats.json  {players: [{u (UEFA id), n, c (UEFA club), p, pid (FanTeam id or null), apps, ...}] for ALL UEFA players with minutes, teams: [{club, code, ...}], mds, built_utc}
 Player link: FanTeam id -> UEFA id via model/daily_proj.link_uefa (saved MD2-4 link, then surname within the mapped club).
 Team code map: the club mapping found while linking (FanTeam club code -> UEFA club name). Teams without a pool in any contest have no code."""
 import warnings; warnings.filterwarnings("ignore")
@@ -39,14 +39,18 @@ def main():
     pl = Un[Un.minutes_played_official > 0]
     g = pl.groupby("player_id").agg(apps=("md", "size"), starts=("started", "sum"), min=("minutes_played_official", "sum"), g=("goals", "sum"), a=("assists", "sum"),
                                     sh=("attempts", "sum"), sot=("attempts_on_target", "sum"), tk=("tackles", "sum"), sv=("saves", "sum"), yc=("yellow_cards", "sum"), rc=("red_cards", "sum"))
-    pts = M.season(set(link.values()))
-    players = {}
-    for pid, uid in link.items():
-        if uid not in g.index: continue
-        r = {k: (0.0 if pd.isna(v) else float(v)) for k, v in g.loc[uid].items()}
+    pts = M.season(set(Un.player_id))   # every UEFA player, not only those in a FanTeam pool
+    pid_of = {}
+    for pid, uid in link.items(): pid_of.setdefault(str(uid), str(pid))
+    meta = Un.sort_values("md").groupby("player_id").agg(n=("name", "last"), c=("club", "last"), pos=("position", "last"))
+    players = []
+    for uid, row in g.iterrows():
+        r = {k: (0.0 if pd.isna(v) else float(v)) for k, v in row.items()}
         m = pts.get(uid, {})
         r["pts"] = round(sum(m.values()), 1); r["m"] = m
-        players[str(pid)] = {k: (int(v) if isinstance(v, float) and not math.isnan(v) and v == int(v) and k != "pts" else v) for k, v in r.items()}
+        r = {k: (int(v) if isinstance(v, float) and not math.isnan(v) and v == int(v) and k != "pts" else v) for k, v in r.items()}
+        r.update(u=str(uid), n=meta.loc[uid, "n"], c=meta.loc[uid, "c"], p=S.UEFA_POS.get(meta.loc[uid, "pos"]), pid=pid_of.get(str(uid)))
+        players.append(r)
     # ---- teams
     for c in ("goals", "goals_conceded", "attempts", "attempts_on_target", "corners", "yellow_cards", "red_cards", "ball_possession", "big_chance",
               "attempts_on_target_inside_penalty_area", "attempts_off_target_inside_penalty_area"):
