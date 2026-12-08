@@ -80,6 +80,11 @@
    "rank": null,
    "payout": 0,
    "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
   }
  ],
  "tournament": {
@@ -160,7 +165,7 @@
   "captains": 0,
   "transferPenalty": 4,
   "passwordProtected": false,
-  "fantasyTeamsCount": "16",
+  "fantasyTeamsCount": "17",
   "prizePoolAmount": "575.00",
   "status": "waiting"
  },
@@ -341,11 +346,11 @@
    "tournamentId": 1183262,
    "whiteLabelId": 1,
    "highlightPriority": null,
-   "clientFantasyTeamsCount": 2,
-   "clientEntrantsCount": 2
+   "clientFantasyTeamsCount": 3,
+   "clientEntrantsCount": 3
   }
  ],
- "total": "16",
+ "total": "17",
  "realMatches": [
   {
    "id": 4498524,

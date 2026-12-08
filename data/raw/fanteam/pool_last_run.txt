@@ -1,8 +1,8 @@
 1183194: 107 players -> data/raw/fanteam/pool_1183194_2026-12-08.csv; columns: ﻿Tournament,PlayerID,Name,FName,Club,Lineup,Position,Price
-1183194: Tuesday Early Event | buy-in 1.98 EUR | budget 67 | max/club 4 | captains None | safety net team | entries/user 10 | entrants 57 | matches 2 (FEY,SABA,VIK,VIL) | starts 2026-12-08T17:45:00.000Z
+1183194: Tuesday Early Event | buy-in 1.98 EUR | budget 67 | max/club 4 | captains None | safety net team | entries/user 10 | entrants 140 | matches 2 (FEY,SABA,VIK,VIL) | starts 2026-12-08T17:45:00.000Z
 1183227: 355 players -> data/raw/fanteam/pool_1183227_2026-12-08.csv; columns: ﻿Tournament,PlayerID,Name,FName,Club,Lineup,Position,Price
-1183227: Tuesday Main Event | buy-in 1.98 EUR | budget 115 | max/club 3 | captains 2 | safety net team | entries/user 15 | entrants 172 | matches 7 (AEK,AVL,BAR,BRU,FCB,GAL,MCI,MUN,NAP,PSG,RBL,ROM,SCP,SLA) | starts 2026-12-08T20:00:00.000Z
+1183227: Tuesday Main Event | buy-in 1.98 EUR | budget 115 | max/club 3 | captains 2 | safety net team | entries/user 15 | entrants 367 | matches 7 (AEK,AVL,BAR,BRU,FCB,GAL,MCI,MUN,NAP,PSG,RBL,ROM,SCP,SLA) | starts 2026-12-08T20:00:00.000Z
 1183262: 101 players -> data/raw/fanteam/pool_1183262_2026-12-08.csv; columns: ﻿Tournament,PlayerID,Name,FName,Club,Lineup,Position,Price
-1183262: Wednesday Early Event | buy-in 1.98 EUR | budget 62 | max/club 4 | captains None | safety net team | entries/user 10 | entrants 16 | matches 2 (BET,COM,SHK,SLV) | starts 2026-12-09T17:45:00.000Z
+1183262: Wednesday Early Event | buy-in 1.98 EUR | budget 62 | max/club 4 | captains None | safety net team | entries/user 10 | entrants 17 | matches 2 (BET,COM,SHK,SLV) | starts 2026-12-09T17:45:00.000Z
 1183295: 343 players -> data/raw/fanteam/pool_1183295_2026-12-08.csv; columns: ﻿Tournament,PlayerID,Name,FName,Club,Lineup,Position,Price
-1183295: Wednesday Main Event | buy-in 1.98 EUR | budget 110 | max/club 3 | captains 2 | safety net team | entries/user 15 | entrants 30 | matches 7 (ARS,ASK,ATM,BOD,BVB,FCP,FEN,INT,LEN,LIV,LOSC,PSV,RMA,VFB) | starts 2026-12-09T20:00:00.000Z
+1183295: Wednesday Main Event | buy-in 1.98 EUR | budget 110 | max/club 3 | captains 2 | safety net team | entries/user 15 | entrants 50 | matches 7 (ARS,ASK,ATM,BOD,BVB,FCP,FEN,INT,LEN,LIV,LOSC,PSV,RMA,VFB) | starts 2026-12-09T20:00:00.000Z

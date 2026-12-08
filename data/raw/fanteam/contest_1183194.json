@@ -180,7 +180,7 @@
   "captains": 0,
   "transferPenalty": 4,
   "passwordProtected": false,
-  "fantasyTeamsCount": "57",
+  "fantasyTeamsCount": "140",
   "prizePoolAmount": "575.00",
   "status": "waiting"
  },
@@ -361,11 +361,11 @@
    "tournamentId": 1183194,
    "whiteLabelId": 1,
    "highlightPriority": null,
-   "clientFantasyTeamsCount": 4,
-   "clientEntrantsCount": 4
+   "clientFantasyTeamsCount": 28,
+   "clientEntrantsCount": 18
   }
  ],
- "total": "57",
+ "total": "140",
  "realMatches": [
   {
    "id": 4498514,
