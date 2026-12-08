@@ -1,0 +1,6 @@
+# UEFA team stats pull 2026-12-08 09:42 UTC
+
+- 90 finished league-phase matches in MD1,MD2,MD3,MD4,MD5
+- rows: 180; stat names: 430
+- xG-like names: NONE
+- possession-like names: ['ball_possession', 'ball_possession_by_4_zone', 'ball_possession_last_15', 'change_of_possession', 'change_of_possession_by_zone', 'distance_covered_in_possession', 'distance_covered_not_in_possession', 'distance_covered_opponent_team_in_possession', 'instance_of_possession', 'instance_of_possession_by_team_in_attacking_third', 'instance_of_possession_by_team_in_defending_third', 'instance_of_possession_by_team_in_middle_third', 'instance_of_possession_by_team_in_penalty_area', 'instance_of_possession_for_team', 'instance_of_possession_passes_attempted', 'passes_per_instance_of_possession']
