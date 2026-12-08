@@ -197,3 +197,6 @@
 - `python model/daily_proj.py <id>` (not frozen) for 1183194, 1183227, 1183262, 1183295; slates regenerated; Wed slates now ready.
 - Stats tab: added 'xP wk' and 'Start' columns from the selected slate (blank if player not in it).
 - Still to do before locks: XI check (about 16:45 UTC), overrides if needed, freeze Early (lock 17:45 UTC) then Main (20:00 UTC).
+
+## 2026-12-08 19:15 UTC - props/pool refresh before Tue Main lock
+- Props --hours 3 (7 games, credits left 18973), pool re-pulled; re-projected 1183227, 1183262, 1183295 (not frozen); slates republished. Early Event 1183194 has no frozen projection (lock passed 17:45 UTC without a freeze in the repo).
