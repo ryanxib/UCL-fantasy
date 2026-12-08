@@ -1,105 +1,386 @@
 {
- "gameweeks": null,
+ "gameweeks": [
+  {
+   "id": "134851114|6",
+   "fantasyTeamId": 134851114,
+   "tournamentId": 1183194,
+   "entryId": 129247182,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 1,
+   "totalScore": 39.8,
+   "roundScore": 39.8
+  },
+  {
+   "id": "134850803|6",
+   "fantasyTeamId": 134850803,
+   "tournamentId": 1183194,
+   "entryId": 129246903,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 2,
+   "totalScore": 35.8,
+   "roundScore": 35.8
+  },
+  {
+   "id": "134851090|6",
+   "fantasyTeamId": 134851090,
+   "tournamentId": 1183194,
+   "entryId": 129247160,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 2,
+   "totalScore": 35.8,
+   "roundScore": 35.8
+  },
+  {
+   "id": "134851092|6",
+   "fantasyTeamId": 134851092,
+   "tournamentId": 1183194,
+   "entryId": 129247162,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 4,
+   "totalScore": 35.6,
+   "roundScore": 35.6
+  },
+  {
+   "id": "134851010|6",
+   "fantasyTeamId": 134851010,
+   "tournamentId": 1183194,
+   "entryId": 129247090,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 5,
+   "totalScore": 35.5,
+   "roundScore": 35.5
+  },
+  {
+   "id": "134850806|6",
+   "fantasyTeamId": 134850806,
+   "tournamentId": 1183194,
+   "entryId": 129246906,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 6,
+   "totalScore": 34,
+   "roundScore": 34
+  },
+  {
+   "id": "134851343|6",
+   "fantasyTeamId": 134851343,
+   "tournamentId": 1183194,
+   "entryId": 129247383,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 7,
+   "totalScore": 33.7,
+   "roundScore": 33.7
+  },
+  {
+   "id": "134849731|6",
+   "fantasyTeamId": 134849731,
+   "tournamentId": 1183194,
+   "entryId": 129245969,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 8,
+   "totalScore": 33.7,
+   "roundScore": 33.7
+  },
+  {
+   "id": "134850802|6",
+   "fantasyTeamId": 134850802,
+   "tournamentId": 1183194,
+   "entryId": 129246902,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 9,
+   "totalScore": 33.6,
+   "roundScore": 33.6
+  },
+  {
+   "id": "134802751|6",
+   "fantasyTeamId": 134802751,
+   "tournamentId": 1183194,
+   "entryId": 129204842,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 10,
+   "totalScore": 32.8,
+   "roundScore": 32.8
+  },
+  {
+   "id": "134850805|6",
+   "fantasyTeamId": 134850805,
+   "tournamentId": 1183194,
+   "entryId": 129246905,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 11,
+   "totalScore": 32.3,
+   "roundScore": 32.3
+  },
+  {
+   "id": "134851267|6",
+   "fantasyTeamId": 134851267,
+   "tournamentId": 1183194,
+   "entryId": 129247321,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 12,
+   "totalScore": 32.3,
+   "roundScore": 32.3
+  },
+  {
+   "id": "134850804|6",
+   "fantasyTeamId": 134850804,
+   "tournamentId": 1183194,
+   "entryId": 129246904,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 13,
+   "totalScore": 32.2,
+   "roundScore": 32.2
+  },
+  {
+   "id": "134850350|6",
+   "fantasyTeamId": 134850350,
+   "tournamentId": 1183194,
+   "entryId": 129246491,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 14,
+   "totalScore": 32.1,
+   "roundScore": 32.1
+  },
+  {
+   "id": "134851107|6",
+   "fantasyTeamId": 134851107,
+   "tournamentId": 1183194,
+   "entryId": 129247176,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 15,
+   "totalScore": 31.7,
+   "roundScore": 31.7
+  },
+  {
+   "id": "134850340|6",
+   "fantasyTeamId": 134850340,
+   "tournamentId": 1183194,
+   "entryId": 129246483,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 16,
+   "totalScore": 31.7,
+   "roundScore": 31.7
+  },
+  {
+   "id": "134850533|6",
+   "fantasyTeamId": 134850533,
+   "tournamentId": 1183194,
+   "entryId": 129246651,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 16,
+   "totalScore": 31.7,
+   "roundScore": 31.7
+  },
+  {
+   "id": "134850985|6",
+   "fantasyTeamId": 134850985,
+   "tournamentId": 1183194,
+   "entryId": 129247065,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 18,
+   "totalScore": 31.7,
+   "roundScore": 31.7
+  },
+  {
+   "id": "134849721|6",
+   "fantasyTeamId": 134849721,
+   "tournamentId": 1183194,
+   "entryId": 129245962,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 19,
+   "totalScore": 31.7,
+   "roundScore": 31.7
+  },
+  {
+   "id": "134849789|6",
+   "fantasyTeamId": 134849789,
+   "tournamentId": 1183194,
+   "entryId": 129246014,
+   "gameId": 99697,
+   "transferPenalty": 0,
+   "activePlayersCount": 6,
+   "finishedPlayersCount": 0,
+   "remainingPlayersCount": 0,
+   "totalRank": 19,
+   "totalScore": 31.7,
+   "roundScore": 31.7
+  }
+ ],
  "fantasyTeams": [
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 1,
+   "payout": 102.66,
+   "score": 39.8
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 2,
+   "payout": 59.88,
+   "score": 35.8
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 2,
+   "payout": 59.88,
+   "score": 35.8
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 4,
+   "payout": 41.06,
+   "score": 35.6
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 5,
+   "payout": 34.22,
+   "score": 35.5
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 6,
+   "payout": 29.33,
+   "score": 34
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 7,
+   "payout": 25.66,
+   "score": 33.7
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 8,
+   "payout": 22.81,
+   "score": 33.7
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 9,
+   "payout": 20.53,
+   "score": 33.6
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 10,
+   "payout": 18.66,
+   "score": 32.8
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 11,
+   "payout": 17.11,
+   "score": 32.3
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 12,
+   "payout": 15.79,
+   "score": 32.3
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 13,
+   "payout": 14.66,
+   "score": 32.2
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 14,
+   "payout": 13.68,
+   "score": 32.1
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 15,
+   "payout": 12.83,
+   "score": 31.7
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 16,
+   "payout": 11.73,
+   "score": 31.7
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 16,
+   "payout": 11.73,
+   "score": 31.7
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 18,
+   "payout": 10.8,
+   "score": 31.7
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 19,
+   "payout": 9.57,
+   "score": 31.7
   },
   {
-   "rank": null,
-   "payout": 0,
-   "score": 0
+   "rank": 19,
+   "payout": 9.57,
+   "score": 31.7
   }
  ],
  "tournament": {
@@ -180,9 +461,9 @@
   "captains": 0,
   "transferPenalty": 4,
   "passwordProtected": false,
-  "fantasyTeamsCount": "140",
-  "prizePoolAmount": "575.00",
-  "status": "waiting"
+  "fantasyTeamsCount": "396",
+  "prizePoolAmount": "784.08",
+  "status": "in_progress"
  },
  "matchCollection": {
   "id": 99697,
@@ -361,21 +642,23 @@
    "tournamentId": 1183194,
    "whiteLabelId": 1,
    "highlightPriority": null,
-   "clientFantasyTeamsCount": 28,
-   "clientEntrantsCount": 18
+   "clientFantasyTeamsCount": 224,
+   "clientEntrantsCount": 85
   }
  ],
- "total": "140",
+ "total": "396",
  "realMatches": [
   {
    "id": 4498514,
    "bout": 0,
    "score": [
-    0,
-    0
+    2,
+    2
    ],
-   "status": "pending",
+   "period": "2",
+   "status": "live",
    "details": {
+    "uid": "19873732",
     "odds": {
      "away": "10.60",
      "draw": "6.33",
@@ -384,29 +667,63 @@
      "score": 2.5,
      "under": "2.63"
     },
+    "user": "5ab2600d13ea192ddb5a379a",
+    "period": 2,
+    "scores": [
+     2,
+     2
+    ],
+    "settle": {
+     "periods": []
+    },
     "subScore": [
-     0,
-     0
+     2,
+     2
     ],
     "autoconfirm": true,
-    "lastUpdateAt": "2026-12-03T18:14:46.678Z",
-    "lastUpdateBy": "5caed137e598944611fca3dd",
+    "roundScores": [
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "lastGoalTeam": "6a91271edd0d625b1c063b29",
+    "lastUpdateAt": "2026-12-08T16:34:08.576Z",
+    "lastUpdateBy": "5ab2600d13ea192ddb5a379a",
     "expectedGoals": [
      2.45,
      0.75
     ],
+    "firstGoalTeam": "6a91271edd0d623e3a063b2d",
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "perRoundScores": [
+     [
+      2,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "teamLineupFallbacks": {
+     "6a91271edd0d623e3a063b2d": "refuted",
+     "6a91271edd0d625b1c063b29": "refuted"
+    },
     "totalScoreWithoutShootouts": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "gameweek": 6,
    "seasonId": 2026,
    "sportyId": "6a9322724aa746c680bc5039",
    "startTime": "2026-12-08T17:45:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T19:10:44.737+00:00",
    "realTeamIds": [
     124996,
     124998
@@ -416,11 +733,13 @@
    "id": 4498515,
    "bout": 0,
    "score": [
-    0,
-    0
+    2,
+    1
    ],
-   "status": "pending",
+   "period": "2",
+   "status": "live",
    "details": {
+    "uid": "19873731",
     "odds": {
      "away": "2.51",
      "draw": "4.40",
@@ -429,29 +748,55 @@
      "score": 2.5,
      "under": "2.91"
     },
+    "user": "5ab2600d13ea192ddb5a379a",
+    "period": 2,
+    "scores": [
+     2,
+     1
+    ],
+    "settle": {
+     "periods": []
+    },
     "subScore": [
-     0,
-     0
+     2,
+     1
     ],
     "autoconfirm": true,
-    "lastUpdateAt": "2026-12-03T18:18:21.526Z",
-    "lastUpdateBy": "5caed137e598944611fca3dd",
+    "roundScores": [
+     [
+      2,
+      1
+     ]
+    ],
+    "lastGoalTeam": "6a91271edd0d626899063b20",
+    "lastUpdateAt": "2026-12-08T16:37:08.046Z",
+    "lastUpdateBy": "5ab2600d13ea192ddb5a379a",
     "expectedGoals": [
      1.66,
      1.72
     ],
+    "firstGoalTeam": "6a91271edd0d627d7b063b1e",
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "perRoundScores": [
+     [
+      2,
+      1
+     ]
+    ],
+    "teamLineupFallbacks": {
+     "6a91271edd0d626899063b20": "refuted",
+     "6a91271edd0d627d7b063b1e": "refuted"
+    },
     "totalScoreWithoutShootouts": [
-     0,
-     0
+     2,
+     1
     ]
    },
    "gameweek": 6,
    "seasonId": 2026,
    "sportyId": "6a9322724aa7465429bc502a",
    "startTime": "2026-12-08T17:45:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T19:12:20.629+00:00",
    "realTeamIds": [
     124991,
     125004

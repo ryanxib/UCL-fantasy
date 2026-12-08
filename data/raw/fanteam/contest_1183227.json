@@ -182,7 +182,7 @@
   "captains": 2,
   "transferPenalty": 4,
   "passwordProtected": false,
-  "fantasyTeamsCount": "367",
+  "fantasyTeamsCount": "615",
   "prizePoolAmount": "1840.00",
   "status": "waiting"
  },
@@ -365,11 +365,11 @@
    "tournamentId": 1183227,
    "whiteLabelId": 1,
    "highlightPriority": null,
-   "clientFantasyTeamsCount": 131,
-   "clientEntrantsCount": 55
+   "clientFantasyTeamsCount": 203,
+   "clientEntrantsCount": 84
   }
  ],
- "total": "367",
+ "total": "614",
  "realMatches": [
   {
    "id": 4498520,
@@ -380,6 +380,7 @@
    ],
    "status": "pending",
    "details": {
+    "uid": "19872630",
     "odds": {
      "away": "3.66",
      "draw": "4.63",
@@ -387,6 +388,14 @@
      "over": "1.50",
      "score": 2.5,
      "under": "3.01"
+    },
+    "user": "6adf48c84cb02cb6cf56960d",
+    "scores": [
+     0,
+     0
+    ],
+    "settle": {
+     "periods": []
     },
     "subScore": [
      0,
@@ -400,7 +409,10 @@
      1.43
     ],
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "teamLineupFallbacks": {
+     "6a91271edd0d62407c063b1c": "refuted",
+     "6a91271edd0d6268a1063b24": "refuted"
+    },
     "totalScoreWithoutShootouts": [
      0,
      0
@@ -410,7 +422,7 @@
    "seasonId": 2026,
    "sportyId": "6a9322724aa746f45ebc506d",
    "startTime": "2026-12-08T20:00:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T18:50:58.248+00:00",
    "realTeamIds": [
     124999,
     124989
@@ -425,6 +437,7 @@
    ],
    "status": "pending",
    "details": {
+    "uid": "19873736",
     "odds": {
      "away": "4.12",
      "draw": "4.58",
@@ -433,19 +446,26 @@
      "score": 2.5,
      "under": "2.68"
     },
+    "user": "5ab2600d13ea192ddb5a379a",
+    "settle": {
+     "periods": []
+    },
     "subScore": [
      0,
      0
     ],
     "autoconfirm": true,
-    "lastUpdateAt": "2026-12-03T18:32:33.216Z",
-    "lastUpdateBy": "5caed137e598944611fca3dd",
+    "lastUpdateAt": "2026-12-08T18:52:18.204Z",
+    "lastUpdateBy": "5ab2600d13ea192ddb5a379a",
     "expectedGoals": [
      1.97,
      1.26
     ],
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "teamLineupFallbacks": {
+     "6a91271edd0d623f5a063b36": "refuted",
+     "6a91271edd0d62b9ea063b30": "refuted"
+    },
     "totalScoreWithoutShootouts": [
      0,
      0
@@ -455,7 +475,7 @@
    "seasonId": 2026,
    "sportyId": "6a9322724aa74652dfbc5051",
    "startTime": "2026-12-08T20:00:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T18:52:19.559+00:00",
    "realTeamIds": [
     125003,
     125015
@@ -470,6 +490,7 @@
    ],
    "status": "pending",
    "details": {
+    "uid": "19873739",
     "odds": {
      "away": "2.68",
      "draw": "4.08",
@@ -477,6 +498,14 @@
      "over": "1.76",
      "score": 2.5,
      "under": "2.31"
+    },
+    "user": "6adf48c84cb02cb6cf56960d",
+    "scores": [
+     0,
+     0
+    ],
+    "settle": {
+     "periods": []
     },
     "subScore": [
      0,
@@ -490,7 +519,10 @@
      1.47
     ],
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "teamLineupFallbacks": {
+     "6a91271edd0d625525063b26": "refuted",
+     "6a91271edd0d62f21c063b18": "refuted"
+    },
     "totalScoreWithoutShootouts": [
      0,
      0
@@ -500,7 +532,7 @@
    "seasonId": 2026,
    "sportyId": "6a9322724aa746b939bc5060",
    "startTime": "2026-12-08T20:00:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T18:51:51.796+00:00",
    "realTeamIds": [
     125001,
     124985
@@ -515,6 +547,7 @@
    ],
    "status": "pending",
    "details": {
+    "uid": "19873733",
     "odds": {
      "away": "10.99",
      "draw": "6.51",
@@ -523,19 +556,26 @@
      "score": 2.5,
      "under": "2.71"
     },
+    "user": "5ab2600d13ea192ddb5a379a",
+    "settle": {
+     "periods": []
+    },
     "subScore": [
      0,
      0
     ],
     "autoconfirm": true,
-    "lastUpdateAt": "2026-12-03T18:22:04.577Z",
-    "lastUpdateBy": "5caed137e598944611fca3dd",
+    "lastUpdateAt": "2026-12-08T18:49:43.560Z",
+    "lastUpdateBy": "5ab2600d13ea192ddb5a379a",
     "expectedGoals": [
      2.5,
      0.75
     ],
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "teamLineupFallbacks": {
+     "6a91271edd0d628383063b2c": "refuted",
+     "6a91271edd0d62ec3a063b2f": "refuted"
+    },
     "totalScoreWithoutShootouts": [
      0,
      0
@@ -545,7 +585,7 @@
    "seasonId": 2026,
    "sportyId": "6a9322724aa746d9f0bc502d",
    "startTime": "2026-12-08T20:00:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T18:49:44.834+00:00",
    "realTeamIds": [
     124993,
     124992
@@ -560,6 +600,7 @@
    ],
    "status": "pending",
    "details": {
+    "uid": "19872590",
     "odds": {
      "away": "3.71",
      "draw": "4.83",
@@ -567,6 +608,14 @@
      "over": "1.41",
      "score": 2.5,
      "under": "3.42"
+    },
+    "user": "6adf48c84cb02cb6cf56960d",
+    "scores": [
+     0,
+     0
+    ],
+    "settle": {
+     "periods": []
     },
     "subScore": [
      0,
@@ -580,7 +629,10 @@
      1.51
     ],
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "teamLineupFallbacks": {
+     "6a91271edd0d62281a063b1b": "refuted",
+     "6a91271edd0d62f265063b25": "refuted"
+    },
     "totalScoreWithoutShootouts": [
      0,
      0
@@ -590,7 +642,7 @@
    "seasonId": 2026,
    "sportyId": "6a9322724aa746fad8bc502e",
    "startTime": "2026-12-08T20:00:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T18:51:43.478+00:00",
    "realTeamIds": [
     124994,
     124988
@@ -605,6 +657,7 @@
    ],
    "status": "pending",
    "details": {
+    "uid": "19873738",
     "odds": {
      "away": "5",
      "draw": "4.48",
@@ -613,19 +666,26 @@
      "score": 2.5,
      "under": "2.43"
     },
+    "user": "5ab2600d13ea192ddb5a379a",
+    "settle": {
+     "periods": []
+    },
     "subScore": [
      0,
      0
     ],
     "autoconfirm": true,
-    "lastUpdateAt": "2026-12-03T18:39:52.216Z",
-    "lastUpdateBy": "5caed137e598944611fca3dd",
+    "lastUpdateAt": "2026-12-08T18:55:16.115Z",
+    "lastUpdateBy": "5ab2600d13ea192ddb5a379a",
     "expectedGoals": [
      2.06,
      1.1
     ],
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "teamLineupFallbacks": {
+     "6a91271edd0d622133063b16": "refuted",
+     "6a91271edd0d6275f5063b2b": "refuted"
+    },
     "totalScoreWithoutShootouts": [
      0,
      0
@@ -635,7 +695,7 @@
    "seasonId": 2026,
    "sportyId": "6a9322724aa74613c3bc5059",
    "startTime": "2026-12-08T20:00:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T18:55:17.469+00:00",
    "realTeamIds": [
     124990,
     125008
@@ -650,6 +710,7 @@
    ],
    "status": "pending",
    "details": {
+    "uid": "19872625",
     "odds": {
      "away": "1.98",
      "draw": "4.46",
@@ -657,6 +718,14 @@
      "over": "1.60",
      "score": 2.5,
      "under": "2.66"
+    },
+    "user": "6adf48c84cb02cb6cf56960d",
+    "scores": [
+     0,
+     0
+    ],
+    "settle": {
+     "periods": []
     },
     "subScore": [
      0,
@@ -670,7 +739,10 @@
      1.89
     ],
     "lineupFallback": "expected",
-    "teamLineupFallbacks": {},
+    "teamLineupFallbacks": {
+     "6a91271edd0d6239df063b27": "refuted",
+     "6a91271edd0d626f13063b1f": "refuted"
+    },
     "totalScoreWithoutShootouts": [
      0,
      0
@@ -680,7 +752,7 @@
    "seasonId": 2026,
    "sportyId": "6a9322724aa7469f8dbc5028",
    "startTime": "2026-12-08T20:00:00+00:00",
-   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "updatedAt": "2026-12-08T18:50:35.347+00:00",
    "realTeamIds": [
     125007,
     125002
