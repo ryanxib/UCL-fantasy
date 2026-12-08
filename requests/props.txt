@@ -1,2 +1,2 @@
 --hours 30
---hours 15
+--hours 15 refresh 2026-12-08T16:25Z
