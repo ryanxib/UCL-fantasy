@@ -19,9 +19,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: python scripts/probe_open_stats.py 2>&1 | tee data/ref/open_stats_last_run.txt
+      - run: python scripts/probe_espn.py 2>&1 | tee -a data/ref/open_stats_last_run.txt
       - if: always()
         run: |
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
-          git add data/ref/open_stats_probe.md data/ref/open_stats_last_run.txt
+          git add data/ref/open_stats_probe.md data/ref/open_stats_last_run.txt data/ref/espn_probe.md data/ref/espn_samples
           git commit -q -m "Open stats probe $(date -u +'%F %H:%M')Z" || exit 0
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done; exit 1
