@@ -1,84 +1,156 @@
-run 2026-12-08 06:40Z
-9 games in the next 30h; credits left 19520
+run 2026-12-08 16:21Z
+18 games in the next 30h; credits left 19337
 Feyenoord @ Viking FK  2026-12-08T17:45:00Z
-  player_goal_scorer_anytime (us,uk,eu): 7 books, 126 prices (used 3, left 19517)
-  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 333 prices (used 6, left 19511)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 180 prices (used 6, left 19505)
-  extra btts: 30 prices
-  extra team_totals: 4 prices
-  extra alternate_team_totals: 46 prices
-  extra (us,uk): 15 books (used 6, left 19499)
+  player_goal_scorer_anytime (us,uk,eu): 6 books, 106 prices (used 3, left 19334)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 336 prices (used 6, left 19328)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 181 prices (used 6, left 19322)
+  extra btts: 28 prices
+  extra team_totals: 0 prices
+  extra alternate_team_totals: 48 prices
+  extra (us,uk): 14 books (used 4, left 19318)
 Sabah FK @ Villarreal  2026-12-08T17:45:00Z
-  player_goal_scorer_anytime (us,uk,eu): 6 books, 198 prices (used 3, left 19496)
-  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 578 prices (used 6, left 19490)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 313 prices (used 6, left 19484)
+  player_goal_scorer_anytime (us,uk,eu): 6 books, 199 prices (used 3, left 19315)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 579 prices (used 6, left 19309)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 314 prices (used 6, left 19303)
+  extra btts: 28 prices
+  extra team_totals: 0 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 14 books (used 4, left 19299)
+Galatasaray @ AEK Athens  2026-12-08T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 6 books, 160 prices (used 3, left 19296)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 460 prices (used 6, left 19290)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 274 prices (used 6, left 19284)
+  extra btts: 28 prices
+  extra team_totals: 0 prices
+  extra alternate_team_totals: 42 prices
+  extra (us,uk): 14 books (used 4, left 19280)
+Sporting Lisbon @ AS Roma  2026-12-08T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 63 prices (used 3, left 19277)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 114 prices (used 6, left 19271)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 89 prices (used 6, left 19265)
+  extra btts: 30 prices
+  extra team_totals: 4 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 15 books (used 6, left 19259)
+Paris Saint Germain @ Aston Villa  2026-12-08T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 210 prices (used 3, left 19256)
+  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 759 prices (used 6, left 19250)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 384 prices (used 6, left 19244)
+  extra btts: 28 prices
+  extra team_totals: 0 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 14 books (used 4, left 19240)
+Manchester City @ Barcelona  2026-12-08T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 218 prices (used 3, left 19237)
+  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 724 prices (used 6, left 19231)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 404 prices (used 6, left 19225)
   extra btts: 28 prices
   extra team_totals: 0 prices
   extra alternate_team_totals: 46 prices
-  extra (us,uk): 14 books (used 4, left 19480)
-Galatasaray @ AEK Athens  2026-12-08T20:00:00Z
-  player_goal_scorer_anytime (us,uk,eu): 6 books, 159 prices (used 3, left 19477)
-  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 461 prices (used 6, left 19471)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 273 prices (used 6, left 19465)
-  extra btts: 28 prices
-  extra team_totals: 0 prices
-  extra alternate_team_totals: 44 prices
-  extra (us,uk): 14 books (used 4, left 19461)
-Sporting Lisbon @ AS Roma  2026-12-08T20:00:00Z
-  player_goal_scorer_anytime (us,uk,eu): 7 books, 63 prices (used 3, left 19458)
-  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 114 prices (used 6, left 19452)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 89 prices (used 6, left 19446)
-  extra btts: 30 prices
-  extra team_totals: 4 prices
-  extra alternate_team_totals: 44 prices
-  extra (us,uk): 15 books (used 6, left 19440)
-Paris Saint Germain @ Aston Villa  2026-12-08T20:00:00Z
-  player_goal_scorer_anytime (us,uk,eu): 7 books, 210 prices (used 3, left 19437)
-  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 776 prices (used 6, left 19431)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 384 prices (used 6, left 19425)
-  extra btts: 28 prices
-  extra team_totals: 0 prices
-  extra alternate_team_totals: 44 prices
-  extra (us,uk): 14 books (used 4, left 19421)
-Manchester City @ Barcelona  2026-12-08T20:00:00Z
-  player_goal_scorer_anytime (us,uk,eu): 7 books, 222 prices (used 3, left 19418)
-  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 707 prices (used 6, left 19412)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 408 prices (used 6, left 19406)
-  extra btts: 28 prices
-  extra team_totals: 0 prices
-  extra alternate_team_totals: 48 prices
-  extra (us,uk): 14 books (used 4, left 19402)
+  extra (us,uk): 14 books (used 4, left 19221)
 Slavia Praha @ Bayern Munich  2026-12-08T20:00:00Z
-  player_goal_scorer_anytime (us,uk,eu): 7 books, 205 prices (used 3, left 19399)
-  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 667 prices (used 6, left 19393)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 327 prices (used 6, left 19387)
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 204 prices (used 3, left 19218)
+  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 663 prices (used 6, left 19212)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 328 prices (used 6, left 19206)
   extra btts: 28 prices
   extra team_totals: 0 prices
-  extra alternate_team_totals: 44 prices
-  extra (us,uk): 14 books (used 4, left 19383)
+  extra alternate_team_totals: 46 prices
+  extra (us,uk): 14 books (used 4, left 19202)
 Club Brugge @ Napoli  2026-12-08T20:00:00Z
-  player_goal_scorer_anytime (us,uk,eu): 7 books, 255 prices (used 3, left 19380)
-  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 690 prices (used 6, left 19374)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 361 prices (used 6, left 19368)
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 254 prices (used 3, left 19199)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 669 prices (used 6, left 19193)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 358 prices (used 6, left 19187)
   extra btts: 30 prices
   extra team_totals: 4 prices
   extra alternate_team_totals: 48 prices
-  extra (us,uk): 15 books (used 6, left 19362)
+  extra (us,uk): 15 books (used 6, left 19181)
 RB Leipzig @ Manchester United  2026-12-08T20:00:00Z
-  player_goal_scorer_anytime (us,uk,eu): 8 books, 276 prices (used 3, left 19359)
-  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 805 prices (used 6, left 19353)
-  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 410 prices (used 6, left 19347)
+  player_goal_scorer_anytime (us,uk,eu): 8 books, 274 prices (used 3, left 19178)
+  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 798 prices (used 6, left 19172)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 409 prices (used 6, left 19166)
   extra btts: 30 prices
   extra team_totals: 4 prices
   extra alternate_team_totals: 48 prices
-  extra (us,uk): 15 books (used 6, left 19341)
-team markets: 9 games (used 4, left 19337)
-team_extra: 190 rows, markets ['alternate_team_totals', 'btts', 'team_totals']
-  player_assists: 283 rows, 283 players -> data/clean/props/player_assists_latest.csv
-  player_assists_alternate: 279 rows, 279 players -> data/clean/props/player_assists_alternate_latest.csv
-  player_goal_scorer_anytime: 352 rows, 352 players -> data/clean/props/player_goal_scorer_anytime_latest.csv
-  player_shots: 1424 rows, 306 players -> data/clean/props/player_shots_latest.csv
-  player_shots_on_target: 1067 rows, 312 players -> data/clean/props/player_shots_on_target_latest.csv
-  player_tackles_alternate: 1400 rows, 265 players -> data/clean/props/player_tackles_alternate_latest.csv
-  player_to_receive_card: 337 rows, 337 players -> data/clean/props/player_to_receive_card_latest.csv
-CREDITS LEFT 19337
+  extra (us,uk): 15 books (used 6, left 19160)
+Como @ Real Betis  2026-12-09T17:45:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 215 prices (used 3, left 19157)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 519 prices (used 6, left 19151)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 305 prices (used 6, left 19145)
+  extra btts: 28 prices
+  extra team_totals: 4 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 14 books (used 6, left 19139)
+Shakhtar Donetsk @ ŠK Slovan Bratislava  2026-12-09T17:45:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 122 prices (used 3, left 19136)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 312 prices (used 6, left 19130)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 180 prices (used 6, left 19124)
+  extra btts: 28 prices
+  extra team_totals: 4 prices
+  extra alternate_team_totals: 42 prices
+  extra (us,uk): 14 books (used 6, left 19118)
+Real Madrid @ Arsenal  2026-12-09T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 8 books, 276 prices (used 3, left 19115)
+  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 795 prices (used 6, left 19109)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 420 prices (used 6, left 19103)
+  extra btts: 28 prices
+  extra team_totals: 4 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 14 books (used 6, left 19097)
+Atlético Madrid @ PSV Eindhoven  2026-12-09T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 211 prices (used 3, left 19094)
+  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 777 prices (used 6, left 19088)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 365 prices (used 6, left 19082)
+  extra btts: 26 prices
+  extra team_totals: 0 prices
+  extra alternate_team_totals: 46 prices
+  extra (us,uk): 13 books (used 4, left 19078)
+Bodø/Glimt @ RC Lens  2026-12-09T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 246 prices (used 3, left 19075)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 611 prices (used 6, left 19069)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 370 prices (used 6, left 19063)
+  extra btts: 28 prices
+  extra team_totals: 4 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 14 books (used 6, left 19057)
+Inter Milan @ Borussia Dortmund  2026-12-09T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 188 prices (used 3, left 19054)
+  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 743 prices (used 6, left 19048)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 323 prices (used 6, left 19042)
+  extra btts: 26 prices
+  extra team_totals: 0 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 13 books (used 4, left 19038)
+Fenerbahce @ LASK  2026-12-09T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 154 prices (used 3, left 19035)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 359 prices (used 6, left 19029)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 207 prices (used 6, left 19023)
+  extra btts: 28 prices
+  extra team_totals: 4 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 14 books (used 6, left 19017)
+Lille @ VfB Stuttgart  2026-12-09T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 6 books, 205 prices (used 3, left 19014)
+  player_shots,player_shots_on_target,player_assists (us,eu): 3 books, 586 prices (used 6, left 19008)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 344 prices (used 6, left 19002)
+  extra btts: 26 prices
+  extra team_totals: 0 prices
+  extra alternate_team_totals: 42 prices
+  extra (us,uk): 13 books (used 4, left 18998)
+Porto @ Liverpool  2026-12-09T20:00:00Z
+  player_goal_scorer_anytime (us,uk,eu): 7 books, 129 prices (used 3, left 18995)
+  player_shots,player_shots_on_target,player_assists (us,eu): 4 books, 441 prices (used 6, left 18989)
+  player_assists_alternate,player_tackles_alternate,player_to_receive_card (us,uk): 4 books, 194 prices (used 6, left 18983)
+  extra btts: 28 prices
+  extra team_totals: 4 prices
+  extra alternate_team_totals: 44 prices
+  extra (us,uk): 14 books (used 6, left 18977)
+team markets: 18 games (used 4, left 18973)
+team_extra: 376 rows, markets ['alternate_team_totals', 'btts', 'team_totals']
+  player_assists: 554 rows, 554 players -> data/clean/props/player_assists_latest.csv
+  player_assists_alternate: 539 rows, 539 players -> data/clean/props/player_assists_alternate_latest.csv
+  player_goal_scorer_anytime: 665 rows, 665 players -> data/clean/props/player_goal_scorer_anytime_latest.csv
+  player_shots: 2833 rows, 601 players -> data/clean/props/player_shots_latest.csv
+  player_shots_on_target: 2046 rows, 606 players -> data/clean/props/player_shots_on_target_latest.csv
+  player_tackles_alternate: 2804 rows, 535 players -> data/clean/props/player_tackles_alternate_latest.csv
+  player_to_receive_card: 659 rows, 659 players -> data/clean/props/player_to_receive_card_latest.csv
+CREDITS LEFT 18973
