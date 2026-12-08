@@ -1,6 +1,6 @@
-# UEFA player stats pull 2026-11-24 12:54 UTC
+# UEFA player stats pull 2026-12-08 09:39 UTC
 
-- 234 matches in list; 72 finished league-phase matches in MD1,MD2,MD3,MD4
+- 234 matches in list; 90 finished league-phase matches in MD1,MD2,MD3,MD4,MD5
 - MD1 Club Brugge v Aston Villa (2049556): 44 stat rows, 0 in lineup without stats
 - MD1 AEK Athens v LASK (2049558): 43 stat rows, 0 in lineup without stats
 - MD1 Real Madrid v Inter (2049553): 44 stat rows, 0 in lineup without stats
@@ -15,7 +15,7 @@
 - MD1 Napoli v Arsenal (2049563): 42 stat rows, 0 in lineup without stats
 - MD1 PSV v Shakhtar (2049567): 45 stat rows, 0 in lineup without stats
 - MD1 Fenerbahçe v Roma (2049568): 44 stat rows, 0 in lineup without stats
-- MD1 Bayern München v Bodø/Glimt (2049565): 43 stat rows, 0 in lineup without stats
+- MD1 Bayern München v Bodø/Glimt (2049565): 42 stat rows, 0 in lineup without stats
 - MD1 Man Utd v Sabah (2049566): 45 stat rows, 0 in lineup without stats
 - MD1 Slavia Praha v Lens (2049569): 46 stat rows, 0 in lineup without stats
 - MD1 Como v Leipzig (2049570): 45 stat rows, 0 in lineup without stats
@@ -73,9 +73,28 @@
 - MD4 Slavia Praha v Arsenal (2049621): 46 stat rows, 0 in lineup without stats
 - MD4 Lens v Como (2049623): 44 stat rows, 0 in lineup without stats
 - MD4 Viking v Sabah (2049624): 46 stat rows, 0 in lineup without stats
+- MD5 Bodø/Glimt v LASK (2049629): 41 stat rows, 0 in lineup without stats
+- MD5 Galatasaray v Aston Villa (2049631): 43 stat rows, 0 in lineup without stats
+- MD5 Real Madrid v PSV (2049625): 45 stat rows, 0 in lineup without stats
+- MD5 Man City v Napoli (2049626): 41 stat rows, 0 in lineup without stats
+- MD5 Arsenal v B. Dortmund (2049627): 45 stat rows, 0 in lineup without stats
+- MD5 Feyenoord v Porto (2049628): 46 stat rows, 0 in lineup without stats
+- MD5 Leipzig v Lens (2049630): 45 stat rows, 0 in lineup without stats
+- MD5 S. Bratislava v Real Betis (2049632): 46 stat rows, 0 in lineup without stats
+- MD5 Como v AEK Athens (2049633): 41 stat rows, 0 in lineup without stats
+- MD5 Slavia Praha v Villarreal (2049641): 45 stat rows, 0 in lineup without stats
+- MD5 Sabah v Barcelona (2049642): 46 stat rows, 0 in lineup without stats
+- MD5 Paris v Roma (2049634): 44 stat rows, 0 in lineup without stats
+- MD5 Inter v Stuttgart (2049635): 46 stat rows, 0 in lineup without stats
+- MD5 Atleti v Viking (2049636): 46 stat rows, 0 in lineup without stats
+- MD5 Sporting CP v Man Utd (2049637): 45 stat rows, 0 in lineup without stats
+- MD5 Club Brugge v Liverpool (2049638): 45 stat rows, 0 in lineup without stats
+- MD5 Lille v Bayern München (2049639): 43 stat rows, 0 in lineup without stats
+- MD5 Shakhtar v Fenerbahçe (2049640): 45 stat rows, 0 in lineup without stats
 
-- total rows 3196; with minutes > 0: 2259; rows without a lineup name: 2
+- total rows 3993; with minutes > 0: 2814; rows without a lineup name: 1
 - MD1: 18 matches, 564 players with minutes, 564 with saves value, 564 with tackles value
 - MD2: 18 matches, 565 players with minutes, 565 with saves value, 565 with tackles value
 - MD3: 18 matches, 569 players with minutes, 569 with saves value, 569 with tackles value
 - MD4: 18 matches, 561 players with minutes, 561 with saves value, 561 with tackles value
+- MD5: 18 matches, 555 players with minutes, 555 with saves value, 555 with tackles value
