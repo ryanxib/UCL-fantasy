@@ -1,5 +1,16 @@
 # Log (newest first)
 
+## 2026-12-08 Research: open sources for domestic player season stats (option 3)
+- Question: can an Action pull domestic-league per-player season stats from open sources? (WhoScored and Transfermarkt: not probed, blocked here and terms forbid scraping.)
+- `open_stats` Action (`requests/open_stats.txt`, `scripts/probe_open_stats.py`, `scripts/probe_espn.py`) -> `data/ref/open_stats_probe.md`, `data/ref/espn_probe.md`, samples in `data/ref/espn_samples/`.
+- ANSWER: yes via ESPN's open API (no key, 200 from Actions). Season 2026 = 2026-27. Leagues with data: ita.1, esp.1, ger.1, eng.1, fra.1, por.1, ned.1, tur.1, gre.1, bel.1, nor.1, sco.1, aut.1, den.1.
+  NOT available: Czechia (cze.1 404, so Slavia), Switzerland, Slovakia (Slovan), Azerbaijan (Sabah) not tried / not listed.
+  Per player: `.../leagues/<code>/seasons/2026/types/1/athletes/<id>/statistics/0` gives appearances, starts, subIns, minutes, goals, assists, shots, shots on target,
+  tackles, interceptions, saves, cards, fouls. Leaders endpoint only lists the top 25 per category, so a full pull = teams -> roster -> one call per player (~25 per club).
+  Sample check: a Serie A leader row shows 13 goals in 13 matches for team 104 (Roma): current-season data.
+- Failed / unusable: football-data.org, api-sports, TheSportsDB (403, need keys), FotMob (401), Understat (returns its homepage for every route; no data; covers big 5 only anyway).
+- Not built: the full pull and the link to FanTeam players. Rule unchanged: new factor = flag only until it lowers error on saved projections.
+
 ## 2026-12-08 MD6 start: contests, planner, first projection
 - Owner sent 4 MD6 contests (screens: `data/manual/contests_md6_2026-12-08.md`). Pool Action ran for all 4 (clean).
   Main events (football type, budget 115 Tue / 110 Wed, max 3 per club, captain 2x, safety net team): 1183227 Tue (7 games), 1183295 Wed (7 games).
