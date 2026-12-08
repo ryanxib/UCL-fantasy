@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UCL planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working team-sheet tool, calm and exact, like a club analyst's matchday pack.
+   IDEA: the manager's team sheet pinned in the dressing room: names in a column, numbers ruled off.
+   PICTURE: the tool itself; the Build tab draws each lineup as a team sheet card.
+   COLOUR and TYPE: holly green ground band, white sheet, berry red accent; Barlow Condensed headings, Barlow body.
+   LAYOUT: sticky tab bar, one full-width sheet per tab, tables scroll sideways on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f4,#0c1512);--sheet:light-dark(#fff,#13201b);--ink:light-dark(#14201b,#e6efe9);--mute:light-dark(#5c6b64,#93a59c);--line:light-dark(#dde4e0,#24352e);--holly:#0f3b2e;--berry:#c8102e;--gold:#d9a521;--good:light-dark(#1d7a4f,#4cc28a);--chip:light-dark(#eef2ef,#1b2b24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+header{background:var(--holly);color:#fff;padding:18px max(4vw,14px) 0}
+header h1{font-size:clamp(28px,5vw,42px)}header p{margin:4px 0 12px;color:#cfe3d8;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--holly);padding:0 max(4vw,14px)}
+nav button{flex:none;font:600 16px "Barlow Condensed";letter-spacing:.02em;background:none;border:0;color:#cfe3d8;padding:12px 14px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:#fff;border-color:var(--berry)}
+main{padding:16px max(4vw,14px) 60px;max-width:1240px;margin:0 auto}
+section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+input,select,button.b{font:inherit;font-size:16px;min-height:40px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:6px 10px}
+button.b{cursor:pointer;font-weight:600}button.p{background:var(--berry);border-color:var(--berry);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto;background:var(--sheet);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--mute);cursor:pointer;position:sticky;top:0;background:var(--sheet)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.pl{cursor:pointer}@media(hover:hover){tr.pl:hover{background:var(--chip)}}
+.star{border:0;background:none;font-size:22px;cursor:pointer;color:var(--mute);min-width:44px;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}.star.on{color:var(--gold)}
+.tag{display:inline-block;font-size:12px;padding:1px 6px;border-radius:5px;background:var(--chip);color:var(--mute)}
+.tag.w{background:var(--berry);color:#fff}.tag.g{background:var(--gold);color:#14201b}
+.note{color:var(--mute);font-size:13px;margin:8px 0}
+.detail{background:var(--chip)}.detail td{white-space:normal;padding:12px}
+.bk{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:4px 10px;align-items:center;max-width:560px}
+.bk i{display:block;height:10px;border-radius:3px;background:var(--holly)}:root .bk i.neg{background:var(--berry)}
+@media (prefers-color-scheme:dark){.bk i{background:#4cc28a}}:root[data-theme=dark] .bk i{background:#4cc28a}:root[data-theme=light] .bk i{background:var(--holly)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h3{font-size:22px;display:flex;justify-content:space-between;gap:8px}
+.card .ko{color:var(--mute);font-size:13px;margin:2px 0 10px}
+.dual{display:grid;grid-template-columns:3em minmax(0,1fr) minmax(0,1fr) 3em;gap:4px;align-items:center;font-size:13px;margin:3px 0}
+.dual .l{text-align:right}.dual .h,.dual .a{height:14px;border-radius:3px}
+.dual .h{justify-self:end;background:var(--holly)}.dual .a{background:var(--berry)}
+@media (prefers-color-scheme:dark){.dual .h{background:#4cc28a}}:root[data-theme=dark] .dual .h{background:#4cc28a}:root[data-theme=light] .dual .h{background:var(--holly)}
+.lbl{text-align:center;color:var(--mute);font-size:12px;grid-column:1/-1;margin-top:6px}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-top:10px}.tops b{display:block;font-size:12px;color:var(--mute)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto auto;gap:6px 8px;align-items:center;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px}
+.sl .h{font-size:12px;color:var(--mute)}.sl select{min-height:36px;padding:2px 6px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+.ts{background:var(--sheet);border:1px solid var(--line);border-top:5px solid var(--holly);border-radius:10px;padding:12px}
+.ts h3{font-size:20px}.ts ol{list-style:none;padding:0;margin:8px 0 0;font-size:14px}.ts li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:6px;padding:3px 0;border-bottom:1px dotted var(--line)}
+.ts .ps{color:var(--mute);font-size:12px}.ts .c{color:var(--berry);font-weight:700}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 14px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kv label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+.warn{background:light-dark(#fff3f4,#2a1418);border:1px solid var(--berry);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--holly);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;z-index:20;box-shadow:0 4px 16px #0006;max-width:90vw}
+.save{font-size:12px;color:#cfe3d8;margin-left:auto;align-self:center;padding-right:4px;flex:none}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.sl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto auto}.sl>div:first-child{grid-column:1/-1}}
+.cbtn{min-width:34px;min-height:34px;margin-left:4px;border:1px solid var(--line);border-radius:8px;background:transparent;font-weight:700;color:var(--mute)}.cbtn.on{background:var(--berry);color:#fff;border-color:var(--berry)}
+.rm{min-height:44px;min-width:44px;color:var(--berry);border-color:var(--berry);align-self:end}
+</style></head><body>
+<header><h1>UCL · <span id="gw">MD</span> planner</h1><p id="sub">Loading…</p></header>
+<nav role="tablist"><button role="tab" data-t="players" aria-selected="true">Players</button><button role="tab" data-t="fixtures">Fixtures</button><button role="tab" data-t="shortlist">Shortlist <span id="slc"></span></button><button role="tab" data-t="build">Build</button><span class="save" id="save"></span></nav>
+<div class="toast" id="toast" hidden></div>
+<main>
+<section id="players">
+ <div class="bar"><input id="q" type="search" placeholder="Search player" style="flex:1 1 160px">
+  <select id="fpos"><option value="">All positions</option><option>GK</option><option>DEF</option><option>MID</option><option>FWD</option></select>
+  <select id="fclub"><option value="">All clubs</option></select>
+  <select id="fmin"><option value="0">Any start chance</option><option value="0.5" selected>Start 50%+</option><option value="0.8">Start 80%+</option></select>
+  <label class="note"><input type="checkbox" id="fsl"> Shortlist only</label><b class="note" id="slbar"></b></div>
+ <div class="scroll"><table id="pt"></table></div>
+ <p class="note" id="dbg"></p>
+ <p class="note">Tap a row for how the projection is built. ★ adds to the shortlist. <b>C</b> (shortlisted players) marks a captain candidate. <b>xP</b> = projected FanTeam points this GW (includes the safety net). <b>xP/m</b> = xP per million of weekly price. <b>Tot / Avg</b> = UEFA MD1-4 stats scored with the FanTeam table, total and per appearance (display only, not in xP; clean sheet and conceded are unknown for subs, so a little low). <b>Own</b> / <b>C%</b> are empty for UCL (no field model). </p>
+</section>
+<section id="fixtures" hidden><div class="grid" id="fx"></div><p class="note">From bookmaker lines and props. Bars = expected goals. CS = clean sheet chance. Top scorers = anytime-goal chance (book mean, margin included, so a little high) for players with 50%+ start chance.</p></section>
+<section id="shortlist" hidden>
+ <div class="bar"><input id="addq" list="addl" placeholder="Add player by name" style="flex:1 1 200px"><datalist id="addl"></datalist><button class="b p" id="addb">Add</button><span class="note" id="addm"></span></div>
+ <div class="bar"><span class="note" id="slsum"></span><button class="b" id="slclear">Clear all</button></div>
+ <p class="note">Set each player's exposure: the share of your entries he must be in (Min) and may be in (Max). Steps follow the number of entries on the Build tab.</p>
+ <div id="gaps"></div>
+ <div id="sll" style="display:grid;gap:8px"></div>
+</section>
+<section id="build" hidden>
+ <div class="kv">
+  <label style="grid-column:1/-1"><b>Build from</b><select id="poolSel"><option value="all">All shortlisted players</option><option value="core">Core players only (ticked Core)</option></select></label>
+  <label>Entries<input id="nE" type="number" min="1" max="15" value="15"></label>
+  <label>Default max exposure %<input id="dMax" type="number" min="20" max="100" step="10" value="60"></label>
+  <label>Max lineups per captain<input id="capMax" type="number" min="1" max="15" value="5"></label>
+  <label>Max players shared by any 2 lineups<input id="ovl" type="number" min="3" max="11" value="6"></label>
+  <label>Min spend (M)<input id="minSp" type="number" step="0.1" min="100" max="115" value="120"></label>
+  <label>Min start chance (0 = no limit)<input id="minPs" type="number" step="0.05" min="0" max="1" value="0"></label>
+  <label>Defence shape<select id="defMode"><option value="free">Free (WS default: stack penalty charged, max 2 GK/DEF per club)</option><option value="pair">Exactly one GK/DEF pair, 4 GK/DEF</option><option value="pair2">One or two GK/DEF pairs, 4 GK/DEF</option><option value="sep">4 GK/DEF from 4 different clubs</option><option value="mix">Double defence in some lineups only (set number below)</option></select></label>
+  <label>Lineups with a double defence (used by "Double defence in some lineups only")<input id="pairL" type="number" min="0" max="15" value="3"></label>
+  <label>Max lineups using one club as the pair<input id="pairN" type="number" min="1" max="15" value="2"></label>
+  <label>Adjust limits to shortlist size<select id="autoSp"><option value="1">On</option><option value="0">Off</option></select></label>
+  <label>Variety (projection noise %)<input id="noise" type="number" min="0" max="40" step="5" value="10"></label>
+  <label>3-stack bonus (xP) for flagged clubs<input id="stkB" type="number" step="0.1" min="0" max="3" value="1"></label>
+  <label>A stack counts<select id="stkDef"><option value="0">MID/FWD only</option><option value="1" selected>2+ MID/FWD + own GK/DEF (2 attackers + 1 own defender counts)</option></select></label>
+  <label>Max GK + DEF in a lineup<input id="gdMax" type="number" min="4" max="6" value="5"></label>
+  <label>Double-defence penalty (xP per extra GK/DEF from one club, 0 = off)<input id="ddP" type="number" step="0.1" min="0" max="3" value="0"></label>
+  <label>Penalty applies to<select id="ddS"><option value="hi">Clubs with clean-sheet chance 33%+ only</option><option value="all">All clubs</option></select></label>
+  <label>Pair bonus (xP) per club with exactly 2 MID/FWD, none from its opponent (0 = off)<input id="prB" type="number" step="0.1" min="0" max="2" value="0"></label>
+  <label>Max lineups with a 3-stack on one club<input id="stkN" type="number" min="1" max="15" value="3"></label>
+  <label>Captain from<select id="capPool"><option value="sel">Only my captain candidates (tap C on Players or tick Captain on Shortlist)</option><option value="all">Any shortlisted</option><option value="top">Top 6 xP only</option></select></label>
+ </div>
+ <h3 style="font-size:20px;margin-top:14px">Clubs</h3>
+ <p class="note"><b>Flag</b> = you accept a 3-stack from this club: the builder adds the bonus above when a lineup has 3 or more players from it that count as a stack (see A stack counts: MID/FWD only, or 2+ MID/FWD plus own GK/DEF). <b>Max in a lineup</b> = the most players from this club in any one lineup (the contest limit is 3). Example: MUN max 2 = never more than 2 United players in a lineup. A flagged club needs max 3 to be stacked.</p>
+ <div class="scroll"><table id="clubt"></table></div>
+ <div class="bar" style="margin-top:12px"><button class="b p" id="go">Build lineups</button><button class="b" id="copy">Copy typing list</button><span class="note" id="bmsg"></span></div>
+ <div id="poolNote" class="note" style="margin:8px 0"></div><div id="bwarn"></div><div id="bsum"></div><div class="sheets" id="sheets"></div>
+ <details><summary>How the builder works (draft rules: agree or change)</summary>
+ <p class="note">Each lineup maximises projected points, captain doubled, from your shortlist only. Lineups are built one at a time. Rules: 11 players, 1 GK, 3-5 DEF, 2-5 MID, 1-3 FWD , budget 121M, max 3 per club, WS clean-sheet stack penalty charged (a GK/DEF pair costs that club's clean-sheet chance x 1), never 3 GK/DEF from one club, no GK/DEF facing ANY of your MID/FWD, spend at least the minimum (no tie-break, so unspent money is wasted). Spread limits (default exposure, lineups per pair club, lineups per stack club) are loosened automatically when the shortlist is too small for them, and the page says so; switch it off to keep them exactly. Exposure: a player stops being picked once he hits his Max, and is forced in when the entries left only just cover his Min. A captain is used at most "Max lineups per captain" times. Two lineups may share at most the set number of players. Variety adds random noise to projections per lineup so the set does not collapse onto one answer. Captain = the best of your ticked captain candidates in the lineup (any shortlisted player if none are ticked). No bring-back: if a lineup has 2 or more MID/FWD from one club, it has no GK/DEF from that club's opponent (hard rule). Vice captain = the best other player from a different match than the captain. Players under the minimum start chance are left out (the safety net covers some of that risk, but it only swaps to a cheaper player).</p></details>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pend=[],D=null,P=[],byId={},sort={k:'xp',d:-1},open=null,state={sl:{},cfg:{},clubs:{},builds:null},db=null,ready=false;
+const POS=['GK','DEF','MID','FWD'],BK={appearance:'Appearance',goal:'Goals',assist:'Assists',clean_sheet:'Clean sheet',goals_conceded:'Goals conceded',saves:'Saves',shot_on_target:'Shots on target',full_match:'Full match',win_loss:'Win / loss',yellow:'Yellow card',red:'Red card',safety_net:'Safety net (if benched)',sub:'Sub appearance'};
+const f=(x,n=1)=>x==null?'–':Number(x).toFixed(n),pc=x=>x==null?'–':Math.round(x*100)+'%';
+// ---- tabs
+function tab(t){if(t==='build'&&typeof updPool==='function')updPool();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(t==='shortlist')renderSL();try{localStorage.setItem('ws_tab',t)}catch(e){}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+// ---- persistence: db when available, localStorage fallback
+let DOC='plans/ucl',LS='ws_state_ucl';let tmr=null,busy=false,again=false;
+function persist(){state.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}if(!ready)return;clearTimeout(tmr);tmr=setTimeout(write,800)}
+async function write(){if(!db){$('#save').textContent='Saved on this device';return}if(busy){again=true;return}busy=true;$('#save').textContent='Saving…';
+ try{await db.doc(DOC).set(JSON.parse(JSON.stringify(state)));$('#save').textContent='Saved'}catch(e){$('#save').textContent='Not saved (on this device only)'}
+ busy=false;if(again){again=false;write()}}
+// ---- players
+function rows(){const q=$('#q').value.toLowerCase(),po=$('#fpos').value,cl=$('#fclub').value,mn=+$('#fmin').value,so=$('#fsl').checked;
+ return P.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!po||p.p===po)&&(!cl||p.c===cl)&&((p.ps??0)>=mn)&&(!so||state.sl[p.id])).sort((a,b)=>{const x=a[sort.k],y=b[sort.k];if(x==null)return 1;if(y==null)return-1;return (x>y?1:x<y?-1:0)*sort.d})}
+const COLS=[['','',''],['n','Player',''],['c','Club',''],['p','Pos',''],['pr','Price','n'],['tot','Tot','n'],['avg','Avg','n'],['xp','xP','n'],['xpm','xP/m','n'],['ps','Start','n'],['own','Own','n'],['cp','C%','n'],['opp','Opp','']];
+function renderP(){const r=rows().slice(0,250),y=window.scrollY,sc=$('#pt').parentElement,sx=sc?sc.scrollLeft:0;if(sc)sc.style.minHeight=sc.offsetHeight+'px';
+ let h='<thead><tr>'+COLS.map(c=>`<th class="${c[2]}" data-k="${c[0]}">${c[1]}${sort.k===c[0]?(sort.d<0?' ▾':' ▴'):''}</th>`).join('')+'</tr></thead><tbody>';
+ for(const p of r){const fl=(p.st&&p.st!=='a'?`<span class="tag w" title="${esc(p.news)}">${esc(p.st==='d'?pc(p.ps):p.st.toUpperCase())}</span> `:'')+(p.b.safety_net&&p.b.safety_net>p.xp/2?'<span class="tag" title="Most of xP is the safety-net replacement">net</span> ':'');
+  h+=`<tr class="pl" data-id="${p.id}"><td><button class="star ${state.sl[p.id]?'on':''}" data-s="${p.id}" aria-label="Shortlist ${esc(p.n)}">${state.sl[p.id]?'★':'☆'}</button>${state.sl[p.id]?`<button class="cbtn ${state.sl[p.id].cap?'on':''}" data-c="${p.id}" aria-label="Captain candidate ${esc(p.n)}">C</button>`:''}</td><td>${fl}${esc(p.n)}</td><td>${esc(p.c)}</td><td>${p.p}</td><td class="n">${f(p.pr)}</td><td class="n">${f(p.tot)}</td><td class="n">${f(p.avg,2)}</td><td class="n"><b>${f(p.xp,2)}</b></td><td class="n">${f(p.xpm,2)}</td><td class="n">${pc(p.ps)}</td><td class="n">${p.own==null?'–':f(p.own)+'%'}</td><td class="n">${p.cp==null?'–':f(p.cp)+'%'}</td><td>${esc(p.opp)}</td></tr>`;
+  if(open===p.id)h+=`<tr class="detail"><td colspan="13">${detail(p)}</td></tr>`}
+ $('#pt').innerHTML=h+'</tbody>'+(r.length===250?'<tfoot><tr><td colspan="13" class="note">First 250 shown: filter to narrow.</td></tr></tfoot>':'');bindPT();if(sc){sc.scrollLeft=sx;requestAnimationFrame(()=>{sc.style.minHeight=''})}window.scrollTo(0,y)}
+function detail(p){const e=Object.entries(p.b).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),mx=Math.max(...e.map(x=>Math.abs(x[1])),.1);
+ const pf=x=>x==null?'–':f(x);
+ return `<b>${esc(p.n)}</b> · ${esc(p.c)} ${p.p} v ${esc(p.opp)} · start chance ${pc(p.ps)} · goal chance ${pc(p.ags)} (${p.sg==='props'?'props':'history / fallback'})${p.wp!=null?` · weekly price ${f(p.wp)}`:''}${p.news?` · <span class="tag w">${esc(p.news)}</span>`:''}
+ <div style="margin-top:10px"><b>Points by matchday (UEFA stats, FanTeam table)</b>: ${Object.keys(p).filter(k=>/^uMD\d+$/.test(k)).sort().map(k=>k.slice(1)+' <b>'+pf(p[k])+'</b>').join(' · ')} · season <b>${pf(p.tot)}</b> (${p.apps==null?'–':p.apps} apps, avg ${f(p.avg,2)})<br><span class="note">– = did not play. Clean sheet and goals conceded are unknown for subs and for players taken off, so these totals run a little low.</span></div>
+ <div class="bk" style="margin-top:10px">${e.map(([k,v])=>`<span>${BK[k]||k}</span><i class="${v<0?'neg':''}" style="width:${Math.abs(v)/mx*100}%"></i><span style="text-align:right">${v>0?'+':''}${f(v,2)}</span>`).join('')}<b>Total xP</b><span></span><b style="text-align:right">${f(p.xp,2)}</b></div>
+ <p class="note">Each line = expected points from that event (chance × points). Safety net = (1 − start chance) × the replacement's points.</p>`}
+let lastPU=0;function bindPT(){document.querySelectorAll('#pt .star,#pt .cbtn').forEach(b=>{b.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();lastPU=Date.now();if(b.dataset.s)togg(+b.dataset.s);else capT(b.dataset.c)})})}
+function capT(id){const o=state.sl[id];if(!o)return;if(o.cap)delete o.cap;else o.cap=1;persist();toast((o.cap?'Captain candidate: ':'Not a captain candidate: ')+byId[id].n);renderP()}
+$('#pt').onclick=e=>{if(Date.now()-lastPU<600&&e.target.closest('[data-s],[data-c]')){e.stopPropagation();return}const cb=e.target.closest('[data-c]');if(cb){e.stopPropagation();const o=state.sl[cb.dataset.c];if(o){if(o.cap)delete o.cap;else o.cap=1;persist();toast((o.cap?'Captain candidate: ':'Not a captain candidate: ')+byId[cb.dataset.c].n);renderP()}return}const s=e.target.closest('[data-s]');if(s){e.stopPropagation();togg(+s.dataset.s);return}const th=e.target.closest('th');if(th&&th.dataset.k){sort={k:th.dataset.k,d:sort.k===th.dataset.k?-sort.d:-1};renderP();return}const tr=e.target.closest('tr.pl');if(tr){open=open===+tr.dataset.id?null:+tr.dataset.id;renderP()}};
+['#q','#fpos','#fclub','#fmin','#fsl'].forEach(s=>$(s).addEventListener('input',renderP));
+let tt=null;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},1800)}
+function refresh(){count();renderP();if(!$('#shortlist').hidden)renderSL()}
+let lastTap='none',errs=[];function dbg(){const n=Object.keys(state.sl).length,shown=document.querySelectorAll('#pt .star.on').length,vis=!!document.querySelector('#pt .star');$('#dbg').textContent='Diagnostics: last tap '+lastTap+' · shortlist '+n+(vis&&shown!==n&&!$('#fsl').checked&&!$('#q').value&&!$('#fpos').value&&!$('#fclub').value&&$('#fmin').value==='0'?' · stars drawn '+shown+' (MISMATCH)':'')+' · '+($('#save').textContent||'saving?')+(errs.length?' · ERRORS: '+errs.join(' | '):'')}
+window.addEventListener('error',e=>{errs.push(String(e.message).slice(0,80));try{dbg()}catch(x){}});
+function togg(id){const on=!state.sl[id];if(!ready)pend.push([id,on]);if(on)state.sl[id]={min:0,max:null};else delete state.sl[id];lastTap=new Date().toLocaleTimeString()+' '+(on?'add ':'remove ')+id;persist();
+ document.querySelectorAll('[data-s="'+id+'"]').forEach(b=>{b.classList.toggle('on',on);if(b.closest('#pt'))b.textContent=on?'★':'☆'});count();
+ toast((on?'Added ':'Removed ')+(byId[id]?byId[id].n:'player')+' · '+Object.keys(state.sl).length+' on shortlist');
+ setTimeout(()=>{refresh();dbg()},60)}
+function count(){const n=Object.keys(state.sl).length;$('#slc').textContent=n?'('+n+')':'';$('#slbar').textContent=n+' on shortlist'}
+// ---- fixtures
+function renderFX(){$('#fx').innerHTML=D.fixtures.map(g=>{const ko=new Date(g.ko),mx=Math.max(g.xgh,g.xga,2.5);
+ const row=(l,h,a,fm)=>`<div class="dual"><span class="l">${fm(h)}</span><div class="h" style="width:${h/(l==='xG'?mx:1)*100}%"></div><div class="a" style="width:${a/(l==='xG'?mx:1)*100}%"></div><span>${fm(a)}</span></div>`;
+ const tl=t=>t.map(x=>`<div>${esc(x.n)} <span class="note">${pc(x.ags)} · ${f(x.xp,1)}xP</span></div>`).join('');
+ return `<div class="card"><h3><span>${esc(g.h)} v ${esc(g.a)}</span><span class="note">${g.nt<2?'thin line':''}</span></h3><div class="ko">${ko.toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(g.hn)} v ${esc(g.an)}</div>
+ <div class="lbl">Expected goals</div>${row('xG',g.xgh,g.xga,v=>f(v,2))}<div class="lbl">Win (home · away), draw ${pc(g.pd)}</div>${row('p',g.ph,g.pa,pc)}<div class="lbl">Clean sheet</div>${row('p',g.csh,g.csa,pc)}
+ <div class="lbl">Both teams score ${pc(g.btts)} · over 2.5 goals ${pc(g.o25)}</div><div class="tops"><div><b>${esc(g.h)} scorers</b>${tl(g.toph)}</div><div><b>${esc(g.a)} scorers</b>${tl(g.topa)}</div></div></div>`}).join('')}
+// ---- gaps v minimum viable pool (EPL numbers, not tested on UCL; see note)
+const MINP={5:{GK:3,DEF:7,MID:10,FWD:6,pc:4,tot:26,t:'5 entries (core)'},15:{GK:3,DEF:10,MID:14,FWD:8,pc:5,tot:36,t:'15 entries (all)'}};
+function updPool(){const all=Object.keys(state.sl).map(Number).filter(i=>byId[i]),c=all.filter(i=>state.sl[i].core).length,core=$('#poolSel').value==='core';
+ $('#poolNote').innerHTML=core?`<b>Will build from the ${c} Core players only.</b>`:(c?`<span class="tag w">Will build from ALL ${all.length} shortlisted</span> ${c} are ticked Core. Set <b>Build from</b> to Core only for the 5-entry build.`:`Will build from all ${all.length} shortlisted. No Core players ticked.`)}
+function renderGaps(){updPool();if(D&&D.meta.kind==='ws'){$('#gaps').innerHTML='';return}const all=Object.keys(state.sl).map(Number).map(i=>byId[i]).filter(Boolean),core=all.filter(p=>state.sl[p.id].core);
+ const st=L=>{const c={GK:0,DEF:0,MID:0,FWD:0},gc={};for(const p of L){c[p.p]++;if(p.p==='GK'||p.p==='DEF')gc[p.c]=(gc[p.c]||0)+1}c.pc=Object.values(gc).filter(v=>v>=2).length;c.tot=L.length;return c};
+ const A=st(core),B=st(all),cell=(h,n)=>{const g=h-n;return `<td class="n" style="color:${g<0?'var(--berry)':'inherit'}">${h}/${n} <b>${g<0?g:'+'+g}</b></td>`};
+ const rows=[['GK','GK'],['DEF','DEF'],['MID','MID'],['FWD','FWD'],['pc','Pair clubs (2+ GK/DEF)'],['tot','Total']];
+ $('#gaps').innerHTML=`<div class="scroll"><table><thead><tr><th>Have/need, gap</th><th class="n">5 · core</th><th class="n">15 · all</th></tr></thead><tbody>${rows.map(([k,l])=>`<tr><td>${l}</td>${cell(A[k],MINP[5][k])}${cell(B[k],MINP[15][k])}</tr>`).join('')}</tbody></table></div>
+ <p class="note">Each cell is have/need and the gap (red = short). 5 = core players for 5 entries; 15 = all shortlisted for 15 entries. Minimums come from one test of the builder on the 26 Nov projection with exposure 60% / 40%, captain 2 / 4 and pair club 2 / 4, and no club flags, caps or captain ticks: add about 10% for each you use. ${core.length?'':'No Core players ticked yet: tick Core on the players for your 5-entry build. '}Pair clubs and totals count only players in that set.</p>`}
+// ---- shortlist
+function N(){return Math.max(1,Math.min(15,+$('#nE').value||5))}
+function rmPl(id){if(!state.sl[id])return;if(!ready)pend.push([id,false]);const n=byId[id]?byId[id].n:'player';delete state.sl[id];lastTap=new Date().toLocaleTimeString()+' remove '+id;persist();count();toast('Removed '+n+' · '+Object.keys(state.sl).length+' on shortlist');setTimeout(()=>{refresh();dbg()},30)}
+function bindRm(){document.querySelectorAll('#sll .rm').forEach(b=>{const h=e=>{e.preventDefault();e.stopPropagation();rmPl(+b.dataset.s)};b.addEventListener('pointerup',h);b.addEventListener('click',h)})}
+function renderSL(){renderGaps();const ids=Object.keys(state.sl).map(Number).filter(i=>byId[i]),n=N(),dm=+$('#dMax').value||60;
+ const opts=(v,dflt)=>{let o=dflt?`<option value="">Default (${dm}%)</option>`:'';for(let k=0;k<=n;k++){const p=Math.round(k/n*100);o+=`<option value="${p}" ${v===p?'selected':''}>${p}% · ${k}</option>`}return o};
+ const L=ids.map(i=>byId[i]).sort((a,b)=>POS.indexOf(a.p)-POS.indexOf(b.p)||b.xp-a.xp);
+ $('#sll').innerHTML=L.length?POS.map(po=>{const g=L.filter(p=>p.p===po);if(!g.length)return'';return `<h3 style="font-size:20px;margin-top:6px">${po} · ${g.length}</h3>`+g.map(p=>{const s=state.sl[p.id];return `<div class="sl"><div><b>${esc(p.n)}</b> <span class="note">${esc(p.c)} · ${f(p.pr)}M · ${f(p.xp,2)} xP · ${f(p.xpm,2)}/m · start ${pc(p.ps)}</span></div>
+ <label class="h">Min<br><select data-mn="${p.id}">${opts(s.min||0,false)}</select></label><label class="h">Max<br><select data-mx="${p.id}">${opts(s.max,true)}</select></label><label class="h">Core<br><input type="checkbox" data-co="${p.id}" ${s.core?'checked':''} style="width:30px;height:30px"></label><label class="h">Captain<br><input type="checkbox" data-cp="${p.id}" ${s.cap?'checked':''} style="width:30px;height:30px"></label><button class="b rm" data-s="${p.id}" aria-label="Remove ${esc(p.n)}">Remove</button></div>`}).join('')}).join(''):'<p class="note">No players yet. Tap ☆ on the Players tab.</p>';bindRm();
+ const c=POS.map(po=>po+' '+L.filter(p=>p.p===po).length).join(' · ');$('#slsum').textContent=L.length+' players · '+c}
+$('#sll').addEventListener('change',e=>{const t=e.target;if(t.dataset.co){const o=state.sl[t.dataset.co];if(o){if(t.checked)o.core=1;else delete o.core}persist();renderGaps();return}if(t.dataset.cp){const o=state.sl[t.dataset.cp];if(o){if(t.checked)o.cap=1;else delete o.cap}persist();return}if(t.dataset.mn){state.sl[t.dataset.mn].min=+t.value}if(t.dataset.mx){state.sl[t.dataset.mx].max=t.value===''?null:+t.value}persist()});
+$('#sll').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){togg(+s.dataset.s)}});
+$('#slclear').onclick=()=>{if($('#slclear').dataset.c){state.sl={};persist();refresh();$('#slclear').textContent='Clear all';delete $('#slclear').dataset.c}else{$('#slclear').dataset.c=1;$('#slclear').textContent='Tap again to clear'}};
+function addByName(){const v=$('#addq').value.trim().toLowerCase();if(!v)return;const m=P.find(p=>(p.n+' · '+p.c+' '+p.p).toLowerCase()===v)||P.find(p=>p.n.toLowerCase()===v)||P.filter(p=>p.n.toLowerCase().includes(v)).sort((a,b)=>b.xp-a.xp)[0];if(!m){$('#addm').textContent='No match';return}if(!state.sl[m.id])togg(m.id);$('#addm').textContent='Added '+m.n;$('#addq').value='';setTimeout(renderSL,80)}
+$('#addb').addEventListener('click',addByName);$('#addq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addByName()}});
+// ---- clubs
+const clubOf=()=>{const m={};(D.fixtures||[]).forEach(g=>{m[g.h]={o:g.a,x:g.xgh,home:1};m[g.a]={o:g.h,x:g.xga,home:0}});return m};
+function renderClubs(){const fm=clubOf(),cs=[...new Set(P.map(p=>p.c))].sort(),MC=D.meta.max_club;
+ $('#clubt').innerHTML='<thead><tr><th>Club</th><th class="n">xG</th><th>Flag 3-stack</th><th>Max in a lineup</th><th>Double def OK</th></tr></thead><tbody>'+cs.map(c=>{const s=(state.clubs||{})[c]||{},f_=fm[c]||{},mx=s.max==null?MC:s.max;
+  return `<tr><td>${esc(c)} <span class="note">${f_.o?(f_.home?'v ':'@ ')+esc(f_.o):''}</span></td><td class="n">${f_.x==null?'–':f(f_.x,2)}</td><td><input type="checkbox" data-cf="${esc(c)}" ${s.flag?'checked':''} style="width:26px;height:26px"></td><td><select data-cm="${esc(c)}">${[1,2,3].filter(k=>k<=MC).map(k=>`<option value="${k}" ${mx===k?'selected':''}>${k}${k===MC?' (default)':''}</option>`).join('')}</select></td><td><input type="checkbox" data-cd="${esc(c)}" ${s.pair?'checked':''} style="width:26px;height:26px"></td></tr>`}).join('')+'</tbody>'}
+$('#clubt').addEventListener('change',e=>{const t=e.target;state.clubs=state.clubs||{};const c=t.dataset.cf||t.dataset.cm||t.dataset.cd;if(!c)return;const s=state.clubs[c]=state.clubs[c]||{};if(t.dataset.cf)s.flag=t.checked;else if(t.dataset.cd)s.pair=t.checked;else s.max=+t.value===D.meta.max_club?null:+t.value;if(!s.flag&&s.max==null&&!s.pair)delete state.clubs[c];persist()});
+// ---- builder
+const CFG=['ddP','ddS','gdMax','prB','stkDef','nE','dMax','capMax','ovl','minSp','minPs','noise','capPool','defMode','stkB','stkN','pairN','pairL','autoSp','poolSel'];
+CFG.forEach(k=>$('#'+k).addEventListener('change',()=>{state.cfg[k]=$('#'+k).value;persist();updPool();if(k==='nE'||k==='dMax')renderSL()}));
+function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function build(){const n=N(),dm=(+$('#dMax').value||60)/100,capMax=+$('#capMax').value||2,ovl=+$('#ovl').value||7,minSp=+$('#minSp').value||0,minPs=+$('#minPs').value||0,nz=(+$('#noise').value||0)/100,B=D.meta.budget,MC=D.meta.max_club,PL=D.meta.pos,SB=+$('#stkB').value||0,PB=+$('#prB').value||0,GDM=+$('#gdMax').value||6,DDP=+$('#ddP').value||0,DDS=$('#ddS').value,SN=+$('#stkN').value||2,PN=+$('#pairN').value||2,CL=state.clubs||{},cmax=c=>Math.min(MC,CL[c]&&CL[c].max!=null?CL[c].max:MC),flagged=c=>!!(CL[c]&&CL[c].flag);
+ const coreOnly=$('#poolSel').value==='core',pool=Object.keys(state.sl).map(Number).map(i=>byId[i]).filter(p=>p&&(p.ps??0)>=minPs&&(!coreOnly||state.sl[p.id].core));
+ const out=Object.keys(state.sl).map(Number).map(i=>byId[i]).filter(p=>p&&(p.ps??0)<minPs);
+ const warn=[];if(!coreOnly){const nc=pool.filter(p=>state.sl[p.id].core).length;if(nc&&nc<pool.length)warn.push('Built from ALL '+pool.length+' shortlisted players; only '+nc+' are ticked Core. For the 5-entry build, set Build from to Core only.')}if(coreOnly)warn.push('Building from the '+pool.length+' core players only.');for(const c in CL)if(CL[c].flag&&cmax(c)<3)warn.push(c+' is flagged but capped at '+cmax(c)+' per lineup, so it cannot be stacked.');if(out.length)warn.push('Left out (start chance under '+minPs+'): '+out.map(p=>p.n).join(', '));
+ const AP=new Set(Object.keys(CL).filter(c=>CL[c].pair)),DP=Math.min(n,Math.max(0,+$('#pairL').value||0));if($('#defMode').value==='mix'){const g2={};for(const p of pool)if(p.p==='GK'||p.p==='DEF')g2[p.c]=(g2[p.c]||0)+1;const ok=Object.keys(g2).filter(c=>g2[c]>=2&&(!AP.size||AP.has(c)));warn.push(DP+' of '+n+' lineups get a double defence, from: '+(ok.length?ok.join(', '):'NONE'));if(!ok.length&&DP)warn.push('No allowed club has 2+ GK/DEF in the pool. Tick Double def OK for clubs where you shortlisted two defenders, or add defenders.')}
+ let dmE=dm,SN2=SN,PN2=PN;
+ if($('#autoSp').value==='1'){const cp={};for(const p of pool)cp[p.p]=(cp[p.p]||0)+1;let need=dm;for(const po of POS){const c=cp[po]||0;if(c)need=Math.max(need,Math.min(1,1.3*PL[po][0]/c))}dmE=Math.ceil(need*20-1e-9)/20;
+  const gc={};for(const p of pool)if(p.p==='GK'||p.p==='DEF')gc[p.c]=(gc[p.c]||0)+1;const npc=Object.keys(gc).filter(c=>gc[c]>=2&&(!AP.size||AP.has(c))).length;const npl=$('#defMode').value==='mix'?DP:n;if(npc)PN2=Math.max(PN,Math.ceil(npl/npc));
+  const nf=Object.keys(CL).filter(c=>CL[c].flag&&cmax(c)>=3&&pool.some(p=>p.c===c)).length;if(nf)SN2=Math.max(SN,Math.ceil(n/nf));
+  const ch=[];if(dmE>dm+1e-9)ch.push('default max exposure '+Math.round(dm*100)+'% to '+Math.round(dmE*100)+'% (too few players in one position)');if(PN2>PN)ch.push('lineups per pair club '+PN+' to '+PN2+' ('+npc+' clubs have 2+ GK/DEF shortlisted)');if(SN2>SN)ch.push('lineups per 3-stack club '+SN+' to '+SN2+' ('+nf+' flagged clubs)');
+  if(ch.length)warn.push('Limits loosened to fit the shortlist of '+pool.length+': '+ch.join('; ')+'. Add players to keep your limits.')}
+ const lim=p=>{const s=state.sl[p.id];return{mn:Math.round((s.min||0)/100*n),mx:s.max==null?Math.floor(dmE*n+1e-9):Math.round(s.max/100*n)}};
+ const OPP={},CS={},WS=!!D.meta.stack_penalty,OM=D.meta.opp_min||2;(D.fixtures||[]).forEach(g=>{OPP[g.h]=g.a;OPP[g.a]=g.h;CS[g.h]=g.csh||0;CS[g.a]=g.csa||0});const cnt={},cc={},stk={},L=[],usedPair={},dmode=$('#defMode').value;const selCap=new Set(pool.filter(p=>state.sl[p.id]&&state.sl[p.id].cap).map(p=>p.id));const topCap=new Set(pool.slice().sort((a,b)=>b.xp-a.xp).slice(0,6).map(p=>p.id));
+ for(let k=0;k<n;k++){const R=rng(12345+k*7919),left=n-k,dmo=dmode==='mix'?(Math.floor((k+1)*DP/n)>Math.floor(k*DP/n)?'pair':'sep'):dmode;
+  const sc={};for(const p of pool){const g=Math.sqrt(-2*Math.log(R()+1e-12))*Math.cos(2*Math.PI*R());sc[p.id]=p.xp*(1+nz*g)}
+  const forced=new Set(),banned=new Set();for(const p of pool){const l=lim(p),c=cnt[p.id]||0;if(c>=l.mx)banned.add(p.id);else if(l.mn-c>=left)forced.add(p.id)}
+  const cand=pool.filter(p=>!banned.has(p.id));
+  const cp_=$('#capPool').value,capOK=p=>(cc[p.id]||0)<capMax&&(cp_==='all'||(cp_==='top'?topCap.has(p.id):!selCap.size||selCap.has(p.id)));
+  const evalS=S=>{let pr=0,pen=0,obj=0,cap=-1e9;const pc_={GK:0,DEF:0,MID:0,FWD:0},cl={},at={},gd={};for(const p of S){if(p.p==='GK'||p.p==='DEF')gd[p.c]=(gd[p.c]||0)+1;pr+=p.pr;pc_[p.p]++;cl[p.c]=(cl[p.c]||0)+1;if(p.p==='MID'||p.p==='FWD')at[p.c]=(at[p.c]||0)+1;obj+=sc[p.id];if(capOK(p)&&sc[p.id]>cap)cap=sc[p.id]}
+   if(cap<-1e8)pen+=5;else obj+=cap;
+   if(pr>B+1e-9)pen+=(pr-B)*3;if(pr<minSp-1e-9)pen+=(minSp-pr)*1.5;
+   for(const po of POS){pen+=Math.max(0,PL[po][0]-pc_[po])*4+Math.max(0,pc_[po]-PL[po][1])*4}pen+=Math.max(0,pc_.GK+pc_.DEF-GDM)*4;if(DDP){for(const c in gd)if(gd[c]>=2&&(DDS==='all'||(CS[c]||0)>=0.33))obj-=DDP*(gd[c]-1)}
+   for(const c in cl)pen+=Math.max(0,cl[c]-cmax(c))*4;
+   for(const c in at)if(at[c]>=OM&&OPP[c]&&gd[OPP[c]])pen+=gd[OPP[c]]*4;
+   if(WS){for(const c in gd){const k=gd[c];if(k>=3)pen+=(k-2)*4;if(k>=2)obj-=(CS[c]||0)*k*(k-1)/2}}
+   {const sk=STK(S);for(const c in sk)if(sk[c]>=3&&flagged(c)){if((stk[c]||0)<SN2)obj+=SB;else pen+=4}
+    if(PB){for(const c in at)if(at[c]===2&&!(sk[c]>=3&&flagged(c))&&!cl[OPP[c]])obj+=PB}}
+   if(dmo!=='free'){const dc={};let nd=0;for(const p of S)if(p.p==='GK'||p.p==='DEF'){dc[p.c]=(dc[p.c]||0)+1;nd++}
+    pen+=Math.abs(nd-4)*4;const two=Object.keys(dc).filter(c=>dc[c]>=2),big=Object.keys(dc).filter(c=>dc[c]>=3);pen+=big.length*4;
+    if(dmo==='pair'||dmo==='pair2'){pen+=(dmo==='pair'?Math.abs(two.length-1):(two.length<1?1:0))*4;for(const c of two){if((usedPair[c]||0)>=PN2)pen+=3;if(AP.size&&!AP.has(c))pen+=4}}else pen+=two.length*4}
+   for(const f_ of forced)if(!S.includes(byId[f_]))pen+=6;
+   const ids=new Set(S.map(p=>p.id));for(const l of L){let sh=0;for(const p of l.S)if(ids.has(p.id))sh++;pen+=Math.max(0,sh-ovl)*3}
+   return{obj:obj-pen*10,pen,pr,cap}};
+  let best=null;if(cand.length<11){warn.push('Lineup '+(k+1)+': only '+cand.length+' players available after exposure caps. Add players or raise Max.');break}
+  for(let r=0;r<12;r++){let S=[...forced].map(i=>byId[i]);const rest=cand.filter(p=>!forced.has(p.id)).sort(()=>R()-.5);for(const p of rest){if(S.length>=11)break;S.push(p)}
+   let cur=evalS(S),T=2;for(let it=0;it<3000;it++){const i=Math.floor(R()*11),o=cand[Math.floor(R()*cand.length)];if(S.includes(o))continue;const S2=S.slice();S2[i]=o;const e=evalS(S2);
+    if(e.obj>cur.obj||R()<Math.exp((e.obj-cur.obj)/T)){S=S2;cur=e}T*=.9985}
+   if(!best||(cur.pen<best.e.pen-1e-9)||(Math.abs(cur.pen-best.e.pen)<1e-9&&cur.obj>best.e.obj))best={S,e:cur}}
+  if(!best||best.e.pen>1e-6){warn.push('Lineup '+(k+1)+': no lineup meets every rule. Loosen overlap, exposure, captain or spend, or add cheaper players.');if(!best)break}
+  const S=best.S.slice().sort((a,b)=>POS.indexOf(a.p)-POS.indexOf(b.p)||b.xp-a.xp);
+  const capP=S.filter(capOK).sort((a,b)=>sc[b.id]-sc[a.id])[0]||S.slice().sort((a,b)=>b.xp-a.xp)[0];
+  if(!capOK(capP))warn.push('Lineup '+(k+1)+': no captain candidate fits (they hit their exposure or captain limit), so '+capP.n+' is captain. Tick more candidates or raise their Max.');
+  const mk=c=>{const m=(D.fixtures||[]).find(g=>g.h===c||g.a===c);return m?m.h+m.a:c},vs=S.filter(p=>p!==capP).sort((a,b)=>b.xp-a.xp),vc=vs.find(p=>mk(p.c)!==mk(capP.c))||vs[0];
+  if(dmo==='pair'||dmo==='pair2'){const dc={};for(const p of S)if(p.p==='GK'||p.p==='DEF')dc[p.c]=(dc[p.c]||0)+1;for(const c in dc)if(dc[c]>=2)usedPair[c]=(usedPair[c]||0)+1}
+  {const sk=STK(S);for(const c in sk)if(sk[c]>=3)stk[c]=(stk[c]||0)+1}
+  for(const p of S)cnt[p.id]=(cnt[p.id]||0)+1;cc[capP.id]=(cc[capP.id]||0)+1;
+  const gdx={};for(const p of S)if(p.p==='GK'||p.p==='DEF')gdx[p.c]=(gdx[p.c]||0)+1;const spen=WS?Object.keys(gdx).reduce((a,c)=>a+(CS[c]||0)*gdx[c]*(gdx[c]-1)/2,0):0;
+  L.push({S,cap:capP,vc,xp:S.reduce((a,p)=>a+p.xp,0)+capP.xp-spen,pr:S.reduce((a,p)=>a+p.pr,0),ok:best.e.pen<=1e-6})}
+ for(const p of pool){const l=lim(p),c=cnt[p.id]||0;if(L.length===n&&c<l.mn)warn.push(p.n+' is in '+c+' lineups, under his Min.')}
+ state.builds={at:new Date().toISOString(),cfg:Object.fromEntries(CFG.map(k=>[k,$('#'+k).value])),lineups:L.map(l=>({ids:l.S.map(p=>p.id),cap:l.cap.id,vc:l.vc.id,xp:+l.xp.toFixed(2),pr:+l.pr.toFixed(1),ok:l.ok})),warn};persist();showBuild()}
+const cover=p=>(p.ps??0)>=.9||P.some(q=>q.id!==p.id&&q.c===p.c&&q.p===p.p&&q.pr<=p.pr+1e-9&&(q.ps??0)>=.5);
+function STK(S){const dd=$('#stkDef').value==='1',k={},a={};for(const p of S){const att=p.p==='MID'||p.p==='FWD';if(att)a[p.c]=(a[p.c]||0)+1;if(att||(dd&&(p.p==='DEF'||p.p==='GK')))k[p.c]=(k[p.c]||0)+1}for(const c in k)if((a[c]||0)<(dd?2:3))delete k[c];return k}
+function stkTag(l){const at=STK(l.ids.map(i=>byId[i]));const t=Object.keys(at).filter(c=>at[c]>=3);return t.length?' <span class="tag">'+t.map(esc).join(', ')+' stack</span>':''}
+function showBuild(){const b=state.builds;if(!b||!b.lineups){$('#sheets').innerHTML='';$('#bsum').innerHTML='';$('#bwarn').innerHTML='';return}
+ const L=b.lineups.filter(l=>l.ids.every(i=>byId[i]));$('#bwarn').innerHTML=(b.warn||[]).map(w=>`<div class="warn">${esc(w)}</div>`).join('');
+ const ex={};L.forEach(l=>l.ids.forEach(i=>ex[i]=(ex[i]||0)+1));const caps={};L.forEach(l=>caps[l.cap]=(caps[l.cap]||0)+1);
+ let mxo=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const s=new Set(L[i].ids);mxo=Math.max(mxo,L[j].ids.filter(x=>s.has(x)).length)}
+ const avg=L.reduce((a,l)=>a+l.xp,0)/(L.length||1);
+ $('#bsum').innerHTML=`<p class="note">Built ${new Date(b.at).toLocaleString()} · ${L.length} lineups · average ${f(avg,1)} xP (captain doubled) · most shared by two lineups: ${mxo} · captains: ${Object.entries(caps).map(([i,c])=>esc(byId[i].n.split(' ').slice(-1)[0])+' ×'+c).join(', ')}</p>
+ <div class="scroll"><table><thead><tr><th>Exposure</th><th class="n">Lineups</th><th class="n">%</th><th class="n">xP</th></tr></thead><tbody>${Object.entries(ex).sort((a,b)=>b[1]-a[1]).map(([i,c])=>`<tr><td>${esc(byId[i].n)} <span class="note">${esc(byId[i].c)} ${byId[i].p}</span></td><td class="n">${c}</td><td class="n">${Math.round(c/L.length*100)}%</td><td class="n">${f(byId[i].xp,2)}</td></tr>`).join('')}</tbody></table></div>`;
+ $('#sheets').innerHTML=L.map((l,k)=>`<div class="ts"><h3>Entry ${k+1}${stkTag(l)}${l.ok?'':' <span class="tag w">breaks a rule</span>'}</h3><div class="note">${f(l.pr)}M · ${f(l.xp,1)} xP</div>${l.ids.some(i=>!cover(byId[i]))?'<div class="note">no cover = under 90% to start and no cheaper teammate (same position, 50%+ to start) for the safety net</div>':''}<ol>${l.ids.map(i=>byId[i]).map(p=>`<li><span class="ps">${p.p}</span><span>${esc(p.n)} ${cover(p)?'':'<span class="tag w" title="Under 90% to start and no cheaper or equal-price teammate in his position with 50%+ start chance: the safety net has no good cover">no cover</span> '}${p.id===l.cap?'<span class="c">C</span>':p.id===l.vc?'<span class="c">VC</span>':''} <span class="ps">${esc(p.c)}</span></span><span class="ps">${f(p.pr)} · ${f(p.xp,1)}</span></li>`).join('')}</ol></div>`).join('')}
+$('#go').onclick=()=>{if(Object.keys(state.sl).filter(i=>$('#poolSel').value!=='core'||state.sl[i].core).length<11){$('#bmsg').textContent='Shortlist (or tick Core on) at least 11 players first.';return}$('#bmsg').textContent='Building…';setTimeout(()=>{build();$('#bmsg').textContent=''},20)};
+$('#copy').onclick=async()=>{const b=state.builds;if(!b)return;const t=b.lineups.map((l,k)=>'Entry '+(k+1)+'\n'+l.ids.map(i=>byId[i]).map(p=>p.p+' '+p.n+' ('+p.c+')'+(p.id===l.cap?' C':p.id===l.vc?' VC':'')).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);$('#bmsg').textContent='Copied'}catch(e){$('#bmsg').textContent='Copy blocked by the browser'}};
+// ---- load
+function applyCfg(){for(const k of CFG)if(state.cfg&&state.cfg[k]!=null)$('#'+k).value=state.cfg[k]}
+function all(){applyCfg();updPool();renderClubs();count();renderP();renderFX();showBuild();if(!$('#shortlist').hidden)renderSL()}
+(async()=>{try{const r=await fetch('data.json');D=await r.json()}catch(e){$('#sub').textContent='Could not load the data file.';return}
+ P=D.players;P.forEach(p=>byId[p.id]=p);$('#addl').innerHTML=P.slice().sort((a,b)=>b.xp-a.xp).map(p=>`<option value="${esc(p.n+' · '+p.c+' '+p.p)}">`).join('');const m=D.meta;$('#gw').textContent=m.gw;DOC='plans/ucl-'+m.tournament;LS='ws_state_ucl_'+m.tournament;
+ $('#sub').textContent=`UCL v1 · ${D.meta.tournament||''} · Budget ${m.budget}M · max ${m.max_club} per club · deadline ${new Date(m.lock).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · data ${m.built_utc} · props ${m.props_utc}`;
+ [...new Set(P.map(p=>p.c))].sort().forEach(c=>$('#fclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+ try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s)state=Object.assign(state,s)}catch(e){}
+ try{const t=localStorage.getItem('ws_tab');if(t)tab(t)}catch(e){}
+ all();
+ const el=document.createElement('p');el.className='note';el.innerHTML=m.notes.map(esc).join('<br>');$('#players').appendChild(el);
+ try{db=window.claude?await claude.use('db'):null}catch(e){db=null}
+ if(db){const to=setTimeout(()=>{ready=true;$('#save').textContent='Saved on this device'},10000);
+  try{const s=await db.doc(DOC).get();clearTimeout(to);let v=s&&(s.data?s.data():s);ready=true;
+   if(!(v&&v.sl)&&!state.ts){const o=null,w=o&&(o.data?o.data():o);if(w&&w.sl){const sl={};for(const i in w.sl){sl[i]={...w.sl[i]};delete sl[i].cap}const cfg={...(w.cfg||{})};delete cfg.minSp;v={sl,cfg,clubs:{},builds:null,ts:1};toast('Started from your GW'+(m.gw-1)+' shortlist')}}const had=pend.splice(0);if(v&&v.sl&&Object.keys(v.sl).length&&(had.length||(v.ts||0)>(state.ts||0))){state={sl:v.sl||{},cfg:v.cfg||{},clubs:v.clubs||{},builds:v.builds||null,ts:v.ts||0};for(const [i,on] of had){if(on){if(!state.sl[i])state.sl[i]={min:0,max:null}}else delete state.sl[i]}if(had.length)persist();all()}else if((state.ts||0)>(v&&v.ts||0)){persist()}$('#save').textContent='Synced'}catch(e){clearTimeout(to);ready=true;$('#save').textContent='Saved on this device'}}
+ else{ready=true;$('#save').textContent='Saved on this device'}})();
+}
+</script></body></html>
