@@ -1,5 +1,15 @@
 # Log (newest first)
 
+## 2026-12-08 Stats and Teams tabs (UCL season, UEFA data)
+- New UEFA team stats pull: `scripts/fetch_uefa_team_stats.py` + `uefa_team` Action (`requests/uefa_team.txt`) -> `data/clean/uefa/team_match.csv` (180 rows, 430 stat names, MD1-5), report `team_pull_report.md`.
+  NO xG in the UEFA feed (checked: no xg/expected field). Shots in box, big chances, possession, key passes ARE there. First push of the new workflow did not trigger; a second push to its request file did.
+- Player stats re-pulled for MD1-5 (`requests/uefa_stats.txt` = `1,2,3,4,5`). daily_proj now uses 90 games for its UEFA rates; Tue 1183227 and 1183194 re-projected (09:47 UTC, props still 06:40 UTC).
+- `scripts/make_planner_stats.py` -> `planner/stats.json` (767 linked players by FanTeam id: apps, starts, min, goals, assists, shots, SoT, tackles, saves, cards, points by matchday; 36 teams with totals incl. shots against, box shots, big chances, possession, clean sheets).
+  `make_planner_data.num()` now maps NaN to 0 (it made some UEFA points NaN).
+- Planner page: new Stats tab (UCL season, per-90 toggle, points by matchday, filters, shortlist only; projection columns from the selected slate) and Teams tab (all 36 clubs, slate clubs pinned with bookmaker xG / clean sheet / win chance, per game or totals).
+  Players tab: "Stats →" link in the open-row detail jumps to the player. Display only: nothing feeds xP.
+- Domestic stats still not built (ESPN, see LOG earlier today). Wed slates: no projection yet.
+
 ## 2026-12-08 Rolling planner built (slates)
 - New artifact "UCL planner (rolling, all slates)": matchday selector + slate selector. Files: `planner/index.html`, `planner/manifest.json` (published as data.json), `planner/slates/<contest>.json`.
   The earlier single-contest page (Tue Main 1183227) is UNTOUCHED as the fallback; its code is kept as `planner/index_v1_fallback.html`.

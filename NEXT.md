@@ -5,6 +5,7 @@
 - Planner artifact built from `planner/data_1183227.json` (private). Wed main event 1183295 (lock 9 Dec 20:00 UTC): pool done, props not pulled yet.
 
 ## Next step
+0. After each matchday: push `requests/uefa_stats.txt` and `requests/uefa_team.txt` (add the new matchday), then `python scripts/make_planner_stats.py`, republish with stats.json.
 0. REFRESH ROUTINE (needed before each lock; Early 17:45 UTC, Main 20:00 UTC on Tue; Wed same): push `requests/props.txt` (first line read, e.g. `--hours 3`), then
    `python model/daily_proj.py <contest> [--freeze]` per slate, `python scripts/make_planner_data.py --round 6 --frozen <ids>`, copy `planner/` to the artifact and republish.
 1. Tue ~19:00 UTC (XIs out): write `data/manual/overrides_1183227.csv` (player,p_start), push `requests/props.txt` (first line is the one read, e.g. `--hours 3`), re-run

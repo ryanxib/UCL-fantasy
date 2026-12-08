@@ -21,7 +21,9 @@ SB = {"appearance": "pts_appearance", "goal": "pts_goal", "assist": "pts_assist"
 
 
 def num(x):
-    try: return float(x)
+    try:
+        v = float(x)
+        return 0.0 if math.isnan(v) else v
     except (TypeError, ValueError): return 0.0
 
 
