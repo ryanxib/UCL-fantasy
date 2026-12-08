@@ -1,0 +1,27 @@
+name: open_stats
+# Reachability probe of open football stats sources (research, no keys). Run: commit any change to requests/open_stats.txt, or Actions -> Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [requests/open_stats.txt]
+permissions:
+  contents: write
+concurrency:
+  group: open_stats
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: python scripts/probe_open_stats.py 2>&1 | tee data/ref/open_stats_last_run.txt
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add data/ref/open_stats_probe.md data/ref/open_stats_last_run.txt
+          git commit -q -m "Open stats probe $(date -u +'%F %H:%M')Z" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done; exit 1
