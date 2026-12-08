@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCL planner</title>
-<meta name="claude:search" content="A fantasy football lineup planner for Champions League matchdays. Players are ranked by projected points built from bookmaker prices; you shortlist players, set exposure limits, and build several lineups under budget, club and captain rules. Tabs for players, fixtures, shortlist and build; green and red team-sheet style. Similar to a daily fantasy optimiser.">
+<meta name="claude:search" content="A fantasy football lineup planner for Champions League matchdays. Pick a matchday and a contest slate, shortlist players ranked by projected points from bookmaker prices, set exposure limits and build several lineups under budget and club rules. Tabs for players, fixtures, shortlist and build; green and red team-sheet style. Similar to a daily fantasy optimiser.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a working team-sheet tool, calm and exact, like a club analyst's matchday pack.
@@ -65,7 +65,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600}
 .cbtn{min-width:34px;min-height:34px;margin-left:4px;border:1px solid var(--line);border-radius:8px;background:transparent;font-weight:700;color:var(--mute)}.cbtn.on{background:var(--berry);color:#fff;border-color:var(--berry)}
 .rm{min-height:44px;min-width:44px;color:var(--berry);border-color:var(--berry);align-self:end}
 </style></head><body>
-<header><h1>UCL · <span id="gw">MD</span> planner</h1><p id="sub">Loading…</p></header>
+<header><h1>UCL · <span id="gw">MD</span> planner</h1><p id="sub">Loading…</p><div class="bar" style="margin:0 0 12px"><select id="mdSel" aria-label="Matchday"></select><select id="slSel" aria-label="Slate" style="flex:1 1 220px"></select></div></header>
 <nav role="tablist"><button role="tab" data-t="players" aria-selected="true">Players</button><button role="tab" data-t="fixtures">Fixtures</button><button role="tab" data-t="shortlist">Shortlist <span id="slc"></span></button><button role="tab" data-t="build">Build</button><span class="save" id="save"></span></nav>
 <div class="toast" id="toast" hidden></div>
 <main>
@@ -124,16 +124,15 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600}
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let pend=[],D=null,P=[],byId={},sort={k:'xp',d:-1},open=null,state={sl:{},cfg:{},clubs:{},builds:null},db=null,ready=false;
 const POS=['GK','DEF','MID','FWD'],BK={appearance:'Appearance',goal:'Goals',assist:'Assists',clean_sheet:'Clean sheet',goals_conceded:'Goals conceded',saves:'Saves',shot_on_target:'Shots on target',full_match:'Full match',win_loss:'Win / loss',yellow:'Yellow card',red:'Red card',safety_net:'Safety net (if benched)',sub:'Sub appearance'};
+const HC=()=>!!(D&&D.meta.captains),SZ=()=>(D&&D.meta.squad)||11,FP=()=>!!(D&&D.meta.free_pos);
 const f=(x,n=1)=>x==null?'–':Number(x).toFixed(n),pc=x=>x==null?'–':Math.round(x*100)+'%';
 // ---- tabs
 function tab(t){if(t==='build'&&typeof updPool==='function')updPool();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(t==='shortlist')renderSL();try{localStorage.setItem('ws_tab',t)}catch(e){}}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 // ---- persistence: db when available, localStorage fallback
 let DOC='plans/ucl',LS='ws_state_ucl';let tmr=null,busy=false,again=false;
-function persist(){state.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}if(!ready)return;clearTimeout(tmr);tmr=setTimeout(write,800)}
-async function write(){if(!db){$('#save').textContent='Saved on this device';return}if(busy){again=true;return}busy=true;$('#save').textContent='Saving…';
- try{await db.doc(DOC).set(JSON.parse(JSON.stringify(state)));$('#save').textContent='Saved'}catch(e){$('#save').textContent='Not saved (on this device only)'}
- busy=false;if(again){again=false;write()}}
+function persist(){state.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}$('#save').textContent='Saved on this device'}
+ready=true;
 // ---- players
 function rows(){const q=$('#q').value.toLowerCase(),po=$('#fpos').value,cl=$('#fclub').value,mn=+$('#fmin').value,so=$('#fsl').checked;
  return P.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!po||p.p===po)&&(!cl||p.c===cl)&&((p.ps??0)>=mn)&&(!so||state.sl[p.id])).sort((a,b)=>{const x=a[sort.k],y=b[sort.k];if(x==null)return 1;if(y==null)return-1;return (x>y?1:x<y?-1:0)*sort.d})}
@@ -141,7 +140,7 @@ const COLS=[['','',''],['n','Player',''],['c','Club',''],['p','Pos',''],['pr','P
 function renderP(){const r=rows().slice(0,250),y=window.scrollY,sc=$('#pt').parentElement,sx=sc?sc.scrollLeft:0;if(sc)sc.style.minHeight=sc.offsetHeight+'px';
  let h='<thead><tr>'+COLS.map(c=>`<th class="${c[2]}" data-k="${c[0]}">${c[1]}${sort.k===c[0]?(sort.d<0?' ▾':' ▴'):''}</th>`).join('')+'</tr></thead><tbody>';
  for(const p of r){const fl=(p.st&&p.st!=='a'?`<span class="tag w" title="${esc(p.news)}">${esc(p.st==='d'?pc(p.ps):p.st.toUpperCase())}</span> `:'')+(p.b.safety_net&&p.b.safety_net>p.xp/2?'<span class="tag" title="Most of xP is the safety-net replacement">net</span> ':'');
-  h+=`<tr class="pl" data-id="${p.id}"><td><button class="star ${state.sl[p.id]?'on':''}" data-s="${p.id}" aria-label="Shortlist ${esc(p.n)}">${state.sl[p.id]?'★':'☆'}</button>${state.sl[p.id]?`<button class="cbtn ${state.sl[p.id].cap?'on':''}" data-c="${p.id}" aria-label="Captain candidate ${esc(p.n)}">C</button>`:''}</td><td>${fl}${esc(p.n)}</td><td>${esc(p.c)}</td><td>${p.p}</td><td class="n">${f(p.pr)}</td><td class="n">${f(p.tot)}</td><td class="n">${f(p.avg,2)}</td><td class="n"><b>${f(p.xp,2)}</b></td><td class="n">${f(p.xpm,2)}</td><td class="n">${pc(p.ps)}</td><td class="n">${p.own==null?'–':f(p.own)+'%'}</td><td class="n">${p.cp==null?'–':f(p.cp)+'%'}</td><td>${esc(p.opp)}</td></tr>`;
+  h+=`<tr class="pl" data-id="${p.id}"><td><button class="star ${state.sl[p.id]?'on':''}" data-s="${p.id}" aria-label="Shortlist ${esc(p.n)}">${state.sl[p.id]?'★':'☆'}</button>${state.sl[p.id]&&HC()?`<button class="cbtn ${state.sl[p.id].cap?'on':''}" data-c="${p.id}" aria-label="Captain candidate ${esc(p.n)}">C</button>`:''}</td><td>${fl}${esc(p.n)}</td><td>${esc(p.c)}</td><td>${p.p}</td><td class="n">${f(p.pr)}</td><td class="n">${f(p.tot)}</td><td class="n">${f(p.avg,2)}</td><td class="n"><b>${f(p.xp,2)}</b></td><td class="n">${f(p.xpm,2)}</td><td class="n">${pc(p.ps)}</td><td class="n">${p.own==null?'–':f(p.own)+'%'}</td><td class="n">${p.cp==null?'–':f(p.cp)+'%'}</td><td>${esc(p.opp)}</td></tr>`;
   if(open===p.id)h+=`<tr class="detail"><td colspan="13">${detail(p)}</td></tr>`}
  $('#pt').innerHTML=h+'</tbody>'+(r.length===250?'<tfoot><tr><td colspan="13" class="note">First 250 shown: filter to narrow.</td></tr></tfoot>':'');bindPT();if(sc){sc.scrollLeft=sx;requestAnimationFrame(()=>{sc.style.minHeight=''})}window.scrollTo(0,y)}
 function detail(p){const e=Object.entries(p.b).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])),mx=Math.max(...e.map(x=>Math.abs(x[1])),.1);
@@ -174,7 +173,7 @@ function renderFX(){$('#fx').innerHTML=D.fixtures.map(g=>{const ko=new Date(g.ko
 const MINP={5:{GK:3,DEF:7,MID:10,FWD:6,pc:4,tot:26,t:'5 entries (core)'},15:{GK:3,DEF:10,MID:14,FWD:8,pc:5,tot:36,t:'15 entries (all)'}};
 function updPool(){const all=Object.keys(state.sl).map(Number).filter(i=>byId[i]),c=all.filter(i=>state.sl[i].core).length,core=$('#poolSel').value==='core';
  $('#poolNote').innerHTML=core?`<b>Will build from the ${c} Core players only.</b>`:(c?`<span class="tag w">Will build from ALL ${all.length} shortlisted</span> ${c} are ticked Core. Set <b>Build from</b> to Core only for the 5-entry build.`:`Will build from all ${all.length} shortlisted. No Core players ticked.`)}
-function renderGaps(){updPool();if(D&&D.meta.kind==='ws'){$('#gaps').innerHTML='';return}const all=Object.keys(state.sl).map(Number).map(i=>byId[i]).filter(Boolean),core=all.filter(p=>state.sl[p.id].core);
+function renderGaps(){updPool();if(true){$('#gaps').innerHTML='';return}const all=Object.keys(state.sl).map(Number).map(i=>byId[i]).filter(Boolean),core=all.filter(p=>state.sl[p.id].core);
  const st=L=>{const c={GK:0,DEF:0,MID:0,FWD:0},gc={};for(const p of L){c[p.p]++;if(p.p==='GK'||p.p==='DEF')gc[p.c]=(gc[p.c]||0)+1}c.pc=Object.values(gc).filter(v=>v>=2).length;c.tot=L.length;return c};
  const A=st(core),B=st(all),cell=(h,n)=>{const g=h-n;return `<td class="n" style="color:${g<0?'var(--berry)':'inherit'}">${h}/${n} <b>${g<0?g:'+'+g}</b></td>`};
  const rows=[['GK','GK'],['DEF','DEF'],['MID','MID'],['FWD','FWD'],['pc','Pair clubs (2+ GK/DEF)'],['tot','Total']];
@@ -188,7 +187,7 @@ function renderSL(){renderGaps();const ids=Object.keys(state.sl).map(Number).fil
  const opts=(v,dflt)=>{let o=dflt?`<option value="">Default (${dm}%)</option>`:'';for(let k=0;k<=n;k++){const p=Math.round(k/n*100);o+=`<option value="${p}" ${v===p?'selected':''}>${p}% · ${k}</option>`}return o};
  const L=ids.map(i=>byId[i]).sort((a,b)=>POS.indexOf(a.p)-POS.indexOf(b.p)||b.xp-a.xp);
  $('#sll').innerHTML=L.length?POS.map(po=>{const g=L.filter(p=>p.p===po);if(!g.length)return'';return `<h3 style="font-size:20px;margin-top:6px">${po} · ${g.length}</h3>`+g.map(p=>{const s=state.sl[p.id];return `<div class="sl"><div><b>${esc(p.n)}</b> <span class="note">${esc(p.c)} · ${f(p.pr)}M · ${f(p.xp,2)} xP · ${f(p.xpm,2)}/m · start ${pc(p.ps)}</span></div>
- <label class="h">Min<br><select data-mn="${p.id}">${opts(s.min||0,false)}</select></label><label class="h">Max<br><select data-mx="${p.id}">${opts(s.max,true)}</select></label><label class="h">Core<br><input type="checkbox" data-co="${p.id}" ${s.core?'checked':''} style="width:30px;height:30px"></label><label class="h">Captain<br><input type="checkbox" data-cp="${p.id}" ${s.cap?'checked':''} style="width:30px;height:30px"></label><button class="b rm" data-s="${p.id}" aria-label="Remove ${esc(p.n)}">Remove</button></div>`}).join('')}).join(''):'<p class="note">No players yet. Tap ☆ on the Players tab.</p>';bindRm();
+ <label class="h">Min<br><select data-mn="${p.id}">${opts(s.min||0,false)}</select></label><label class="h">Max<br><select data-mx="${p.id}">${opts(s.max,true)}</select></label><label class="h">Core<br><input type="checkbox" data-co="${p.id}" ${s.core?'checked':''} style="width:30px;height:30px"></label>${HC()?`<label class="h">Captain<br><input type="checkbox" data-cp="${p.id}" ${s.cap?'checked':''} style="width:30px;height:30px"></label>`:'<span></span>'}<button class="b rm" data-s="${p.id}" aria-label="Remove ${esc(p.n)}">Remove</button></div>`}).join('')}).join(''):'<p class="note">No players yet. Tap ☆ on the Players tab.</p>';bindRm();
  const c=POS.map(po=>po+' '+L.filter(p=>p.p===po).length).join(' · ');$('#slsum').textContent=L.length+' players · '+c}
 $('#sll').addEventListener('change',e=>{const t=e.target;if(t.dataset.co){const o=state.sl[t.dataset.co];if(o){if(t.checked)o.core=1;else delete o.core}persist();renderGaps();return}if(t.dataset.cp){const o=state.sl[t.dataset.cp];if(o){if(t.checked)o.cap=1;else delete o.cap}persist();return}if(t.dataset.mn){state.sl[t.dataset.mn].min=+t.value}if(t.dataset.mx){state.sl[t.dataset.mx].max=t.value===''?null:+t.value}persist()});
 $('#sll').addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){togg(+s.dataset.s)}});
@@ -205,7 +204,7 @@ $('#clubt').addEventListener('change',e=>{const t=e.target;state.clubs=state.clu
 const CFG=['ddP','ddS','gdMax','prB','stkDef','nE','dMax','capMax','ovl','minSp','minPs','noise','capPool','defMode','stkB','stkN','pairN','pairL','autoSp','poolSel'];
 CFG.forEach(k=>$('#'+k).addEventListener('change',()=>{state.cfg[k]=$('#'+k).value;persist();updPool();if(k==='nE'||k==='dMax')renderSL()}));
 function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-function build(){const n=N(),dm=(+$('#dMax').value||60)/100,capMax=+$('#capMax').value||2,ovl=+$('#ovl').value||7,minSp=+$('#minSp').value||0,minPs=+$('#minPs').value||0,nz=(+$('#noise').value||0)/100,B=D.meta.budget,MC=D.meta.max_club,PL=D.meta.pos,SB=+$('#stkB').value||0,PB=+$('#prB').value||0,GDM=+$('#gdMax').value||6,DDP=+$('#ddP').value||0,DDS=$('#ddS').value,SN=+$('#stkN').value||2,PN=+$('#pairN').value||2,CL=state.clubs||{},cmax=c=>Math.min(MC,CL[c]&&CL[c].max!=null?CL[c].max:MC),flagged=c=>!!(CL[c]&&CL[c].flag);
+function build(){const SQ=SZ(),FPm=FP(),HCm=HC(),TB=!!D.meta.tiebreak_budget,n=N(),dm=(+$('#dMax').value||60)/100,capMax=+$('#capMax').value||2,ovl=+$('#ovl').value||7,minSp=+$('#minSp').value||0,minPs=+$('#minPs').value||0,nz=(+$('#noise').value||0)/100,B=D.meta.budget,MC=D.meta.max_club,PL=D.meta.pos,SB=+$('#stkB').value||0,PB=+$('#prB').value||0,GDM=+$('#gdMax').value||6,DDP=+$('#ddP').value||0,DDS=$('#ddS').value,SN=+$('#stkN').value||2,PN=+$('#pairN').value||2,CL=state.clubs||{},cmax=c=>Math.min(MC,CL[c]&&CL[c].max!=null?CL[c].max:MC),flagged=c=>!!(CL[c]&&CL[c].flag);
  const coreOnly=$('#poolSel').value==='core',pool=Object.keys(state.sl).map(Number).map(i=>byId[i]).filter(p=>p&&(p.ps??0)>=minPs&&(!coreOnly||state.sl[p.id].core));
  const out=Object.keys(state.sl).map(Number).map(i=>byId[i]).filter(p=>p&&(p.ps??0)<minPs);
  const warn=[];if(!coreOnly){const nc=pool.filter(p=>state.sl[p.id].core).length;if(nc&&nc<pool.length)warn.push('Built from ALL '+pool.length+' shortlisted players; only '+nc+' are ticked Core. For the 5-entry build, set Build from to Core only.')}if(coreOnly)warn.push('Building from the '+pool.length+' core players only.');for(const c in CL)if(CL[c].flag&&cmax(c)<3)warn.push(c+' is flagged but capped at '+cmax(c)+' per lineup, so it cannot be stacked.');if(out.length)warn.push('Left out (start chance under '+minPs+'): '+out.map(p=>p.n).join(', '));
@@ -223,13 +222,14 @@ function build(){const n=N(),dm=(+$('#dMax').value||60)/100,capMax=+$('#capMax')
   const forced=new Set(),banned=new Set();for(const p of pool){const l=lim(p),c=cnt[p.id]||0;if(c>=l.mx)banned.add(p.id);else if(l.mn-c>=left)forced.add(p.id)}
   const cand=pool.filter(p=>!banned.has(p.id));
   const cp_=$('#capPool').value,capOK=p=>(cc[p.id]||0)<capMax&&(cp_==='all'||(cp_==='top'?topCap.has(p.id):!selCap.size||selCap.has(p.id)));
-  const evalS=S=>{let pr=0,pen=0,obj=0,cap=-1e9;const pc_={GK:0,DEF:0,MID:0,FWD:0},cl={},at={},gd={};for(const p of S){if(p.p==='GK'||p.p==='DEF')gd[p.c]=(gd[p.c]||0)+1;pr+=p.pr;pc_[p.p]++;cl[p.c]=(cl[p.c]||0)+1;if(p.p==='MID'||p.p==='FWD')at[p.c]=(at[p.c]||0)+1;obj+=sc[p.id];if(capOK(p)&&sc[p.id]>cap)cap=sc[p.id]}
-   if(cap<-1e8)pen+=5;else obj+=cap;
+  const evalS=S=>{let pr=0,pen=0,obj=0,cap=HCm?-1e9:0;const pc_={GK:0,DEF:0,MID:0,FWD:0},cl={},at={},gd={};for(const p of S){if(p.p==='GK'||p.p==='DEF')gd[p.c]=(gd[p.c]||0)+1;pr+=p.pr;pc_[p.p]++;cl[p.c]=(cl[p.c]||0)+1;if(p.p==='MID'||p.p==='FWD')at[p.c]=(at[p.c]||0)+1;obj+=sc[p.id];if(HCm&&capOK(p)&&sc[p.id]>cap)cap=sc[p.id]}
+   if(HCm){if(cap<-1e8)pen+=5;else obj+=cap}
+   if(TB)obj+=0.02*(B-pr);
    if(pr>B+1e-9)pen+=(pr-B)*3;if(pr<minSp-1e-9)pen+=(minSp-pr)*1.5;
-   for(const po of POS){pen+=Math.max(0,PL[po][0]-pc_[po])*4+Math.max(0,pc_[po]-PL[po][1])*4}pen+=Math.max(0,pc_.GK+pc_.DEF-GDM)*4;if(DDP){for(const c in gd)if(gd[c]>=2&&(DDS==='all'||(CS[c]||0)>=0.33))obj-=DDP*(gd[c]-1)}
+   for(const po of POS){pen+=Math.max(0,PL[po][0]-pc_[po])*4+Math.max(0,pc_[po]-PL[po][1])*4}if(!FPm)pen+=Math.max(0,pc_.GK+pc_.DEF-GDM)*4;if(DDP){for(const c in gd)if(gd[c]>=2&&(DDS==='all'||(CS[c]||0)>=0.33))obj-=DDP*(gd[c]-1)}
    for(const c in cl)pen+=Math.max(0,cl[c]-cmax(c))*4;
    for(const c in at)if(at[c]>=OM&&OPP[c]&&gd[OPP[c]])pen+=gd[OPP[c]]*4;
-   if(WS){for(const c in gd){const k=gd[c];if(k>=3)pen+=(k-2)*4;if(k>=2)obj-=(CS[c]||0)*k*(k-1)/2}}
+   if(WS){for(const c in gd){const k=gd[c];if(k>=3&&!FPm)pen+=(k-2)*4;if(k>=2)obj-=(CS[c]||0)*k*(k-1)/2}}
    {const sk=STK(S);for(const c in sk)if(sk[c]>=3&&flagged(c)){if((stk[c]||0)<SN2)obj+=SB;else pen+=4}
     if(PB){for(const c in at)if(at[c]===2&&!(sk[c]>=3&&flagged(c))&&!cl[OPP[c]])obj+=PB}}
    if(dmo!=='free'){const dc={};let nd=0;for(const p of S)if(p.p==='GK'||p.p==='DEF'){dc[p.c]=(dc[p.c]||0)+1;nd++}
@@ -238,21 +238,21 @@ function build(){const n=N(),dm=(+$('#dMax').value||60)/100,capMax=+$('#capMax')
    for(const f_ of forced)if(!S.includes(byId[f_]))pen+=6;
    const ids=new Set(S.map(p=>p.id));for(const l of L){let sh=0;for(const p of l.S)if(ids.has(p.id))sh++;pen+=Math.max(0,sh-ovl)*3}
    return{obj:obj-pen*10,pen,pr,cap}};
-  let best=null;if(cand.length<11){warn.push('Lineup '+(k+1)+': only '+cand.length+' players available after exposure caps. Add players or raise Max.');break}
-  for(let r=0;r<12;r++){let S=[...forced].map(i=>byId[i]);const rest=cand.filter(p=>!forced.has(p.id)).sort(()=>R()-.5);for(const p of rest){if(S.length>=11)break;S.push(p)}
-   let cur=evalS(S),T=2;for(let it=0;it<3000;it++){const i=Math.floor(R()*11),o=cand[Math.floor(R()*cand.length)];if(S.includes(o))continue;const S2=S.slice();S2[i]=o;const e=evalS(S2);
+  let best=null;if(cand.length<SQ){warn.push('Lineup '+(k+1)+': only '+cand.length+' players available after exposure caps. Add players or raise Max.');break}
+  for(let r=0;r<12;r++){let S=[...forced].map(i=>byId[i]);const rest=cand.filter(p=>!forced.has(p.id)).sort(()=>R()-.5);for(const p of rest){if(S.length>=SQ)break;S.push(p)}
+   let cur=evalS(S),T=2;for(let it=0;it<3000;it++){const i=Math.floor(R()*SQ),o=cand[Math.floor(R()*cand.length)];if(S.includes(o))continue;const S2=S.slice();S2[i]=o;const e=evalS(S2);
     if(e.obj>cur.obj||R()<Math.exp((e.obj-cur.obj)/T)){S=S2;cur=e}T*=.9985}
    if(!best||(cur.pen<best.e.pen-1e-9)||(Math.abs(cur.pen-best.e.pen)<1e-9&&cur.obj>best.e.obj))best={S,e:cur}}
   if(!best||best.e.pen>1e-6){warn.push('Lineup '+(k+1)+': no lineup meets every rule. Loosen overlap, exposure, captain or spend, or add cheaper players.');if(!best)break}
   const S=best.S.slice().sort((a,b)=>POS.indexOf(a.p)-POS.indexOf(b.p)||b.xp-a.xp);
   const capP=S.filter(capOK).sort((a,b)=>sc[b.id]-sc[a.id])[0]||S.slice().sort((a,b)=>b.xp-a.xp)[0];
-  if(!capOK(capP))warn.push('Lineup '+(k+1)+': no captain candidate fits (they hit their exposure or captain limit), so '+capP.n+' is captain. Tick more candidates or raise their Max.');
+  if(HCm&&!capOK(capP))warn.push('Lineup '+(k+1)+': no captain candidate fits (they hit their exposure or captain limit), so '+capP.n+' is captain. Tick more candidates or raise their Max.');
   const mk=c=>{const m=(D.fixtures||[]).find(g=>g.h===c||g.a===c);return m?m.h+m.a:c},vs=S.filter(p=>p!==capP).sort((a,b)=>b.xp-a.xp),vc=vs.find(p=>mk(p.c)!==mk(capP.c))||vs[0];
   if(dmo==='pair'||dmo==='pair2'){const dc={};for(const p of S)if(p.p==='GK'||p.p==='DEF')dc[p.c]=(dc[p.c]||0)+1;for(const c in dc)if(dc[c]>=2)usedPair[c]=(usedPair[c]||0)+1}
   {const sk=STK(S);for(const c in sk)if(sk[c]>=3)stk[c]=(stk[c]||0)+1}
   for(const p of S)cnt[p.id]=(cnt[p.id]||0)+1;cc[capP.id]=(cc[capP.id]||0)+1;
   const gdx={};for(const p of S)if(p.p==='GK'||p.p==='DEF')gdx[p.c]=(gdx[p.c]||0)+1;const spen=WS?Object.keys(gdx).reduce((a,c)=>a+(CS[c]||0)*gdx[c]*(gdx[c]-1)/2,0):0;
-  L.push({S,cap:capP,vc,xp:S.reduce((a,p)=>a+p.xp,0)+capP.xp-spen,pr:S.reduce((a,p)=>a+p.pr,0),ok:best.e.pen<=1e-6})}
+  L.push({S,cap:capP,vc,xp:S.reduce((a,p)=>a+p.xp,0)+(HCm?capP.xp:0)-spen,pr:S.reduce((a,p)=>a+p.pr,0),ok:best.e.pen<=1e-6})}
  for(const p of pool){const l=lim(p),c=cnt[p.id]||0;if(L.length===n&&c<l.mn)warn.push(p.n+' is in '+c+' lineups, under his Min.')}
  state.builds={at:new Date().toISOString(),cfg:Object.fromEntries(CFG.map(k=>[k,$('#'+k).value])),lineups:L.map(l=>({ids:l.S.map(p=>p.id),cap:l.cap.id,vc:l.vc.id,xp:+l.xp.toFixed(2),pr:+l.pr.toFixed(1),ok:l.ok})),warn};persist();showBuild()}
 const cover=p=>(p.ps??0)>=.9||P.some(q=>q.id!==p.id&&q.c===p.c&&q.p===p.p&&q.pr<=p.pr+1e-9&&(q.ps??0)>=.5);
@@ -263,26 +263,53 @@ function showBuild(){const b=state.builds;if(!b||!b.lineups){$('#sheets').innerH
  const ex={};L.forEach(l=>l.ids.forEach(i=>ex[i]=(ex[i]||0)+1));const caps={};L.forEach(l=>caps[l.cap]=(caps[l.cap]||0)+1);
  let mxo=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const s=new Set(L[i].ids);mxo=Math.max(mxo,L[j].ids.filter(x=>s.has(x)).length)}
  const avg=L.reduce((a,l)=>a+l.xp,0)/(L.length||1);
- $('#bsum').innerHTML=`<p class="note">Built ${new Date(b.at).toLocaleString()} · ${L.length} lineups · average ${f(avg,1)} xP (captain doubled) · most shared by two lineups: ${mxo} · captains: ${Object.entries(caps).map(([i,c])=>esc(byId[i].n.split(' ').slice(-1)[0])+' ×'+c).join(', ')}</p>
+ $('#bsum').innerHTML=`<p class="note">Built ${new Date(b.at).toLocaleString()} · ${L.length} lineups · average ${f(avg,1)} xP${HC()?' (captain doubled)':''} · most shared by two lineups: ${mxo}${HC()?' · captains: '+Object.entries(caps).map(([i,c])=>esc(byId[i].n.split(' ').slice(-1)[0])+' ×'+c).join(', '):''}</p>
  <div class="scroll"><table><thead><tr><th>Exposure</th><th class="n">Lineups</th><th class="n">%</th><th class="n">xP</th></tr></thead><tbody>${Object.entries(ex).sort((a,b)=>b[1]-a[1]).map(([i,c])=>`<tr><td>${esc(byId[i].n)} <span class="note">${esc(byId[i].c)} ${byId[i].p}</span></td><td class="n">${c}</td><td class="n">${Math.round(c/L.length*100)}%</td><td class="n">${f(byId[i].xp,2)}</td></tr>`).join('')}</tbody></table></div>`;
- $('#sheets').innerHTML=L.map((l,k)=>`<div class="ts"><h3>Entry ${k+1}${stkTag(l)}${l.ok?'':' <span class="tag w">breaks a rule</span>'}</h3><div class="note">${f(l.pr)}M · ${f(l.xp,1)} xP</div>${l.ids.some(i=>!cover(byId[i]))?'<div class="note">no cover = under 90% to start and no cheaper teammate (same position, 50%+ to start) for the safety net</div>':''}<ol>${l.ids.map(i=>byId[i]).map(p=>`<li><span class="ps">${p.p}</span><span>${esc(p.n)} ${cover(p)?'':'<span class="tag w" title="Under 90% to start and no cheaper or equal-price teammate in his position with 50%+ start chance: the safety net has no good cover">no cover</span> '}${p.id===l.cap?'<span class="c">C</span>':p.id===l.vc?'<span class="c">VC</span>':''} <span class="ps">${esc(p.c)}</span></span><span class="ps">${f(p.pr)} · ${f(p.xp,1)}</span></li>`).join('')}</ol></div>`).join('')}
-$('#go').onclick=()=>{if(Object.keys(state.sl).filter(i=>$('#poolSel').value!=='core'||state.sl[i].core).length<11){$('#bmsg').textContent='Shortlist (or tick Core on) at least 11 players first.';return}$('#bmsg').textContent='Building…';setTimeout(()=>{build();$('#bmsg').textContent=''},20)};
-$('#copy').onclick=async()=>{const b=state.builds;if(!b)return;const t=b.lineups.map((l,k)=>'Entry '+(k+1)+'\n'+l.ids.map(i=>byId[i]).map(p=>p.p+' '+p.n+' ('+p.c+')'+(p.id===l.cap?' C':p.id===l.vc?' VC':'')).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);$('#bmsg').textContent='Copied'}catch(e){$('#bmsg').textContent='Copy blocked by the browser'}};
-// ---- load
+ $('#sheets').innerHTML=L.map((l,k)=>`<div class="ts"><h3>Entry ${k+1}${stkTag(l)}${l.ok?'':' <span class="tag w">breaks a rule</span>'}</h3><div class="note">${f(l.pr)}M · ${f(l.xp,1)} xP</div>${l.ids.some(i=>!cover(byId[i]))?'<div class="note">no cover = under 90% to start and no cheaper teammate (same position, 50%+ to start) for the safety net</div>':''}<ol>${l.ids.map(i=>byId[i]).map(p=>`<li><span class="ps">${p.p}</span><span>${esc(p.n)} ${cover(p)?'':'<span class="tag w" title="Under 90% to start and no cheaper or equal-price teammate in his position with 50%+ start chance: the safety net has no good cover">no cover</span> '}${HC()?(p.id===l.cap?'<span class="c">C</span>':p.id===l.vc?'<span class="c">VC</span>':''):''} <span class="ps">${esc(p.c)}</span></span><span class="ps">${f(p.pr)} · ${f(p.xp,1)}</span></li>`).join('')}</ol></div>`).join('')}
+$('#go').onclick=()=>{if(Object.keys(state.sl).filter(i=>$('#poolSel').value!=='core'||state.sl[i].core).length<SZ()){$('#bmsg').textContent='Shortlist (or tick Core on) at least '+SZ()+' players first.';return}if(D.meta.lock&&Date.now()>new Date(D.meta.lock).getTime()){$('#bmsg').textContent='This slate has locked.';return}$('#bmsg').textContent='Building…';setTimeout(()=>{build();$('#bmsg').textContent=''},20)};
+$('#copy').onclick=async()=>{const b=state.builds;if(!b)return;const t=b.lineups.map((l,k)=>'Entry '+(k+1)+'\n'+l.ids.map(i=>byId[i]).map(p=>p.p+' '+p.n+' ('+p.c+')'+(HC()?(p.id===l.cap?' C':p.id===l.vc?' VC':''):'')).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);$('#bmsg').textContent='Copied'}catch(e){$('#bmsg').textContent='Copy blocked by the browser'}};
+// ---- load: manifest -> matchday -> slate
+let MAN=null;const DEFS={};
 function applyCfg(){for(const k of CFG)if(state.cfg&&state.cfg[k]!=null)$('#'+k).value=state.cfg[k]}
 function all(){applyCfg();updPool();renderClubs();count();renderP();renderFX();showBuild();if(!$('#shortlist').hidden)renderSL()}
-(async()=>{try{const r=await fetch('data.json');D=await r.json()}catch(e){$('#sub').textContent='Could not load the data file.';return}
- P=D.players;P.forEach(p=>byId[p.id]=p);$('#addl').innerHTML=P.slice().sort((a,b)=>b.xp-a.xp).map(p=>`<option value="${esc(p.n+' · '+p.c+' '+p.p)}">`).join('');const m=D.meta;$('#gw').textContent=m.gw;$('#minSp').max=m.budget;$('#minSp').value=Math.round((m.budget-1)*10)/10;DOC='plans/ucl-'+m.tournament;LS='ws_state_ucl_'+m.tournament;
- $('#sub').textContent=`UCL v1 · ${D.meta.tournament||''} · Budget ${m.budget}M · max ${m.max_club} per club · deadline ${new Date(m.lock).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · data ${m.built_utc} · props ${m.props_utc}`;
- [...new Set(P.map(p=>p.c))].sort().forEach(c=>$('#fclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+const hide=(id,on)=>{const l=$('#'+id).closest('label');if(l)l.style.display=on?'none':''};
+async function loadSlate(id){
+ const ent=MAN.matchdays.flatMap(d=>d.slates).find(s=>String(s.id)===String(id));if(!ent)return;
+ try{localStorage.setItem('ucl_slate',String(id))}catch(e){}
+ $('#slSel').value=String(id);
+ if(!ent.file){D=null;P=[];byId={};$('#sub').textContent=ent.name+' · no projection yet (props for these games are not pulled). Check back after the next refresh.';$('#pt').innerHTML='';$('#fx').innerHTML='';$('#sll').innerHTML='';$('#sheets').innerHTML='';$('#bsum').innerHTML='';$('#bwarn').innerHTML='';$('#poolNote').innerHTML='';$('#clubt').innerHTML='';count();return}
+ $('#sub').textContent='Loading…';
+ try{const r=await fetch(ent.file);D=await r.json()}catch(e){$('#sub').textContent='Could not load '+ent.file;return}
+ P=D.players;byId={};P.forEach(p=>byId[p.id]=p);open=null;sort={k:'xp',d:-1};const m=D.meta;
+ LS='ws_state_ucl_'+m.tournament;state={sl:{},cfg:{},clubs:{},builds:null};
  try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s)state=Object.assign(state,s)}catch(e){}
+ for(const k of CFG)$('#'+k).value=DEFS[k];
+ const early=!!m.free_pos;
+ $('#gw').textContent=m.gw;
+ $('#minSp').max=m.budget;$('#minSp').min=0;$('#minSp').value=early?0:Math.round((m.budget-1)*10)/10;
+ $('#nE').max=m.max_entries||15;$('#nE').value=m.max_entries||15;$('#ovl').max=SZ();$('#ovl').value=early?3:6;$('#capMax').value=m.captains?5:15;
+ if(early){$('#defMode').value='free';$('#dMax').value=60}
+ ['capMax','capPool','defMode','pairL','pairN','gdMax','stkDef','ddP','ddS','prB'].forEach(k=>hide(k,early));
+ const lk=new Date(m.lock);
+ $('#sub').textContent=`${m.name} · ${SZ()} players · Budget ${m.budget}M · max ${m.max_club} per club${m.captains?' · captain '+m.captains+'x':' · no captain'} · lock ${lk.toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${m.frozen?'FROZEN projection':'projection NOT frozen (pre-XI until refreshed)'} · data ${m.built_utc} · props ${m.props_utc}`+(Date.now()>lk.getTime()?' · LOCKED':'');
+ $('#fclub').innerHTML='<option value="">All clubs</option>';[...new Set(P.map(p=>p.c))].sort().forEach(c=>$('#fclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
+ $('#addl').innerHTML=P.slice().sort((a,b)=>b.xp-a.xp).map(p=>`<option value="${esc(p.n+' · '+p.c+' '+p.p)}">`).join('');
+ const old=$('#notes');if(old)old.remove();const el=document.createElement('p');el.id='notes';el.className='note';el.innerHTML=(m.notes||[]).map(esc).join('<br>');$('#players').appendChild(el);
+ all();$('#save').textContent='Saved on this device';
+}
+function fillSlates(rnd){const md=MAN.matchdays.find(d=>String(d.round)===String(rnd))||MAN.matchdays[0];
+ $('#mdSel').value=String(md.round);
+ $('#slSel').innerHTML=md.slates.map(s=>`<option value="${s.id}">${esc(s.name)}${s.kind==='early'?' (6 players)':''}${s.status==='ready'?'':' · no projection yet'}</option>`).join('');return md}
+(async()=>{CFG.forEach(k=>DEFS[k]=$('#'+k).value);
+ try{const r=await fetch('data.json');MAN=await r.json()}catch(e){$('#sub').textContent='Could not load the data file.';return}
+ $('#mdSel').innerHTML=MAN.matchdays.map(d=>`<option value="${d.round}">${esc(d.label)}</option>`).join('');
+ let want=null;try{want=localStorage.getItem('ucl_slate')}catch(e){}
+ const hit=MAN.matchdays.find(d=>d.slates.some(s=>String(s.id)===String(want)));
+ const md=fillSlates(hit?hit.round:MAN.matchdays[0].round);
+ const first=hit?want:(md.slates.find(s=>s.status==='ready')||md.slates[0]).id;
+ $('#mdSel').onchange=()=>{const d=fillSlates($('#mdSel').value);loadSlate((d.slates.find(s=>s.status==='ready')||d.slates[0]).id)};
+ $('#slSel').onchange=()=>loadSlate($('#slSel').value);
  try{const t=localStorage.getItem('ws_tab');if(t)tab(t)}catch(e){}
- all();
- const el=document.createElement('p');el.className='note';el.innerHTML=m.notes.map(esc).join('<br>');$('#players').appendChild(el);
- try{db=window.claude?await claude.use('db'):null}catch(e){db=null}
- if(db){const to=setTimeout(()=>{ready=true;$('#save').textContent='Saved on this device'},10000);
-  try{const s=await db.doc(DOC).get();clearTimeout(to);let v=s&&(s.data?s.data():s);ready=true;
-   if(!(v&&v.sl)&&!state.ts){const o=null,w=o&&(o.data?o.data():o);if(w&&w.sl){const sl={};for(const i in w.sl){sl[i]={...w.sl[i]};delete sl[i].cap}const cfg={...(w.cfg||{})};delete cfg.minSp;v={sl,cfg,clubs:{},builds:null,ts:1};toast('Started from your GW'+(m.gw-1)+' shortlist')}}const had=pend.splice(0);if(v&&v.sl&&Object.keys(v.sl).length&&(had.length||(v.ts||0)>(state.ts||0))){state={sl:v.sl||{},cfg:v.cfg||{},clubs:v.clubs||{},builds:v.builds||null,ts:v.ts||0};for(const [i,on] of had){if(on){if(!state.sl[i])state.sl[i]={min:0,max:null}}else delete state.sl[i]}if(had.length)persist();all()}else if((state.ts||0)>(v&&v.ts||0)){persist()}$('#save').textContent='Synced'}catch(e){clearTimeout(to);ready=true;$('#save').textContent='Saved on this device'}}
- else{ready=true;$('#save').textContent='Saved on this device'}})();
+ $('#slSel').value=String(first);loadSlate(first)})();
 }
 </script></body></html>

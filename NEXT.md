@@ -5,6 +5,8 @@
 - Planner artifact built from `planner/data_1183227.json` (private). Wed main event 1183295 (lock 9 Dec 20:00 UTC): pool done, props not pulled yet.
 
 ## Next step
+0. REFRESH ROUTINE (needed before each lock; Early 17:45 UTC, Main 20:00 UTC on Tue; Wed same): push `requests/props.txt` (first line read, e.g. `--hours 3`), then
+   `python model/daily_proj.py <contest> [--freeze]` per slate, `python scripts/make_planner_data.py --round 6 --frozen <ids>`, copy `planner/` to the artifact and republish.
 1. Tue ~19:00 UTC (XIs out): write `data/manual/overrides_1183227.csv` (player,p_start), push `requests/props.txt` (first line is the one read, e.g. `--hours 3`), re-run
    `python model/daily_proj.py 1183227 --freeze`, `python scripts/make_planner_data.py 1183227 --frozen`, republish the planner data. Owner builds lineups in the planner.
 2. Wed morning: push `requests/props.txt` with `--hours 36` (or covering 9 Dec 20:00 UTC), project 1183295, planner data, publish.

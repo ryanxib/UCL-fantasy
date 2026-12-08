@@ -1,8 +1,10 @@
 """Build the planner data file (data.json) from a UCL projection.
-Usage: python scripts/make_planner_data.py CONTEST [--frozen]   (default: <contest>_latest.csv)
+Usage: python scripts/make_planner_data.py CONTEST [--frozen]      one slate (default: <contest>_latest.csv)
+       python scripts/make_planner_data.py --round 6 [--frozen 1183227,1183194]   every contest of a matchday that has a projection
+                                          + planner/manifest.json (matchday and slate lists for the page)
 Reads:  data/proj/<contest>_{latest|frozen}.csv, data/raw/fanteam/contest_<contest>.json, data/clean/team_lines.csv,
         data/clean/uefa/player_match.csv, data/ref/uefa_matches.csv, model/scoring.py
-Writes: planner/data_<contest>.json   (same shape as the Weekly Special planner's data.json)
+Writes: planner/slates/<contest>.json (one per slate) and planner/manifest.json
 Season columns (Tot, Avg, apps, last matchdays) are UEFA stats scored with the confirmed table. DISPLAY ONLY: they do not
 change xP. Approximation: goals conceded is known only for players on for the whole match and for GKs; others get no
 clean sheet or conceded term, and the win/loss impact term is left out. No keys or personal data are written.
@@ -100,17 +102,58 @@ def main(contest, frozen=False):
         if q["ps"] >= 0.5: byc.setdefault(q["c"], []).append(q)
     top = lambda c: [dict(n=q["n"], ags=q["ags"], xp=q["xp"]) for q in sorted(byc.get(c, []), key=lambda q: -q["ags"])[:4]]
     for g in fixtures: g["toph"], g["topa"] = top(g["h"]), top(g["a"])
-    meta = dict(gw="MD", tournament=int(contest), budget=budget, lock=lock, max_club=max_club,
-                pos={"GK": [1, 1], "DEF": [3, 5], "MID": [2, 5], "FWD": [1, 3]},
-                props_utc=(sorted((ROOT / "data/raw/props").glob("ucl_*.json.gz"))[-1].name[4:17] if list((ROOT / "data/raw/props").glob("ucl_*.json.gz")) else "none"), built_utc=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), kind="ucl", opp_min=1, stack_penalty=True,
-                title="UCL", notes=["UCL planner: projection from bookmaker props (see METHOD.md). Season columns = UEFA MD1-%d stats scored with the table; display only, not in xP." % len(mds)])
+    early = C.game_type == "universal_six"
+    base = dict(gw="MD" + str(C["round"]), tournament=int(contest), name=C["name"], game_type=C.game_type, budget=budget, lock=lock, max_club=max_club,
+                props_utc=(sorted((ROOT / "data/raw/props").glob("ucl_*.json.gz"))[-1].name[4:17] if list((ROOT / "data/raw/props").glob("ucl_*.json.gz")) else "none"),
+                built_utc=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), frozen=bool(frozen), kind="ucl", stack_penalty=True,
+                max_entries=int(C.entries_per_user), proj_file=f.name)
+    if early:   # FanTeam "universal_six": 6 players, no position limits, no captain, tie-break = highest remaining budget (rules screenshot 8 Dec)
+        meta = dict(base, squad=6, free_pos=True, captains=0, tiebreak_budget=True, opp_min=99,
+                    pos={k: [0, 6] for k in ("GK", "DEF", "MID", "FWD")},
+                    notes=["Early Event (6 players, no position limits, no captain). Tie-break: highest remaining budget. Stacking penalty -1/-2/-3 for the 2nd/3rd/4th GK/DEF of a club that keeps a clean sheet."])
+    else:
+        meta = dict(base, squad=11, free_pos=False, captains=int(float(C.captains)), tiebreak_budget=False, opp_min=1,
+                    pos={"GK": [1, 1], "DEF": [3, 5], "MID": [2, 5], "FWD": [1, 3]},
+                    notes=["UCL planner: projection from bookmaker props (see METHOD.md). Season columns = UEFA MD1-%d stats scored with the table; display only, not in xP." % len(mds)])
     return dict(meta=meta, players=players, fixtures=fixtures)
 
 
+def clean(o):
+    if isinstance(o, float) and math.isnan(o): return None
+    if isinstance(o, dict): return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, list): return [clean(v) for v in o]
+    return o
+
+
+def write_slate(c, frozen):
+    d = main(c, frozen)
+    out = ROOT / "planner" / "slates"; out.mkdir(parents=True, exist_ok=True)
+    (out / f"{c}.json").write_text(json.dumps(clean(d), allow_nan=False))
+    return d
+
+
 if __name__ == "__main__":
-    c = sys.argv[1]
-    d = main(c, "--frozen" in sys.argv)
-    (ROOT / "planner").mkdir(exist_ok=True)
-    clean = lambda o: None if isinstance(o, float) and math.isnan(o) else ({k: clean(v) for k, v in o.items()} if isinstance(o, dict) else ([clean(v) for v in o] if isinstance(o, list) else o))
-    (ROOT / "planner" / f"data_{c}.json").write_text(json.dumps(clean(d), allow_nan=False))
-    print(len(d["players"]), "players,", len(d["fixtures"]), "fixtures ->", f"planner/data_{c}.json")
+    args = sys.argv[1:]
+    if "--round" in args:
+        rnd = args[args.index("--round") + 1]
+        fz = set(args[args.index("--frozen") + 1].split(",")) if "--frozen" in args and args.index("--frozen") + 1 < len(args) else set()
+        C = pd.read_csv(ROOT / "data/ref/contests.csv", dtype=str)
+        mdl, slates = {}, []
+        for r in C.sort_values(["starts", "id"]).to_dict("records"):
+            has = (ROOT / "data/proj" / f"{r['id']}_latest.csv").exists() or (ROOT / "data/proj" / f"{r['id']}_frozen.csv").exists()
+            ent = dict(id=int(r["id"]), name=r["name"], kind="early" if r["game_type"] == "universal_six" else "main", round=int(r["round"]), starts=r["starts"],
+                       budget=float(r["budget"]), status="ready" if has else "no_projection", file=None)
+            if has:
+                past = pd.Timestamp(r["starts"]) < pd.Timestamp.now(tz="UTC")
+                is_fz = r["id"] in fz or (past and (ROOT / "data/proj" / f"{r['id']}_frozen.csv").exists()) or (not (ROOT / "data/proj" / f"{r['id']}_latest.csv").exists())
+                d = write_slate(r["id"], is_fz)
+                ent.update(file=f"slates/{r['id']}.json", frozen=bool(is_fz), built_utc=d["meta"]["built_utc"], props_utc=d["meta"]["props_utc"])
+            slates.append(ent)
+        mds = {}
+        for e in slates: mds.setdefault(e["round"], []).append(e)
+        man = dict(matchdays=[dict(round=k, label="MD%d" % k, slates=v) for k, v in sorted(mds.items(), reverse=True)], built_utc=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
+        (ROOT / "planner" / "manifest.json").write_text(json.dumps(man))
+        print("manifest:", [(e["id"], e["status"]) for e in slates])
+    else:
+        d = write_slate(args[0], "--frozen" in args)
+        print(len(d["players"]), "players,", len(d["fixtures"]), "fixtures -> planner/slates/%s.json" % args[0])

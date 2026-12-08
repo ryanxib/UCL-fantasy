@@ -1,5 +1,16 @@
 # Log (newest first)
 
+## 2026-12-08 Rolling planner built (slates)
+- New artifact "UCL planner (rolling, all slates)": matchday selector + slate selector. Files: `planner/index.html`, `planner/manifest.json` (published as data.json), `planner/slates/<contest>.json`.
+  The earlier single-contest page (Tue Main 1183227) is UNTOUCHED as the fallback; its code is kept as `planner/index_v1_fallback.html`.
+- Slates: Tue Main 1183227, Tue Early 1183194 (ready); Wed Main 1183295, Wed Early 1183262 (no projection yet: props not pulled); MD5 1170340 (archive, frozen, locked).
+- Early Event mode (squad 6 owner-confirmed, free positions, max 4 per club, no captain, tie-break = leftover budget via a small bonus, stack penalty -1/-2/-3 via the existing formula, min spend 0).
+  Per-slate saved state `ws_state_ucl_<contest>` (same key as the v1 page: the Tue Main shortlist carries over on the same browser).
+- Converter: `python scripts/make_planner_data.py --round 6 [--frozen id,id]` writes every slate that has a projection + manifest. Slate type comes from contests.csv game_type.
+- Tested headless: slate switching, Early build (6 players, no captain), Main build (11, captain), state kept per slate, MD5 archive shows FROZEN + LOCKED.
+- Not done: Stats and Teams tabs, domestic stats. Page cannot fetch data itself: each refresh = republish.
+- FEY (Feyenoord) has no player prices in the 1183194 game (only Viking priced): FEY uses the UEFA fallback. Real data gap, not a bug.
+
 ## 2026-12-08 Planner scope decisions (owner)
 - Planner becomes ONE ROLLING page: matchday selector, then slate selector. Each slate has its own rules, shortlist and builds (state key per slate; keep the `ws_state_ucl_<contest>` pattern so the Tue 1183227 shortlist survives).
 - Early Events ARE played: rules saved in `data/manual/rules_universal_six_2026-12-08.md` (no position limits, max 4 per club, no captain, tie-break = highest remaining budget, stacking penalty -1/-2/-3, safety net). Squad size (6?) still to confirm.
