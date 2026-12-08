@@ -1,4 +1,4 @@
-# Open stats sources probe 2026-12-08 08:43 UTC
+# Open stats sources probe 2026-12-08 08:44 UTC
 
 source | status | bytes | type | shape | has text
 ---|---|---|---|---|---
@@ -13,7 +13,7 @@ ESPN Turkey teams | 200 | 21172 | application/json | keys: sports | yes
 ESPN Greece teams | 200 | 16823 | application/json | keys: sports | yes
 ESPN Belgium teams | 200 | 22210 | application/json | keys: sports | yes
 ESPN Czech teams | 200 | 209 | application/json | keys: sports | yes
-ESPN Roma roster | 200 | 232499 | application/json;charset=UTF-8 | keys: timestamp,status,season,athletes,team | yes
+ESPN Roma roster | 200 | 232743 | application/json;charset=UTF-8 | keys: timestamp,status,season,athletes,team | yes
 football-data.org Serie A scorers (no key) | 403 | 152 | application/json;charset=UTF-8 | keys: message,errorCode | no
 football-data.org Primeira scorers (no key) | 403 | 152 | application/json;charset=UTF-8 | keys: message,errorCode | no
 api-football (no key) | 403 | 219 | application/json | keys: get,parameters,errors,results,paging,response | yes

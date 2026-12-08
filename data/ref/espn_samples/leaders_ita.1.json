@@ -1,0 +1,33 @@
+{
+ "categories": [
+  "goalsLeaders",
+  "assistsLeaders",
+  "goals",
+  "assists",
+  "shotsOnTarget",
+  "yellowCards",
+  "redCards",
+  "foulsCommitted",
+  "foulsSuffered",
+  "totalShots",
+  "accuratePasses",
+  "saves"
+ ],
+ "first_leader": {
+  "displayValue": "Matches: 13, Goals: 13",
+  "shortDisplayValue": "M: 13, G: 13: A: 3",
+  "value": 13.0,
+  "rel": [
+   "athlete"
+  ],
+  "athlete": {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/seasons/2026/athletes/259481?lang=en&region=us"
+  },
+  "team": {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/seasons/2026/teams/104?lang=en&region=us"
+  },
+  "statistics": {
+   "$ref": "http://sports.core.api.espn.com/v2/sports/soccer/leagues/ita.1/seasons/2026/types/1/athletes/259481/statistics/0?lang=en&region=us"
+  }
+ }
+}
