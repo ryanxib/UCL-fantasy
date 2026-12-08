@@ -191,3 +191,9 @@
 - `scripts/make_planner_stats.py`: stats.json `players` is now a list of every UEFA player with minutes (785; 766 linked to a FanTeam id, field `pid`), with name, club, position.
 - `planner/index.html`: Stats tab lists all players (club filter = all 36 clubs, minutes filter, per 90, points by matchday, shortlist-only still works via pid); removed This-week columns. Teams tab lists all 36 clubs, no slate pinning, no bookmaker columns, no slate filter. Players tab 'Stats ->' link unchanged (jumps by FanTeam id).
 - Tested headless against an artifact-layout copy: no JS errors, search, MD columns, per-90, link jump OK.
+
+## 2026-12-08 16:2x UTC - props and pool refresh, all four slates projected, xP column in Stats tab
+- Pushed requests/props.txt (--hours 30) and requests/pool.txt. Props: 18 games (Tue 9 + Wed 9), credits left 19337. Pool re-pulled for all four contests.
+- `python model/daily_proj.py <id>` (not frozen) for 1183194, 1183227, 1183262, 1183295; slates regenerated; Wed slates now ready.
+- Stats tab: added 'xP wk' and 'Start' columns from the selected slate (blank if player not in it).
+- Still to do before locks: XI check (about 16:45 UTC), overrides if needed, freeze Early (lock 17:45 UTC) then Main (20:00 UTC).

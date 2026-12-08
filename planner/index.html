@@ -87,7 +87,7 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:600}
   <label class="note"><input type="checkbox" id="s90"> Per 90</label><label class="note"><input type="checkbox" id="smd"> Points by matchday</label><label class="note"><input type="checkbox" id="ssl"> Shortlist only</label></div>
  <div class="scroll"><table id="st"></table></div>
  <p class="note" id="sinfo"></p>
- <p class="note"><b>UCL season</b> = UEFA match stats for this season's league phase (matchdays played so far). <b>Pts</b> = those stats scored with the FanTeam table (display only; clean sheet and goals conceded are unknown for subs, so a little low). <b>Per 90</b> needs 180+ minutes, otherwise –. The list covers every club, not only this slate. Open a player in the Players tab and tap Stats → to jump here. Domestic season stats: not loaded yet. Nothing here changes xP.</p>
+ <p class="note"><b>UCL season</b> = UEFA match stats for this season's league phase (matchdays played so far). <b>Pts</b> = those stats scored with the FanTeam table (display only; clean sheet and goals conceded are unknown for subs, so a little low). <b>Per 90</b> needs 180+ minutes, otherwise –. The list covers every club, not only this slate. <b>xP wk</b> and <b>Start</b> come from the selected slate's projection (– if the player is not in it); sort by xP wk to rank this week's players. Open a player in the Players tab and tap Stats → to jump here. Domestic season stats: not loaded yet. Nothing here changes xP.</p>
 </section>
 <section id="teams" hidden>
  <div class="bar"><label class="note"><input type="checkbox" id="ttot"> Totals instead of per game</label><span class="note" id="tinfo"></span></div>
@@ -287,18 +287,18 @@ $('#copy').onclick=async()=>{const b=state.builds;if(!b)return;const t=b.lineups
 let ST=null,ssort={k:'pts',d:-1},tsort={k:null,d:-1},sFocus=null;
 const per90=(v,m)=>m>=180?v/m*90:null;
 function sRows(){const q=$('#sq').value.toLowerCase(),po=$('#spos').value,cl=$('#sclub').value,mn=+$('#smin').value,so=$('#ssl').checked,p90=$('#s90').checked;
- if(!ST)return[];return ST.players.filter(u=>(!q||u.n.toLowerCase().includes(q))&&(!po||u.p===po)&&(!cl||u.c===cl)&&(u.min>=mn||sFocus===u.pid)&&(!so||(u.pid&&state.sl[u.pid]))).map(u=>{const r={id:u.pid?+u.pid:null,n:u.n,c:u.c,p:u.p,apps:u.apps,starts:u.starts,min:u.min,pts:u.pts,avg:u.apps?u.pts/u.apps:null,m:u.m||{}};
+ if(!ST)return[];return ST.players.filter(u=>(!q||u.n.toLowerCase().includes(q))&&(!po||u.p===po)&&(!cl||u.c===cl)&&(u.min>=mn||sFocus===u.pid)&&(!so||(u.pid&&state.sl[u.pid]))).map(u=>{const q=u.pid&&byId[+u.pid],r={id:u.pid?+u.pid:null,n:u.n,c:u.c,p:u.p,xp:q?q.xp:null,ps:q?q.ps:null,apps:u.apps,starts:u.starts,min:u.min,pts:u.pts,avg:u.apps?u.pts/u.apps:null,m:u.m||{}};
   for(const k of ['g','a','sh','sot','tk','sv','yc','rc'])r[k]=p90&&k!=='yc'&&k!=='rc'?per90(u[k],u.min):u[k];return r})}
 function renderStats(){const body=$('#st');if(!body)return;
  if(!ST){body.innerHTML='<tbody><tr><td class="note">Stats file not loaded.</td></tr></tbody>';return}
  const smd=$('#smd').checked,mds=ST.mds||[];
- const C=[['n','Player',''],['c','Club',''],['p','Pos',''],['apps','Apps','n'],['starts','St','n'],['min','Min','n'],['pts','Pts','n'],['avg','Avg','n'],['g','G','n'],['a','A','n'],['sh','Sh','n'],['sot','SoT','n'],['tk','Tk','n'],['sv','Sv','n'],['yc','YC','n'],['rc','RC','n']];
+ const C=[['n','Player',''],['c','Club',''],['p','Pos',''],['xp','xP wk','n'],['ps','Start','n'],['apps','Apps','n'],['starts','St','n'],['min','Min','n'],['pts','Pts','n'],['avg','Avg','n'],['g','G','n'],['a','A','n'],['sh','Sh','n'],['sot','SoT','n'],['tk','Tk','n'],['sv','Sv','n'],['yc','YC','n'],['rc','RC','n']];
  if(smd)mds.forEach(k=>C.push(['md_'+k,k.replace('MD','M'),'n']));
  const R=sRows();R.forEach(r=>{for(const k of mds)r['md_'+k]=r.m[k]??null});
  const k=ssort.k;R.sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return(x>y?1:x<y?-1:0)*ssort.d});
- const p90=$('#s90').checked,fm=(k,v)=>v==null?'–':(k==='n'||k==='c'||k==='p')?esc(v):k==='avg'?f(v,2):(k==='pts'||k.startsWith('md_'))?f(v):(p90&&['g','a','sh','sot','tk','sv'].includes(k))?f(v,2):String(Math.round(v*100)/100);
+ const p90=$('#s90').checked,fm=(k,v)=>v==null?'–':(k==='n'||k==='c'||k==='p')?esc(v):k==='ps'?pc(v):k==='xp'||k==='avg'?f(v,2):(k==='pts'||k.startsWith('md_'))?f(v):(p90&&['g','a','sh','sot','tk','sv'].includes(k))?f(v,2):String(Math.round(v*100)/100);
  const g=(n,c)=>`<th colspan="${c}" style="text-align:center;color:var(--ink);cursor:default">${n}</th>`;
- let t='<thead><tr>'+g('',3)+g('UCL season (UEFA stats)'+(p90?' · per 90':''),C.length-3)+'</tr><tr>'+C.map(c=>`<th class="${c[2]}" data-k="${c[0]}">${c[1]}${ssort.k===c[0]?(ssort.d<0?' ▾':' ▴'):''}</th>`).join('')+'</tr></thead><tbody>';
+ let t='<thead><tr>'+g('',3)+g('This slate',2)+g('UCL season (UEFA stats)'+(p90?' · per 90':''),C.length-5)+'</tr><tr>'+C.map(c=>`<th class="${c[2]}" data-k="${c[0]}">${c[1]}${ssort.k===c[0]?(ssort.d<0?' ▾':' ▴'):''}</th>`).join('')+'</tr></thead><tbody>';
  for(const r of R.slice(0,800))t+=`<tr class="pl" ${sFocus!=null&&sFocus===r.id?'data-focus="1" style="background:var(--chip);outline:2px solid var(--gold)"':''}>`+C.map(c=>`<td class="${c[2]}">${c[0]==='n'?(r.id&&state.sl[r.id]?'★ ':'')+esc(r.n):fm(c[0],r[c[0]])}</td>`).join('')+'</tr>';
  body.innerHTML=t+'</tbody>';
  $('#sinfo').textContent=R.length+' of '+ST.players.length+' players with UCL minutes'+""+' · UEFA stats '+(ST.mds||[]).join(', ')+' · built '+ST.built_utc;

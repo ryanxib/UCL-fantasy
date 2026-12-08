@@ -25,3 +25,5 @@
 7. Raw prices policy (option A): review at stage 4. UEFA stats MD5 not pulled yet (`requests/uefa_stats.txt`).
 
 - 2026-12-08 14:xx: Stats/Teams tabs are global (all clubs/players). Refresh still needs stats.json rebuilt after each matchday.
+
+- 2026-12-08 16:30 UTC: projections refreshed (pre-XI) for all 4 slates. Next: re-pull pool once XIs are out, set overrides, freeze 1183194 before 17:45 UTC and 1183227 before 20:00 UTC, republish.
