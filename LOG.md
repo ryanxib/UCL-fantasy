@@ -1,5 +1,10 @@
 # Log (newest first)
 
+## 2026-12-08 Planner scope decisions (owner)
+- Planner becomes ONE ROLLING page: matchday selector, then slate selector. Each slate has its own rules, shortlist and builds (state key per slate; keep the `ws_state_ucl_<contest>` pattern so the Tue 1183227 shortlist survives).
+- Early Events ARE played: rules saved in `data/manual/rules_universal_six_2026-12-08.md` (no position limits, max 4 per club, no captain, tie-break = highest remaining budget, stacking penalty -1/-2/-3, safety net). Squad size (6?) still to confirm.
+- Order: (1) slate selector rebuild after tonight's lock, (2) UCL Stats + Teams tabs, (3) domestic stats (ESPN). No refactor before tonight's lock.
+
 ## 2026-12-08 Research: open sources for domestic player season stats (option 3)
 - Question: can an Action pull domestic-league per-player season stats from open sources? (WhoScored and Transfermarkt: not probed, blocked here and terms forbid scraping.)
 - `open_stats` Action (`requests/open_stats.txt`, `scripts/probe_open_stats.py`, `scripts/probe_espn.py`) -> `data/ref/open_stats_probe.md`, `data/ref/espn_probe.md`, samples in `data/ref/espn_samples/`.

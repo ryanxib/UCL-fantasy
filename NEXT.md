@@ -11,6 +11,7 @@
 3. Post-matchday: score frozen projections v actual points (stage 4). MD5 frozen projection (1170340) was never scored: do this first.
 
 ## Open items
+00. Planner rebuild (rolling page, slates, Early Events as slates): see LOG 8 Dec. Needs: Early Event squad size (6?). Start after Tue 8 Dec lock (20:00 UTC).
 0. Domestic season stats: ESPN open API works (LOG 8 Dec). Next if wanted: `fetch_espn_stats.py` (teams -> rosters -> athlete stats for MD6 clubs), link to pool by name + club, show as flag columns in the planner. Not in xP.
 1. Early events (`universal_six`, 2 games, no captain) not modelled. Owner to decide if worth it.
 2. Roma (Sporting @ Roma): no player props at 06:40 UTC: fallback in use. Re-pull before lock.
