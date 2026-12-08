@@ -7,6 +7,7 @@ import re, unicodedata
 TEAM_ALIAS = {
     "man city": "manchester city", "man utd": "manchester united", "spurs": "tottenham hotspur",
     "tottenham": "tottenham hotspur", "newcastle": "newcastle united",
+    "psg": "paris saint germain", "bayern munchen": "bayern munich",   # UCL, 8 Dec 2026: FanTeam names v Odds API names
 }
 
 

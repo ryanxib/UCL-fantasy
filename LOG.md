@@ -1,5 +1,19 @@
 # Log (newest first)
 
+## 2026-12-08 MD6 start: contests, planner, first projection
+- Owner sent 4 MD6 contests (screens: `data/manual/contests_md6_2026-12-08.md`). Pool Action ran for all 4 (clean).
+  Main events (football type, budget 115 Tue / 110 Wed, max 3 per club, captain 2x, safety net team): 1183227 Tue (7 games), 1183295 Wed (7 games).
+  Early events (1183194 Tue, 1183262 Wed) are game type `universal_six`: 2 games, 4 per club, no captain, budgets 67 / 62. NOT the 11-man game: not projected or built (model not made for it).
+- Props Action 06:40 UTC, `--hours 30` (Tuesday's 9 games): clean. Credits 19520 -> 19337 (183 used for 9 games). No player props yet for Sporting @ Roma (ROM fallback).
+- BUG FIXED: `model/names.py` TEAM_ALIAS: FanTeam "PSG" and "Bayern Munchen" did not match Odds API names, so 49 players (PSG, FCB) were silently left out of the first run
+  (warning line only). Added both aliases: 355 of 355 project. Check this warning line on every run.
+- Projection 1183227 run 06:42 UTC (props 06:40 UTC), NOT frozen yet: needs props refresh + start overrides once XIs are out (~19:00 UTC), then `--freeze`.
+- NEW planner: `scripts/make_planner_data.py CONTEST [--frozen]` -> `planner/data_<contest>.json`; `planner/index.html` = the Weekly Special planner page
+  adapted for UCL (labels, spend default = budget - 1, UCL save key, no ownership columns). Tested in a headless browser: 60 shortlisted -> 5 lineups, rules respected.
+  Season columns (Tot, Avg, points by matchday) = UEFA MD1-4 stats scored with `model/scoring.py`: DISPLAY ONLY, not in xP. Clean sheet / conceded unknown for subs: they run a little low.
+  Published (private) as an artifact: data.json from `planner/data_1183227.json`.
+- `tests/test_stage2.py` asserts fallback = exactly FCP/FEY for 1170340: it now fails because it reads the CURRENT props files. Test needs pinning to saved inputs (TODO). It also rewrites `data/proj/1170340_*`: do not run it before a matchday.
+
 ## 2026-11-24 Stage 2 built: projection
 - Owner approved step 7 fallback (games with no player props: UEFA MD1-4 per-90 shares, flagged).
 - Copied from `ryanxib/epl.dfs` commit efa3cb9: `model/team_lines.py`, `model/score_matrix.py` (unchanged). `model/daily_proj.py`

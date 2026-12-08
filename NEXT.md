@@ -1,29 +1,20 @@
 # Next
 
-## State (24 Nov 2026, ~14:30 UTC)
-- Stages 0, 1, 2 done. Projection: `python model/daily_proj.py CONTEST [--freeze]` -> `data/proj/`.
-- Contest 1170340 (Tue Main Event, 7 games 20:00 UTC) projected and frozen with 09:35 UTC props (first version).
-- Scoring confirmed. UEFA MD1-4 stats and FanTeam MD2-4 points in the repo.
+## State (8 Dec 2026, ~06:45 UTC)
+- MD6. Pool done for 4 contests. Props pulled 06:40 UTC (Tuesday games). Main event 1183227 (Tue, 7 games, lock 20:00 UTC) projected, NOT frozen.
+- Planner artifact built from `planner/data_1183227.json` (private). Wed main event 1183295 (lock 9 Dec 20:00 UTC): pool done, props not pulled yet.
 
 ## Next step
-1. Tonight, if entering 1170340: once XIs are out (~19:00 UTC) refresh props (`requests/props.txt`), write overrides
-   (`data/manual/overrides_1170340.csv`: player,p_start), re-run, re-freeze before 20:00 UTC. Lineup build = stage 3.
-2. Wednesday MD5 games: owner sends contest id(s) -> pool Action; props pull with `--hours` covering 25 Nov 20:00 UTC.
-3. Stage 3 (lineups and freeze), a build chat.
+1. Tue ~19:00 UTC (XIs out): write `data/manual/overrides_1183227.csv` (player,p_start), push `requests/props.txt` (first line is the one read, e.g. `--hours 3`), re-run
+   `python model/daily_proj.py 1183227 --freeze`, `python scripts/make_planner_data.py 1183227 --frozen`, republish the planner data. Owner builds lineups in the planner.
+2. Wed morning: push `requests/props.txt` with `--hours 36` (or covering 9 Dec 20:00 UTC), project 1183295, planner data, publish.
+3. Post-matchday: score frozen projections v actual points (stage 4). MD5 frozen projection (1170340) was never scored: do this first.
 
 ## Open items
-1. Scoring CONFIRMED 24 Nov (rules screenshots + UEFA stats v FanTeam points, 93% match; METHOD.md). A goal is not also a
-   shot on target. Open: GK save count (UEFA runs 1-2 above FanTeam).
-2. Meaning of the screen icons "P", captain-style, shield on contest 1170340: TBC (likely captain + safety net).
-3. Coverage gaps: Porto @ Feyenoord still had no player props at 11:20 UTC (see `data/ref/props_coverage.md`) and is IN
-   contest 1170340. Re-run `coverage` closer to kick-off (1 credit per game).
-   Stage 2 needs a fallback for games without props. Decide in stage 2.
-4. `team_latest.csv` includes `h2h_lay` rows: ignore in stage 2.
-5. `epl.dfs` has the name-key bug fixed here (Ø, ß, Ł dropped). Fix there in an EPL chat.
-6. Raw prices policy (option A): review at stage 4.
-7. Past FanTeam points: `data/clean/points/ucl_points_md{2,3,4}.csv`. Coverage MD1 0/18, MD2 14/18, MD3 14/18, MD4 7/18 games
-   (dailies skip 18:45 CET games; no dailies found for MD1 or MD4 Tue). Flag only until it lowers projection error.
-8. UEFA stats MD1-4 DONE: `data/clean/uefa/player_match.csv` (all 72 games; minutes, goals, assists, SoT, saves, tackles, CS,
-   cards). After each matchday: commit `requests/uefa_stats.txt` with the new matchday list to refresh.
-   Linked to FanTeam ids for MD2-4 (`data/clean/points/link_uefa_fanteam.csv`). Next: points from stats for all players
-   (needs goal times for subs: UEFA events/lineups) in stage 2.
+1. Early events (`universal_six`, 2 games, no captain) not modelled. Owner to decide if worth it.
+2. Roma (Sporting @ Roma): no player props at 06:40 UTC: fallback in use. Re-pull before lock.
+3. `tests/test_stage2.py` reads live props and rewrites 1170340 files: pin to saved inputs.
+4. Icons P / captain-style / shield on contest screens: TBC. Contest JSON says captain 2x, safety net team for the main events.
+5. DEF / MID may run 0.3-0.4 high (24 Nov level check): calibrate in stage 4, not by eye.
+6. Stage 3 builder = the planner page (adapted Weekly Special), not `lineup_build.py`. PLAN.md to be updated.
+7. Raw prices policy (option A): review at stage 4. UEFA stats MD5 not pulled yet (`requests/uefa_stats.txt`).

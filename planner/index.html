@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCL planner</title>
+<meta name="claude:search" content="A fantasy football lineup planner for Champions League matchdays. Players are ranked by projected points built from bookmaker prices; you shortlist players, set exposure limits, and build several lineups under budget, club and captain rules. Tabs for players, fixtures, shortlist and build; green and red team-sheet style. Similar to a daily fantasy optimiser.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a working team-sheet tool, calm and exact, like a club analyst's matchday pack.
@@ -271,7 +272,7 @@ $('#copy').onclick=async()=>{const b=state.builds;if(!b)return;const t=b.lineups
 function applyCfg(){for(const k of CFG)if(state.cfg&&state.cfg[k]!=null)$('#'+k).value=state.cfg[k]}
 function all(){applyCfg();updPool();renderClubs();count();renderP();renderFX();showBuild();if(!$('#shortlist').hidden)renderSL()}
 (async()=>{try{const r=await fetch('data.json');D=await r.json()}catch(e){$('#sub').textContent='Could not load the data file.';return}
- P=D.players;P.forEach(p=>byId[p.id]=p);$('#addl').innerHTML=P.slice().sort((a,b)=>b.xp-a.xp).map(p=>`<option value="${esc(p.n+' · '+p.c+' '+p.p)}">`).join('');const m=D.meta;$('#gw').textContent=m.gw;DOC='plans/ucl-'+m.tournament;LS='ws_state_ucl_'+m.tournament;
+ P=D.players;P.forEach(p=>byId[p.id]=p);$('#addl').innerHTML=P.slice().sort((a,b)=>b.xp-a.xp).map(p=>`<option value="${esc(p.n+' · '+p.c+' '+p.p)}">`).join('');const m=D.meta;$('#gw').textContent=m.gw;$('#minSp').max=m.budget;$('#minSp').value=Math.round((m.budget-1)*10)/10;DOC='plans/ucl-'+m.tournament;LS='ws_state_ucl_'+m.tournament;
  $('#sub').textContent=`UCL v1 · ${D.meta.tournament||''} · Budget ${m.budget}M · max ${m.max_club} per club · deadline ${new Date(m.lock).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · data ${m.built_utc} · props ${m.props_utc}`;
  [...new Set(P.map(p=>p.c))].sort().forEach(c=>$('#fclub').insertAdjacentHTML('beforeend',`<option>${esc(c)}</option>`));
  try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s)state=Object.assign(state,s)}catch(e){}
