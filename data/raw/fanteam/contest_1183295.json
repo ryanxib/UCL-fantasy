@@ -1,0 +1,847 @@
+{
+ "gameweeks": null,
+ "fantasyTeams": [
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  }
+ ],
+ "tournament": {
+  "id": 1183295,
+  "tab": "admin_created",
+  "createdAt": "2026-12-04T18:39:47.011Z",
+  "registrationTime": "2026-12-09T20:00:00.000Z",
+  "userId": null,
+  "whiteLabelId": 1,
+  "gameId": 99702,
+  "hierarchy": "official",
+  "name": "Wednesday Main Event",
+  "maxFantasyTeams": 0,
+  "maxFantasyTeamsPerUser": 15,
+  "rakeRate": "0.00",
+  "cutRate": "14.00",
+  "currency": "EUR",
+  "guaranteedPrizePoolAmount": "1840.00",
+  "prizeDistributionRatio": 17,
+  "copies": 0,
+  "details": {
+   "budget": 110,
+   "captains": 2,
+   "safetyNet": "team",
+   "maxPlayersPerTeam": 3,
+   "substitutionTiming": "startOfMatch",
+   "cleanSheetStackPenalty": 1,
+   "cancellationCompensation": 0.5,
+   "network": true,
+   "transferType": "classic",
+   "welcomeWizard": null,
+   "betflexAiEnabled": true,
+   "beginner_friendly": true,
+   "miniLeaguesEnabled": false,
+   "prizeDistributions": [
+    {
+     "prizeScope": "total",
+     "scopeIndices": [
+      0
+     ],
+     "prizeDistributionMin": 0,
+     "prizeDistributionType": "normal",
+     "prizeDistributionRatio": 17,
+     "prizeDistributionWeight": 1
+    }
+   ],
+   "featuredTournaments": [
+    1183294
+   ],
+   "enableFixturesMatrix": false,
+   "prizeDistributionMin": 0,
+   "prizeDistributionWeight": 1
+  },
+  "winnerDeclaredAt": null,
+  "baseCurrencyMultiplier": "1.00000000",
+  "prizeDistributionType": "normal",
+  "clients": [
+   1,
+   3,
+   24,
+   97,
+   144,
+   145,
+   151,
+   152
+  ],
+  "matchCollectionId": 99702,
+  "buyIn": 1.98,
+  "rake": 0.32,
+  "cost": 2.3,
+  "type": "fantasy",
+  "gameType": "football",
+  "ruleVersion": 13,
+  "maxPlayersPerTeam": 3,
+  "substitutes": 0,
+  "goalkeeperSubstitutes": 0,
+  "budget": 110,
+  "maxTransfersPerGameweek": 0,
+  "maxTransfersTotal": null,
+  "captains": 2,
+  "transferPenalty": 4,
+  "passwordProtected": false,
+  "fantasyTeamsCount": "30",
+  "prizePoolAmount": "1840.00",
+  "status": "waiting"
+ },
+ "matchCollection": {
+  "id": 99702,
+  "late": "true",
+  "type": "fantasy",
+  "early": true,
+  "endTime": "2026-12-09T22:00:00+00:00",
+  "endTimes": {
+   "6": "2026-12-09T22:00:00+00:00"
+  },
+  "gameType": "football",
+  "metadata": {
+   "late": true,
+   "early": true,
+   "match_count": 7,
+   "has_non_bouts": true
+  },
+  "gameRules": {
+   "budget": 110,
+   "captains": 2,
+   "safetyNet": "team",
+   "maxPlayersPerTeam": 3,
+   "substitutionTiming": "startOfMatch",
+   "cleanSheetStackPenalty": 1,
+   "cancellationCompensation": 0.5
+  },
+  "gameScope": "single",
+  "gameweeks": [
+   6
+  ],
+  "seasonIds": [
+   2026
+  ],
+  "startTime": "2026-12-09T20:00:00+00:00",
+  "matchCount": 7,
+  "startTimes": {
+   "6": "2026-12-09T20:00:00+00:00"
+  },
+  "dreamTeamId": 134801332,
+  "hasNonBouts": "true",
+  "ruleVersion": 13
+ },
+ "tournamentBuyins": [
+  {
+   "id": "1183295|1|BGN",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "BGN",
+   "multiplier": 1.95,
+   "buyIn": 3.86,
+   "rake": 0.62,
+   "cost": 4.48
+  },
+  {
+   "id": "1183295|1|BRL",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "BRL",
+   "multiplier": 6.52173913,
+   "buyIn": 12.91,
+   "rake": 2.09,
+   "cost": 15
+  },
+  {
+   "id": "1183295|1|CAD",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "CAD",
+   "multiplier": 1.6,
+   "buyIn": 3.17,
+   "rake": 0.51,
+   "cost": 3.68
+  },
+  {
+   "id": "1183295|1|CNY",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "CNY",
+   "multiplier": 8,
+   "buyIn": 15.84,
+   "rake": 2.56,
+   "cost": 18.4
+  },
+  {
+   "id": "1183295|1|GBP",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "GBP",
+   "multiplier": 0.86956522,
+   "buyIn": 1.72,
+   "rake": 0.28,
+   "cost": 2
+  },
+  {
+   "id": "1183295|1|GHS",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "GHS",
+   "multiplier": 12.5,
+   "buyIn": 24.75,
+   "rake": 4,
+   "cost": 28.75
+  },
+  {
+   "id": "1183295|1|IDR",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "IDR",
+   "multiplier": 19000,
+   "buyIn": 37620,
+   "rake": 6080,
+   "cost": 43700
+  },
+  {
+   "id": "1183295|1|INR",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "INR",
+   "multiplier": 115,
+   "buyIn": 227.7,
+   "rake": 36.8,
+   "cost": 264.5
+  },
+  {
+   "id": "1183295|1|KZT",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "KZT",
+   "multiplier": 635,
+   "buyIn": 1257.3,
+   "rake": 203.2,
+   "cost": 1460.5
+  },
+  {
+   "id": "1183295|1|MXN",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "MXN",
+   "multiplier": 21.5,
+   "buyIn": 42.57,
+   "rake": 6.88,
+   "cost": 49.45
+  },
+  {
+   "id": "1183295|1|PHP",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "PHP",
+   "multiplier": 65,
+   "buyIn": 128.7,
+   "rake": 20.8,
+   "cost": 149.5
+  },
+  {
+   "id": "1183295|1|USD",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "USD",
+   "multiplier": 1,
+   "buyIn": 1.98,
+   "rake": 0.32,
+   "cost": 2.3
+  },
+  {
+   "id": "1183295|1|ZMW",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "currency": "ZMW",
+   "multiplier": 27.5,
+   "buyIn": 54.45,
+   "rake": 8.8,
+   "cost": 63.25
+  }
+ ],
+ "tournamentConnections": [
+  {
+   "id": "1183295|1",
+   "tournamentId": 1183295,
+   "whiteLabelId": 1,
+   "highlightPriority": null,
+   "clientFantasyTeamsCount": 6,
+   "clientEntrantsCount": 6
+  }
+ ],
+ "total": "30",
+ "realMatches": [
+  {
+   "id": 4498531,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "2.36",
+     "draw": "4.28",
+     "home": "2.92",
+     "over": "1.62",
+     "score": 2.5,
+     "under": "2.62"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-04T23:29:46.966Z",
+    "lastUpdateBy": "6adf48c84cb02cb6cf56960d",
+    "expectedGoals": [
+     1.5,
+     1.69
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa7463d7ebc5067",
+   "startTime": "2026-12-09T20:00:00+00:00",
+   "updatedAt": "2026-12-07T10:43:40.684+00:00",
+   "realTeamIds": [
+    125009,
+    125010
+   ]
+  },
+  {
+   "id": 4498526,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "5.73",
+     "draw": "5.11",
+     "home": "1.59",
+     "over": "1.57",
+     "score": 2.5,
+     "under": "2.77"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-04T22:31:35.627Z",
+    "lastUpdateBy": "6adf48c84cb02cb6cf56960d",
+    "expectedGoals": [
+     2.21,
+     1.08
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa7461ffbbc5034",
+   "startTime": "2026-12-09T20:00:00+00:00",
+   "updatedAt": "2026-12-07T10:43:40.684+00:00",
+   "realTeamIds": [
+    125018,
+    125016
+   ]
+  },
+  {
+   "id": 4498525,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "3.12",
+     "draw": "4.50",
+     "home": "2.19",
+     "over": "1.50",
+     "score": 2.5,
+     "under": "2.99"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-04T22:45:10.985Z",
+    "lastUpdateBy": "6adf48c84cb02cb6cf56960d",
+    "expectedGoals": [
+     1.88,
+     1.55
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa746a501bc503c",
+   "startTime": "2026-12-09T20:00:00+00:00",
+   "updatedAt": "2026-12-07T10:43:40.684+00:00",
+   "realTeamIds": [
+    125011,
+    124995
+   ]
+  },
+  {
+   "id": 4498528,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "2.62",
+     "draw": "4.31",
+     "home": "2.59",
+     "over": "1.59",
+     "score": 2.5,
+     "under": "2.71"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-04T23:01:24.058Z",
+    "lastUpdateBy": "6adf48c84cb02cb6cf56960d",
+    "expectedGoals": [
+     1.63,
+     1.62
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa74686d1bc507d",
+   "startTime": "2026-12-09T20:00:00+00:00",
+   "updatedAt": "2026-12-07T10:43:40.684+00:00",
+   "realTeamIds": [
+    124997,
+    125000
+   ]
+  },
+  {
+   "id": 4498530,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "4.81",
+     "draw": "4.82",
+     "home": "1.71",
+     "over": "1.57",
+     "score": 2.5,
+     "under": "2.75"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-04T23:20:57.543Z",
+    "lastUpdateBy": "6adf48c84cb02cb6cf56960d",
+    "expectedGoals": [
+     2.1,
+     1.18
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa74693ffbc5049",
+   "startTime": "2026-12-09T20:00:00+00:00",
+   "updatedAt": "2026-12-07T10:43:40.684+00:00",
+   "realTeamIds": [
+    125019,
+    125017
+   ]
+  },
+  {
+   "id": 4498527,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "1.93",
+     "draw": "4.62",
+     "home": "3.78",
+     "over": "1.52",
+     "score": 2.5,
+     "under": "2.91"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-04T22:52:26.438Z",
+    "lastUpdateBy": "6adf48c84cb02cb6cf56960d",
+    "expectedGoals": [
+     1.38,
+     2
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa74634ecbc5079",
+   "startTime": "2026-12-09T20:00:00+00:00",
+   "updatedAt": "2026-12-07T10:43:40.684+00:00",
+   "realTeamIds": [
+    124986,
+    125014
+   ]
+  },
+  {
+   "id": 4498529,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "3.45",
+     "draw": "4.27",
+     "home": "2.10",
+     "over": "1.69",
+     "score": 2.5,
+     "under": "2.45"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-04T23:07:10.850Z",
+    "lastUpdateBy": "6adf48c84cb02cb6cf56960d",
+    "expectedGoals": [
+     1.75,
+     1.32
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa746decbbc504a",
+   "startTime": "2026-12-09T20:00:00+00:00",
+   "updatedAt": "2026-12-07T10:43:40.684+00:00",
+   "realTeamIds": [
+    125012,
+    125005
+   ]
+  }
+ ],
+ "realTeams": [
+  {
+   "id": 125009,
+   "abbr": "ASK",
+   "name": "LASK",
+   "extra": {},
+   "shirtId": 37137,
+   "emblemId": 37136,
+   "sportyId": "6a91271edd0d62a09d063b2a",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/37137.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/37136.svg"
+  },
+  {
+   "id": 125010,
+   "abbr": "FEN",
+   "name": "Fenerbahçe",
+   "extra": {},
+   "shirtId": 40334,
+   "emblemId": 40307,
+   "sportyId": "6a91271edd0d625fa6063b15",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40334.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40307.svg"
+  },
+  {
+   "id": 125018,
+   "abbr": "LIV",
+   "name": "Liverpool",
+   "extra": {},
+   "shirtId": 40278,
+   "emblemId": 32218,
+   "sportyId": "6a91271edd0d62f8b9063b33",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40278.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/32218.svg"
+  },
+  {
+   "id": 125016,
+   "abbr": "FCP",
+   "name": "Porto",
+   "extra": {},
+   "shirtId": 40339,
+   "emblemId": 40312,
+   "sportyId": "6a91271edd0d62125b063b34",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40339.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40312.svg"
+  },
+  {
+   "id": 125011,
+   "abbr": "LEN",
+   "name": "Lens",
+   "extra": {},
+   "shirtId": 40335,
+   "emblemId": 40308,
+   "sportyId": "6a91271edd0d623a36063b2e",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40335.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40308.svg"
+  },
+  {
+   "id": 124995,
+   "abbr": "BOD",
+   "name": "Bodø / Glimt",
+   "extra": {},
+   "shirtId": 40156,
+   "emblemId": 40155,
+   "sportyId": "6a91271edd0d627213063b22",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40156.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40155.svg"
+  },
+  {
+   "id": 124997,
+   "abbr": "BVB",
+   "name": "Borussia Dortmund",
+   "extra": {},
+   "shirtId": 40325,
+   "emblemId": 40298,
+   "sportyId": "6a91271edd0d6228bc063b31",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40325.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40298.svg"
+  },
+  {
+   "id": 125000,
+   "abbr": "INT",
+   "name": "Inter",
+   "extra": {},
+   "shirtId": 40327,
+   "emblemId": 40300,
+   "sportyId": "6a91271edd0d629b98063b28",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40327.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40300.svg"
+  },
+  {
+   "id": 125019,
+   "abbr": "VFB",
+   "name": "Stuttgart",
+   "extra": {},
+   "shirtId": 40342,
+   "emblemId": 40341,
+   "sportyId": "6a9158e24aa74692a4b50bd5",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40342.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40341.svg"
+  },
+  {
+   "id": 125017,
+   "abbr": "LOSC",
+   "name": "Lille",
+   "extra": {},
+   "shirtId": 40340,
+   "emblemId": 40313,
+   "sportyId": "6a91271edd0d6215c6063b35",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40340.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40313.svg"
+  },
+  {
+   "id": 124986,
+   "abbr": "PSV",
+   "name": "PSV",
+   "extra": {},
+   "shirtId": 40316,
+   "emblemId": 40290,
+   "sportyId": "6a91271edd0d62ab35063b19",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40316.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40290.svg"
+  },
+  {
+   "id": 125014,
+   "abbr": "ATM",
+   "name": "Atlético Madrid",
+   "extra": {},
+   "shirtId": 40337,
+   "emblemId": 40310,
+   "sportyId": "6a91271edd0d62f0a4063b37",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40337.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40310.svg"
+  },
+  {
+   "id": 125012,
+   "abbr": "ARS",
+   "name": "Arsenal",
+   "extra": {},
+   "shirtId": 40269,
+   "emblemId": 32964,
+   "sportyId": "6a91271edd0d6272a2063b1d",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40269.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/32964.svg"
+  },
+  {
+   "id": 125005,
+   "abbr": "RMA",
+   "name": "Real Madrid",
+   "extra": {},
+   "shirtId": 40331,
+   "emblemId": 40304,
+   "sportyId": "6a91271edd0d6283b4063b21",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40331.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40304.svg"
+  }
+ ],
+ "round": 6
+}

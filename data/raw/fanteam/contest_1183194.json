@@ -1,0 +1,508 @@
+{
+ "gameweeks": null,
+ "fantasyTeams": [
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  },
+  {
+   "rank": null,
+   "payout": 0,
+   "score": 0
+  }
+ ],
+ "tournament": {
+  "id": 1183194,
+  "tab": "admin_created",
+  "createdAt": "2026-12-04T18:15:24.358Z",
+  "registrationTime": "2026-12-08T17:45:00.000Z",
+  "userId": null,
+  "whiteLabelId": 1,
+  "gameId": 99697,
+  "hierarchy": "official",
+  "name": "Tuesday Early Event",
+  "maxFantasyTeams": 0,
+  "maxFantasyTeamsPerUser": 10,
+  "rakeRate": "0.00",
+  "cutRate": "14.00",
+  "currency": "EUR",
+  "guaranteedPrizePoolAmount": "575.00",
+  "prizeDistributionRatio": 17,
+  "copies": 0,
+  "details": {
+   "budget": 67,
+   "safetyNet": "team",
+   "maxPlayersPerTeam": 4,
+   "substitutionTiming": "startOfMatch",
+   "cleanSheetStackPenalty": 1,
+   "network": true,
+   "transferType": "classic",
+   "welcomeWizard": null,
+   "betflexAiEnabled": true,
+   "beginner_friendly": true,
+   "miniLeaguesEnabled": false,
+   "prizeDistributions": [
+    {
+     "prizeScope": "total",
+     "scopeIndices": [
+      0
+     ],
+     "prizeDistributionMin": 0,
+     "prizeDistributionType": "normal",
+     "prizeDistributionRatio": 17,
+     "prizeDistributionWeight": 1
+    }
+   ],
+   "featuredTournaments": [
+    1183193
+   ],
+   "enableFixturesMatrix": false,
+   "prizeDistributionMin": 0,
+   "prizeDistributionWeight": 1
+  },
+  "winnerDeclaredAt": null,
+  "baseCurrencyMultiplier": "1.00000000",
+  "prizeDistributionType": "normal",
+  "clients": [
+   1,
+   3,
+   24,
+   97,
+   144,
+   145,
+   151,
+   152
+  ],
+  "matchCollectionId": 99697,
+  "buyIn": 1.98,
+  "rake": 0.32,
+  "cost": 2.3,
+  "type": "fantasy",
+  "gameType": "universal_six",
+  "ruleVersion": 13,
+  "maxPlayersPerTeam": 4,
+  "substitutes": 0,
+  "goalkeeperSubstitutes": 0,
+  "budget": 67,
+  "maxTransfersPerGameweek": 0,
+  "maxTransfersTotal": null,
+  "captains": 0,
+  "transferPenalty": 4,
+  "passwordProtected": false,
+  "fantasyTeamsCount": "57",
+  "prizePoolAmount": "575.00",
+  "status": "waiting"
+ },
+ "matchCollection": {
+  "id": 99697,
+  "late": "true",
+  "type": "fantasy",
+  "early": true,
+  "endTime": "2026-12-08T19:45:00+00:00",
+  "endTimes": {
+   "6": "2026-12-08T19:45:00+00:00"
+  },
+  "gameType": "universal_six",
+  "metadata": {
+   "late": true,
+   "early": true,
+   "match_count": 2,
+   "has_non_bouts": true
+  },
+  "gameRules": {
+   "budget": 67,
+   "safetyNet": "team",
+   "maxPlayersPerTeam": 4,
+   "substitutionTiming": "startOfMatch",
+   "cleanSheetStackPenalty": 1
+  },
+  "gameScope": "single",
+  "gameweeks": [
+   6
+  ],
+  "seasonIds": [
+   2026
+  ],
+  "startTime": "2026-12-08T17:45:00+00:00",
+  "matchCount": 2,
+  "startTimes": {
+   "6": "2026-12-08T17:45:00+00:00"
+  },
+  "dreamTeamId": 134801075,
+  "hasNonBouts": "true",
+  "ruleVersion": 13
+ },
+ "tournamentBuyins": [
+  {
+   "id": "1183194|1|BGN",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "BGN",
+   "multiplier": 1.95,
+   "buyIn": 3.86,
+   "rake": 0.62,
+   "cost": 4.48
+  },
+  {
+   "id": "1183194|1|BRL",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "BRL",
+   "multiplier": 6.52173913,
+   "buyIn": 12.91,
+   "rake": 2.09,
+   "cost": 15
+  },
+  {
+   "id": "1183194|1|CAD",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "CAD",
+   "multiplier": 1.6,
+   "buyIn": 3.17,
+   "rake": 0.51,
+   "cost": 3.68
+  },
+  {
+   "id": "1183194|1|CNY",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "CNY",
+   "multiplier": 8,
+   "buyIn": 15.84,
+   "rake": 2.56,
+   "cost": 18.4
+  },
+  {
+   "id": "1183194|1|GBP",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "GBP",
+   "multiplier": 0.86956522,
+   "buyIn": 1.72,
+   "rake": 0.28,
+   "cost": 2
+  },
+  {
+   "id": "1183194|1|GHS",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "GHS",
+   "multiplier": 12.5,
+   "buyIn": 24.75,
+   "rake": 4,
+   "cost": 28.75
+  },
+  {
+   "id": "1183194|1|IDR",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "IDR",
+   "multiplier": 19000,
+   "buyIn": 37620,
+   "rake": 6080,
+   "cost": 43700
+  },
+  {
+   "id": "1183194|1|INR",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "INR",
+   "multiplier": 115,
+   "buyIn": 227.7,
+   "rake": 36.8,
+   "cost": 264.5
+  },
+  {
+   "id": "1183194|1|KZT",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "KZT",
+   "multiplier": 635,
+   "buyIn": 1257.3,
+   "rake": 203.2,
+   "cost": 1460.5
+  },
+  {
+   "id": "1183194|1|MXN",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "MXN",
+   "multiplier": 21.5,
+   "buyIn": 42.57,
+   "rake": 6.88,
+   "cost": 49.45
+  },
+  {
+   "id": "1183194|1|PHP",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "PHP",
+   "multiplier": 65,
+   "buyIn": 128.7,
+   "rake": 20.8,
+   "cost": 149.5
+  },
+  {
+   "id": "1183194|1|USD",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "USD",
+   "multiplier": 1,
+   "buyIn": 1.98,
+   "rake": 0.32,
+   "cost": 2.3
+  },
+  {
+   "id": "1183194|1|ZMW",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "currency": "ZMW",
+   "multiplier": 27.5,
+   "buyIn": 54.45,
+   "rake": 8.8,
+   "cost": 63.25
+  }
+ ],
+ "tournamentConnections": [
+  {
+   "id": "1183194|1",
+   "tournamentId": 1183194,
+   "whiteLabelId": 1,
+   "highlightPriority": null,
+   "clientFantasyTeamsCount": 4,
+   "clientEntrantsCount": 4
+  }
+ ],
+ "total": "57",
+ "realMatches": [
+  {
+   "id": 4498514,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "10.60",
+     "draw": "6.33",
+     "home": "1.34",
+     "over": "1.61",
+     "score": 2.5,
+     "under": "2.63"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-03T18:14:46.678Z",
+    "lastUpdateBy": "5caed137e598944611fca3dd",
+    "expectedGoals": [
+     2.45,
+     0.75
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa746c680bc5039",
+   "startTime": "2026-12-08T17:45:00+00:00",
+   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "realTeamIds": [
+    124996,
+    124998
+   ]
+  },
+  {
+   "id": 4498515,
+   "bout": 0,
+   "score": [
+    0,
+    0
+   ],
+   "status": "pending",
+   "details": {
+    "odds": {
+     "away": "2.51",
+     "draw": "4.40",
+     "home": "2.67",
+     "over": "1.52",
+     "score": 2.5,
+     "under": "2.91"
+    },
+    "subScore": [
+     0,
+     0
+    ],
+    "autoconfirm": true,
+    "lastUpdateAt": "2026-12-03T18:18:21.526Z",
+    "lastUpdateBy": "5caed137e598944611fca3dd",
+    "expectedGoals": [
+     1.66,
+     1.72
+    ],
+    "lineupFallback": "expected",
+    "teamLineupFallbacks": {},
+    "totalScoreWithoutShootouts": [
+     0,
+     0
+    ]
+   },
+   "gameweek": 6,
+   "seasonId": 2026,
+   "sportyId": "6a9322724aa7465429bc502a",
+   "startTime": "2026-12-08T17:45:00+00:00",
+   "updatedAt": "2026-12-04T15:45:50.886+00:00",
+   "realTeamIds": [
+    124991,
+    125004
+   ]
+  }
+ ],
+ "realTeams": [
+  {
+   "id": 124996,
+   "abbr": "VIL",
+   "name": "Villarreal",
+   "extra": {},
+   "shirtId": 40324,
+   "emblemId": 40297,
+   "sportyId": "6a91271edd0d623e3a063b2d",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40324.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40297.svg"
+  },
+  {
+   "id": 124998,
+   "abbr": "SABA",
+   "name": "Sabah",
+   "extra": {},
+   "shirtId": 40326,
+   "emblemId": 40299,
+   "sportyId": "6a91271edd0d625b1c063b29",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40326.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40299.svg"
+  },
+  {
+   "id": 124991,
+   "abbr": "VIK",
+   "name": "Viking",
+   "extra": {},
+   "shirtId": 40320,
+   "emblemId": 40293,
+   "sportyId": "6a91271edd0d627d7b063b1e",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40320.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40293.svg"
+  },
+  {
+   "id": 125004,
+   "abbr": "FEY",
+   "name": "Feyenoord",
+   "extra": {},
+   "shirtId": 40330,
+   "emblemId": 40303,
+   "sportyId": "6a91271edd0d626899063b20",
+   "shirtUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40330.svg",
+   "emblemUrl": "https://fantasy.assets.scoutgg.net/uploads/assets/40303.svg"
+  }
+ ],
+ "round": 6
+}

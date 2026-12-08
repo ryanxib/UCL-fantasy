@@ -1,0 +1,108 @@
+﻿Tournament,PlayerID,Name,FName,Club,Lineup,Position,Price
+1183194,4721325,Moder ,Jakub,FEY,unexpected,midfielder,7.9
+1183194,4721326,Kraaijeveld,Thijs,FEY,expected,defender,6.3
+1183194,4721328,Nieuwkoop ,Bart,FEY,injured,defender,6
+1183194,4721329,Steijn,Sem,FEY,unexpected,midfielder,10.4
+1183194,4721330,Vanhoutte,Charles,FEY,expected,midfielder,8.3
+1183194,4721331,Ernst,Tjark,FEY,unexpected,goalkeeper,7.2
+1183194,4721333,van den Elshout,Tobias,FEY,possible,midfielder,9.3
+1183194,4721334,Mármol,Mika,FEY,expected,defender,6.7
+1183194,4721335,Watanabe ,Tsuyoshi,FEY,possible,defender,6.4
+1183194,4721336,Hadj Moussa,Anis,FEY,expected,midfielder,10.8
+1183194,4721337,St. Juste,Jeremiah,FEY,injured,defender,6.6
+1183194,4721338,Targhalline,Oussama,FEY,expected,midfielder,9.6
+1183194,4721339,López,Javi,FEY,expected,defender,6.5
+1183194,4721340,Borges,Gonçalo,FEY,unexpected,midfielder,9.8
+1183194,4721341,Bossin,Liam,FEY,unexpected,goalkeeper,7
+1183194,4721342,Valente ,Luciano,FEY,expected,midfielder,10.5
+1183194,4721343,Diarra,Gaoussou,FEY,unexpected,midfielder,9.9
+1183194,4721344,Bos ,Jordan,FEY,injured,defender,6.9
+1183194,4721346,Deijl,Mats,FEY,unexpected,defender,6.1
+1183194,4721347,Read,Givairo,FEY,expected,defender,6.8
+1183194,4721348,Zechiël,Gjivai,FEY,expected,midfielder,10.7
+1183194,4721349,Smal ,Gijs,FEY,unexpected,defender,6.2
+1183194,4721350,van Persie ,Shaqueel,FEY,expected,forward,9.4
+1183194,4721353,Ferri,Nacho,FEY,possible,forward,10.2
+1183194,4721752,Puchacz,Tymoteusz,SABA,expected,defender,2.9
+1183194,4721753,Solvet,Steve,SABA,expected,defender,2.6
+1183194,4721754,Dashdamirov,Rahman,SABA,unexpected,defender,2.4
+1183194,4721755,Almeida,Júnior,SABA,expected,defender,2.3
+1183194,4721756,Ramazanov,Amin,SABA,unexpected,goalkeeper,3.6
+1183194,4721757,McCarthy,Aden,SABA,unexpected,defender,2.8
+1183194,4721758,Pokatilov,Stas,SABA,expected,goalkeeper,3.7
+1183194,4721760,Mütallimov,Tellur,SABA,unexpected,defender,2.2
+1183194,4721761,Rakhmonaliev,Umarali,SABA,expected,midfielder,4
+1183194,4721763,Isayev,Aleksey,SABA,unexpected,midfielder,3.4
+1183194,4721764,Zedadka,Akim,SABA,expected,defender,2.5
+1183194,4721765,Rüstamli,Rauf,SABA,unexpected,midfielder,3
+1183194,4721766,Khaybulayev,Abdulakh,SABA,unexpected,midfielder,3.3
+1183194,4721767,Lepinjica,Ivan,SABA,expected,midfielder,4.1
+1183194,4721768,Aliyev ,Khayal,SABA,expected,midfielder,3.2
+1183194,4721769,Fernandes,Rodrigo,SABA,unexpected,midfielder,3.1
+1183194,4721770,Simic,Veljko,SABA,unexpected,midfielder,4.3
+1183194,4721771,Nwachukwu,Christian,SABA,expected,midfielder,3.6
+1183194,4721773,Severina,Xander,SABA,expected,midfielder,4.2
+1183194,4721774,Parris,Kaheem,SABA,possible,midfielder,4.6
+1183194,4721775,Mickels,Joy-Lance,SABA,possible,forward,4.8
+1183194,4721776,Mbina,Orphé,SABA,unexpected,forward,4.7
+1183194,4721893,Østbø,Arild,VIK,unexpected,goalkeeper,7
+1183194,4721894,Belko,Lubomir,VIK,expected,goalkeeper,6.9
+1183194,4721895,Daland,Jesper,VIK,possible,defender,6
+1183194,4721896,Falchener,Henrik,VIK,expected,defender,6.4
+1183194,4721897,Jacobsen,Erlend,VIK,unexpected,goalkeeper,6.8
+1183194,4721898,Stensness,Gianni,VIK,expected,defender,6.5
+1183194,4721899,Roseth,Martin Ove,VIK,injured,defender,5.5
+1183194,4721900,Bertlesen,Anders,VIK,unexpected,defender,5.8
+1183194,4721901,Visted,Ola,VIK,unexpected,midfielder,9.2
+1183194,4721902,Bell,Joe,VIK,possible,midfielder,9.7
+1183194,4721903,Heggheim,Henrik,VIK,expected,defender,6.2
+1183194,4721904,Vevatne,Viljar,VIK,unexpected,defender,5.7
+1183194,4721905,Bjørshol,Sondre,VIK,injured,defender,5.9
+1183194,4721906,H.Haugen,Herman,VIK,expected,defender,6.6
+1183194,4721907,Auklend,Vetle,VIK,unexpected,defender,6.1
+1183194,4721908,Hansen,Jakob Segadal ,VIK,unexpected,midfielder,8.1
+1183194,4721909,Askildsen,Kristoffer,VIK,expected,midfielder,10
+1183194,4721912,Kvia-Egeskog,Simen,VIK,expected,midfielder,9.8
+1183194,4721913,K.Haugen,Kristoffer,VIK,unexpected,defender,6.3
+1183194,4721914,Moi,Tobias,VIK,expected,midfielder,8.6
+1183194,4721915,Tripic,Zlatko,VIK,expected,midfielder,11
+1183194,4721916,Fuglestad,Niklas,VIK,unexpected,midfielder,9.4
+1183194,4721917,Cosic,Amin,VIK,unexpected,midfielder,8
+1183194,4721918,Postema,Romano,VIK,unexpected,forward,9.5
+1183194,4721919,Christiansen,Peter,VIK,possible,forward,10.6
+1183194,4721920,D'Agostino,Nick,VIK,injured,forward,8.7
+1183194,4721921,Berisha,Veton,VIK,unexpected,forward,8.8
+1183194,4721922,Gómez,Rubén,VIL,unexpected,goalkeeper,12.2
+1183194,4721923,Costa,Logan,VIL,expected,defender,11.6
+1183194,4721924,Júnior,Luiz,VIL,expected,goalkeeper,12.4
+1183194,4721925,Gueye,Pape,VIL,expected,midfielder,14.2
+1183194,4721926,Veiga,Renato,VIL,expected,defender,11.9
+1183194,4721927,Cardona,Sergi,VIL,expected,defender,12.1
+1183194,4721928,Navarro,Pau,VIL,unexpected,defender,11.8
+1183194,4721929,Mouriño,Santiago,VIL,expected,defender,12.3
+1183194,4721930,Foyth,Juan,VIL,unexpected,defender,11.4
+1183194,4721931,Moleiro,Alberto,VIL,expected,midfielder,14.5
+1183194,4721932,Comesaña,Santi,VIL,unexpected,midfielder,14
+1183194,4721933,Freeman,Alex,VIL,possible,defender,11.5
+1183194,4721934,Gulácsi,Péter,VIL,unexpected,goalkeeper,12.5
+1183194,4721935,Macià,Carlos,VIL,expected,midfielder,11.6
+1183194,4721936,Romero,Carlos,VIL,unexpected,defender,11.7
+1183194,4721937,Buchanan,Tajon,VIL,expected,midfielder,15.2
+1183194,4721938,Akhomach,Ilias,VIL,unexpected,midfielder,13.7
+1183194,4721939,Pépé,Nicolas,VIL,possible,midfielder,14.8
+1183194,4721940,Pérez,Ayoze,VIL,expected,forward,15.5
+1183194,4721941,Moreno,Gerard,VIL,unexpected,forward,14.9
+1183194,4721942,Saliba,Nathan,VIL,injured,midfielder,13
+1183194,4721943,Diatta,Alassane,VIL,injured,midfielder,11.5
+1183194,4721944,Oluwaseyi,Tani,VIL,expected,forward,15.4
+1183194,4721945,Mikautadze,Georges,VIL,possible,forward,15.7
+1183194,4725377,Kastenmeier,Florian,FEY,expected,goalkeeper,7.1
+1183194,4725378,Nelson,Reiss,FEY,unexpected,midfielder,9.1
+1183194,4725379,Bassey,Essien,VIK,unexpected,defender,5.6
+1183194,4725380,Botheim,Erik,VIK,expected,forward,10.5
+1183194,4725458,Queiroz,Du,SABA,expected,midfielder,3.5
+1183194,4725948,Bjørdal,Henrik,VIK,expected,midfielder,9.1
+1183194,4729296,Wessels,Tijme,FEY,injured,defender,5.9
+1183194,4741583,Schaken,Jerayno,FEY,unexpected,midfielder,8.1
+1183194,4750460,El Jmili,Nizar,VIL,unexpected,midfielder,11.3
+1183194,4750461,Gaitán,Joselillo,VIL,unexpected,midfielder,11.4
