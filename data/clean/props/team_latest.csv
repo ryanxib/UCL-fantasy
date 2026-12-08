@@ -1,109 +1,111 @@
 game,home,away,start,market,outcome,line,p_novig,n_books,fetched_utc
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,h2h,AEK Athens,,0.095,40,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,h2h,Como,,0.7623,40,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,h2h,Draw,,0.1426,40,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,h2h_lay,AEK Athens,,0.0786,4,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,h2h_lay,Como,,0.7846,4,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,h2h_lay,Draw,,0.1368,4,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,totals,Over,2.5,0.7129,3,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,totals,Over,3.5,0.5098,17,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,totals,Under,2.5,0.2871,3,20261124T0935Z
-AEK Athens @ Como,Como,AEK Athens,2026-11-24T20:00:00Z,totals,Under,3.5,0.4902,17,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,h2h,Aston Villa,,0.4314,40,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,h2h,Draw,,0.2503,40,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,h2h,Galatasaray,,0.3183,40,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,h2h_lay,Aston Villa,,0.4375,4,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,h2h_lay,Draw,,0.2521,4,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,h2h_lay,Galatasaray,,0.3103,4,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,totals,Over,2.5,0.6478,3,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,totals,Over,3.0,0.5425,2,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,totals,Over,3.25,0.4865,3,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,totals,Over,3.5,0.4294,11,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,totals,Under,2.5,0.3522,3,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,totals,Under,3.0,0.4575,2,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,totals,Under,3.25,0.5135,3,20261124T0935Z
-Aston Villa @ Galatasaray,Galatasaray,Aston Villa,2026-11-24T17:45:00Z,totals,Under,3.5,0.5706,11,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,h2h,Arsenal,,0.6584,40,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,h2h,Borussia Dortmund,,0.1375,40,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,h2h,Draw,,0.2041,40,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,h2h_lay,Arsenal,,0.6742,4,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,h2h_lay,Borussia Dortmund,,0.1288,4,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,h2h_lay,Draw,,0.197,4,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,totals,Over,2.5,0.5491,17,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,totals,Over,2.75,0.4896,3,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,totals,Under,2.5,0.4509,17,20261124T0935Z
-Borussia Dortmund @ Arsenal,Arsenal,Borussia Dortmund,2026-11-24T20:00:00Z,totals,Under,2.75,0.5104,3,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,h2h,Bodø/Glimt,,0.6507,39,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,h2h,Draw,,0.1807,39,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,h2h,LASK,,0.1686,39,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,h2h_lay,Bodø/Glimt,,0.6684,4,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,h2h_lay,Draw,,0.1763,4,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,h2h_lay,LASK,,0.1553,4,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,totals,Over,2.5,0.754,3,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,totals,Over,3.5,0.5616,12,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,totals,Over,3.75,0.5204,3,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,totals,Over,4.0,0.4627,1,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,totals,Under,2.5,0.246,3,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,totals,Under,3.5,0.4384,12,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,totals,Under,3.75,0.4796,3,20261124T0935Z
-LASK @ Bodø/Glimt,Bodø/Glimt,LASK,2026-11-24T17:45:00Z,totals,Under,4.0,0.5373,1,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,h2h,Draw,,0.1521,40,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,h2h,Manchester City,,0.7364,40,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,h2h,Napoli,,0.1114,40,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,h2h_lay,Draw,,0.1438,4,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,h2h_lay,Manchester City,,0.7568,4,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,h2h_lay,Napoli,,0.0994,4,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,totals,Over,2.5,0.7339,3,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,totals,Over,3.5,0.5406,15,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,totals,Over,3.75,0.492,1,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,totals,Under,2.5,0.2661,3,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,totals,Under,3.5,0.4594,15,20261124T0935Z
-Napoli @ Manchester City,Manchester City,Napoli,2026-11-24T20:00:00Z,totals,Under,3.75,0.508,1,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,h2h,Draw,,0.0975,40,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,h2h,PSV Eindhoven,,0.0634,40,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,h2h,Real Madrid,,0.8391,40,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,h2h_lay,Draw,,0.0876,4,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,h2h_lay,PSV Eindhoven,,0.0513,4,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,h2h_lay,Real Madrid,,0.861,4,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,totals,Over,2.5,0.8241,3,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,totals,Over,4.25,0.5398,1,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,totals,Over,4.5,0.4839,16,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,totals,Under,2.5,0.1759,3,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,totals,Under,4.25,0.4602,1,20261124T0935Z
-PSV Eindhoven @ Real Madrid,Real Madrid,PSV Eindhoven,2026-11-24T20:00:00Z,totals,Under,4.5,0.5161,16,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,h2h,Draw,,0.2588,40,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,h2h,Feyenoord,,0.3069,40,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,h2h,Porto,,0.4344,40,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,h2h_lay,Draw,,0.2581,4,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,h2h_lay,Feyenoord,,0.3005,4,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,h2h_lay,Porto,,0.4415,4,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,totals,Over,2.5,0.5817,13,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,totals,Over,2.75,0.5333,1,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,totals,Over,3.0,0.4722,4,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,totals,Over,3.5,0.3802,1,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,totals,Under,2.5,0.4183,13,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,totals,Under,2.75,0.4667,1,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,totals,Under,3.0,0.5278,4,20261124T0935Z
-Porto @ Feyenoord,Feyenoord,Porto,2026-11-24T20:00:00Z,totals,Under,3.5,0.6198,1,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,h2h,Draw,,0.1676,40,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,h2h,RB Leipzig,,0.697,40,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,h2h,RC Lens,,0.1354,40,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,h2h_lay,Draw,,0.163,4,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,h2h_lay,RB Leipzig,,0.7167,4,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,h2h_lay,RC Lens,,0.1203,4,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,totals,Over,2.5,0.7339,3,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,totals,Over,3.5,0.5374,14,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,totals,Over,3.75,0.4915,2,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,totals,Under,2.5,0.2661,3,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,totals,Under,3.5,0.4626,14,20261124T0935Z
-RC Lens @ RB Leipzig,RB Leipzig,RC Lens,2026-11-24T20:00:00Z,totals,Under,3.75,0.5085,2,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,h2h,Draw,,0.1468,40,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,h2h,Real Betis,,0.7606,40,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,h2h,ŠK Slovan Bratislava,,0.0927,40,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,h2h_lay,Draw,,0.1401,4,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,h2h_lay,Real Betis,,0.7759,4,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,h2h_lay,ŠK Slovan Bratislava,,0.0841,4,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,totals,Over,2.5,0.7051,3,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,totals,Over,3.5,0.4904,17,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,totals,Under,2.5,0.2949,3,20261124T0935Z
-Real Betis @ ŠK Slovan Bratislava,ŠK Slovan Bratislava,Real Betis,2026-11-24T20:00:00Z,totals,Under,3.5,0.5096,17,20261124T0935Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,h2h,Club Brugge,,0.2494,40,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,h2h,Draw,,0.2241,40,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,h2h,Napoli,,0.5265,40,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,h2h_lay,Club Brugge,,0.2401,4,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,h2h_lay,Draw,,0.2241,4,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,h2h_lay,Napoli,,0.5357,4,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,totals,Over,2.5,0.7212,2,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,totals,Over,3.5,0.5161,17,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,totals,Under,2.5,0.2788,2,20261208T0640Z
+Club Brugge @ Napoli,Napoli,Club Brugge,2026-12-08T20:00:00Z,totals,Under,3.5,0.4839,17,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,h2h,Draw,,0.2373,40,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,h2h,Feyenoord,,0.3272,40,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,h2h,Viking FK,,0.4355,40,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,h2h_lay,Draw,,0.2352,4,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,h2h_lay,Feyenoord,,0.3211,4,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,h2h_lay,Viking FK,,0.4436,4,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,totals,Over,2.5,0.7212,2,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,totals,Over,3.5,0.5197,16,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,totals,Under,2.5,0.2788,2,20261208T0640Z
+Feyenoord @ Viking FK,Viking FK,Feyenoord,2026-12-08T17:45:00Z,totals,Under,3.5,0.4803,16,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,h2h,AEK Athens,,0.3597,40,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,h2h,Draw,,0.2666,40,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,h2h,Galatasaray,,0.3737,40,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,h2h_lay,AEK Athens,,0.3595,4,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,h2h_lay,Draw,,0.2649,4,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,h2h_lay,Galatasaray,,0.3756,4,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,totals,Over,2.5,0.5978,12,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,totals,Over,3.0,0.483,5,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,totals,Over,3.5,0.3802,1,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,totals,Under,2.5,0.4022,12,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,totals,Under,3.0,0.517,5,20261208T0640Z
+Galatasaray @ AEK Athens,AEK Athens,Galatasaray,2026-12-08T20:00:00Z,totals,Under,3.5,0.6198,1,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,h2h,Barcelona,,0.4889,40,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,h2h,Draw,,0.2205,40,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,h2h,Manchester City,,0.2906,40,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,h2h_lay,Barcelona,,0.4935,4,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,h2h_lay,Draw,,0.2189,4,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,h2h_lay,Manchester City,,0.2876,4,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,totals,Over,2.5,0.7391,2,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,totals,Over,3.5,0.5549,12,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,totals,Over,3.75,0.496,2,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,totals,Over,4.0,0.4402,2,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,totals,Under,2.5,0.2609,2,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,totals,Under,3.5,0.4451,12,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,totals,Under,3.75,0.504,2,20261208T0640Z
+Manchester City @ Barcelona,Barcelona,Manchester City,2026-12-08T20:00:00Z,totals,Under,4.0,0.5598,2,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,h2h,Aston Villa,,0.2622,39,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,h2h,Draw,,0.2391,39,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,h2h,Paris Saint Germain,,0.4987,39,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,h2h_lay,Aston Villa,,0.2607,4,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,h2h_lay,Draw,,0.2448,4,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,h2h_lay,Paris Saint Germain,,0.4945,4,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,totals,Over,2.5,0.6544,2,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,totals,Over,3.25,0.4915,2,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,totals,Over,3.5,0.4456,15,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,totals,Under,2.5,0.3456,2,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,totals,Under,3.25,0.5085,2,20261208T0640Z
+Paris Saint Germain @ Aston Villa,Aston Villa,Paris Saint Germain,2026-12-08T20:00:00Z,totals,Under,3.5,0.5544,15,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,h2h,Draw,,0.2283,40,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,h2h,Manchester United,,0.48,40,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,h2h,RB Leipzig,,0.2917,40,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,h2h_lay,Draw,,0.2248,4,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,h2h_lay,Manchester United,,0.4863,4,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,h2h_lay,RB Leipzig,,0.289,4,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,totals,Over,2.5,0.7391,2,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,totals,Over,3.5,0.5332,15,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,totals,Over,3.75,0.4841,1,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,totals,Under,2.5,0.2609,2,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,totals,Under,3.5,0.4668,15,20261208T0640Z
+RB Leipzig @ Manchester United,Manchester United,RB Leipzig,2026-12-08T20:00:00Z,totals,Under,3.75,0.5159,1,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,h2h,Draw,,0.1135,40,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,h2h,Sabah FK,,0.0728,40,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,h2h,Villarreal,,0.8137,40,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,h2h_lay,Draw,,0.1041,4,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,h2h_lay,Sabah FK,,0.0591,4,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,h2h_lay,Villarreal,,0.8369,4,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,totals,Over,2.5,0.7745,2,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,totals,Over,3.5,0.5896,5,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,totals,Over,4.0,0.4951,5,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,totals,Over,4.5,0.4178,6,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,totals,Under,2.5,0.2255,2,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,totals,Under,3.5,0.4104,5,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,totals,Under,4.0,0.5049,5,20261208T0640Z
+Sabah FK @ Villarreal,Villarreal,Sabah FK,2026-12-08T17:45:00Z,totals,Under,4.5,0.5822,6,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,h2h,Bayern Munich,,0.8033,39,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,h2h,Draw,,0.1203,39,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,h2h,Slavia Praha,,0.0765,39,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,h2h_lay,Bayern Munich,,0.8295,4,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,h2h_lay,Draw,,0.1115,4,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,h2h_lay,Slavia Praha,,0.059,4,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,totals,Over,2.5,0.768,2,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,totals,Over,3.5,0.5835,6,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,totals,Over,4.0,0.4925,4,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,totals,Over,4.5,0.3992,6,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,totals,Under,2.5,0.232,2,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,totals,Under,3.5,0.4165,6,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,totals,Under,4.0,0.5075,4,20261208T0640Z
+Slavia Praha @ Bayern Munich,Bayern Munich,Slavia Praha,2026-12-08T20:00:00Z,totals,Under,4.5,0.6008,6,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,h2h,AS Roma,,0.6332,40,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,h2h,Draw,,0.2002,40,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,h2h,Sporting Lisbon,,0.1666,40,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,h2h_lay,AS Roma,,0.6421,4,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,h2h_lay,Draw,,0.2016,4,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,h2h_lay,Sporting Lisbon,,0.1563,4,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,totals,Over,2.5,0.6781,2,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,totals,Over,3.25,0.5293,3,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,totals,Over,3.5,0.4631,14,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,totals,Under,2.5,0.3219,2,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,totals,Under,3.25,0.4707,3,20261208T0640Z
+Sporting Lisbon @ AS Roma,AS Roma,Sporting Lisbon,2026-12-08T20:00:00Z,totals,Under,3.5,0.5369,14,20261208T0640Z
