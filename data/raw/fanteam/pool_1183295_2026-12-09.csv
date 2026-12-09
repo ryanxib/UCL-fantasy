@@ -1,0 +1,344 @@
+﻿Tournament,PlayerID,Name,FName,Club,Lineup,Position,Price
+1183295,4721036,Mosquera,Cristhian,ARS,unexpected,defender,7.8
+1183295,4721037,Guimarães,Bruno,ARS,possible,midfielder,8.8
+1183295,4721038,Rice,Declan,ARS,expected,midfielder,9.9
+1183295,4721039,Konsa,Ezri,ARS,possible,defender,8.3
+1183295,4721040,Saliba ,William,ARS,expected,defender,8.2
+1183295,4721041,Gabriel,,ARS,expected,defender,8.6
+1183295,4721042,Zubimendi,Martín,ARS,injured,midfielder,7.9
+1183295,4721043,Lewis-Skelly,Myles,ARS,expected,defender,7.9
+1183295,4721044,Raya,David,ARS,expected,goalkeeper,8.9
+1183295,4721045,Nwaneri,Ethan,BVB,unexpected,midfielder,8.7
+1183295,4721046,White,Ben,ARS,expected,defender,8.1
+1183295,4721047,Ødegaard ,Martin,ARS,expected,midfielder,10.5
+1183295,4721048,Hincapié,Piero,ARS,expected,defender,8
+1183295,4721049,Calafiori,Riccardo,ARS,unexpected,defender,8.4
+1183295,4721050,Arrizabalaga,Kepa,ARS,unexpected,goalkeeper,8.8
+1183295,4721051,Meslier,Illan,ARS,unexpected,goalkeeper,8.7
+1183295,4721054,Timber ,Jurriën,ARS,unexpected,defender,8.5
+1183295,4721055,Eze,Eberechi,ARS,possible,midfielder,10.8
+1183295,4721056,Merino,Mikel,ARS,unexpected,midfielder,9.8
+1183295,4721057,Madueke,Noni,ARS,expected,midfielder,10.7
+1183295,4721058,Saka,Bukayo,ARS,injured,midfielder,11.1
+1183295,4721060,Tzolis,Christos,ARS,expected,midfielder,9.7
+1183295,4721062,Havertz,Kai,ARS,possible,forward,10.3
+1183295,4721063,Gyökeres,Viktor,ARS,expected,forward,11
+1183295,4721091,Koke,,ATM,expected,midfielder,10.7
+1183295,4721092,Grimaldo,Alejandro,ATM,expected,defender,8.3
+1183295,4721093,Le Normand,Robin,ATM,expected,defender,7.8
+1183295,4721095,Musso,Juan,ATM,unexpected,goalkeeper,8.4
+1183295,4721096,Oblak,Jan,ATM,expected,goalkeeper,8.5
+1183295,4721097,Simeone,Giuliano,ATM,expected,midfielder,12
+1183295,4721098,Pubill,Marc,ATM,unexpected,defender,7.7
+1183295,4721099,Hancko,Dávid,ATM,expected,defender,8
+1183295,4721100,Martínez,Daniel,ATM,unexpected,defender,7.6
+1183295,4721102,Baena,Álex,ATM,expected,midfielder,12.4
+1183295,4721103,Llorente,Marcos,ATM,expected,defender,8.2
+1183295,4721105,Barrios,Pablo,ATM,possible,midfielder,11.5
+1183295,4721106,Romero,Cristian,ATM,unexpected,defender,7.9
+1183295,4721107,Cardoso,Johnny,ATM,expected,midfielder,11
+1183295,4721108,Vargas,Obed,ATM,unexpected,midfielder,7.5
+1183295,4721109,Hjulmand,Morten,ATM,unexpected,midfielder,7.6
+1183295,4721110,Lookman,Ademola,ATM,injured,midfielder,12.5
+1183295,4721111,Lee,Kang-in,ATM,expected,midfielder,10.8
+1183295,4721112,Ortiz,Arnau,ATM,unexpected,midfielder,7.3
+1183295,4721113,Mendoza,Rodrigo,ATM,unexpected,midfielder,7.4
+1183295,4721114,Alvarez,Julián,ATM,expected,forward,12.9
+1183295,4721115,Sørloth,Alexander,ATM,injured,forward,12.3
+1183295,4721190,Haikin,Nikita,BOD,expected,goalkeeper,5.8
+1183295,4721191,Lund,Julian Faye ,BOD,unexpected,goalkeeper,5.7
+1183295,4721192,Sjong,Isak,BOD,unexpected,goalkeeper,5.6
+1183295,4721193,Gundersen,Jostein,BOD,unexpected,defender,5.1
+1183295,4721194,Bjørkan,Fredrik,BOD,expected,defender,5.3
+1183295,4721195,Aleesami,Haitam,BOD,unexpected,defender,5.2
+1183295,4721196,Riisnaes,Magnus,BOD,unexpected,midfielder,6.9
+1183295,4721197,Bjortuft,Odin Luras ,BOD,expected,defender,5
+1183295,4721198,Sjøvold,Fredrik,BOD,expected,defender,5.5
+1183295,4721199,Berg,Patrick,BOD,expected,midfielder,8.6
+1183295,4721200,Nielsen,Villads,BOD,expected,defender,4.9
+1183295,4721201,Määttä,Isak Dybvik ,BOD,possible,defender,4.8
+1183295,4721202,Evjen,Hakon,BOD,injured,midfielder,8.9
+1183295,4721203,Fet,Sondre,BOD,expected,midfielder,9.9
+1183295,4721204,Auklend,Sondre,BOD,possible,midfielder,8.7
+1183295,4721205,Hauge,Jens Petter ,BOD,expected,midfielder,9.6
+1183295,4721206,Saltnes,Ulrik,BOD,expected,midfielder,7.3
+1183295,4721208,Blomberg,Ole Didrik ,BOD,expected,midfielder,9.4
+1183295,4721209,Kitolano,Joshua,BOD,possible,midfielder,7.5
+1183295,4721210,Mvuka,Joel,BOD,unexpected,midfielder,8.2
+1183295,4721211,Brynhildsen,Ola,BOD,expected,forward,9.1
+1183295,4721212,Mikkelsen,August,BOD,injured,forward,8.3
+1183295,4721214,Helmersen,Andreas,BOD,possible,forward,9.7
+1183295,4721216,Sabitzer,Marcel,BVB,unexpected,midfielder,8.6
+1183295,4721217,Ostrzinski,Silas,BVB,unexpected,goalkeeper,7.2
+1183295,4721218,Svensson,Daniel,BVB,expected,defender,6.8
+1183295,4721219,Bensebaini,Ramy,BVB,unexpected,defender,6.5
+1183295,4721220,Meyer,Alexander,BVB,unexpected,goalkeeper,7.3
+1183295,4721221,Guirassy,Serhou,BVB,possible,forward,10.5
+1183295,4721222,Beier,Maximilian,BVB,expected,forward,10.1
+1183295,4721223,Mane,Filippo,BVB,possible,defender,6.1
+1183295,4721224,Bellingham,Jobe,BVB,expected,midfielder,9.2
+1183295,4721225,Silva,Fábio,BVB,expected,forward,10.2
+1183295,4721226,Veerman,Joey,BVB,expected,midfielder,9.3
+1183295,4721227,Karetsas,Konstantinos,BVB,injured,midfielder,9.9
+1183295,4721228,Prates,Kauã,BVB,unexpected,defender,6.2
+1183295,4721229,Nmecha,Felix,BVB,expected,midfielder,9.4
+1183295,4721230,Schlotterbeck ,Nico,BVB,expected,defender,6.4
+1183295,4721231,Inácio,Samuele,BVB,injured,midfielder,9.5
+1183295,4721232,Ryerson,Julian,BVB,expected,defender,6.9
+1183295,4721233,Anton,Waldemar,BVB,expected,defender,6.7
+1183295,4721234,Gadou,Joane,BVB,expected,defender,6.6
+1183295,4721235,Chukwuemeka,Carney,BVB,possible,midfielder,7
+1183295,4721237,Reggiani,Luca,BVB,unexpected,defender,6.3
+1183295,4721239,Kobel,Gregor,BVB,expected,goalkeeper,7.4
+1183295,4721296,Semedo,Nélson,FEN,expected,defender,7.6
+1183295,4721297,Aktürkoğlu,Kerem,FEN,expected,midfielder,9.9
+1183295,4721298,Greenwood,Mason,FEN,expected,midfielder,10.9
+1183295,4721299,Asensio,Marco,FEN,injured,midfielder,10.1
+1183295,4721300,Brown,Archie,FEN,expected,defender,8.2
+1183295,4721301,Kanté,N'Golo,FEN,expected,midfielder,8.1
+1183295,4721302,Aydın,Oğuz,FEN,expected,midfielder,10.4
+1183295,4721304,Škriniar ,Milan,FEN,expected,defender,7.7
+1183295,4721305,Aké,Nathan,FEN,injured,defender,7.5
+1183295,4721307,Günok,Mert,FEN,unexpected,goalkeeper,7.9
+1183295,4721308,Yüksek,İsmail,FEN,expected,midfielder,7.2
+1183295,4721310,Guendouzi,Mattéo,FEN,possible,midfielder,7.3
+1183295,4721313,Çetin,Tarık,FEN,unexpected,goalkeeper,7.8
+1183295,4721314,Müldür,Mert,FEN,unexpected,defender,7.3
+1183295,4721315,Ederson,Ederson,FEN,expected,goalkeeper,8
+1183295,4721316,Mimović,Ognjen,FEN,unexpected,defender,7.1
+1183295,4721318,Demir,Yiğit Efe ,FEN,unexpected,defender,7
+1183295,4721319,Mercan,Levent,FEN,possible,defender,7.2
+1183295,4721320,Nene ,Dorgeles,FEN,unexpected,midfielder,9.7
+1183295,4721322,Can Kahveci,İrfan,FEN,possible,midfielder,8.8
+1183295,4721323,Lukaku,Romelu,FEN,possible,forward,10
+1183295,4721324,Muriqi,Vedat,FEN,expected,forward,10.6
+1183295,4721352,Ueda,Ayase,LOSC,expected,forward,7.5
+1183295,4721381,Thuram,Marcus,INT,expected,forward,10
+1183295,4721382,Jones,Curtis,INT,possible,midfielder,8.5
+1183295,4721383,Di Gennaro,Raffaele,INT,unexpected,goalkeeper,7.1
+1183295,4721384,Esposito,Pio,INT,expected,forward,9.9
+1183295,4721386,Zielinski,Piotr,INT,expected,midfielder,9.3
+1183295,4721387,Çalhanoğlu,Hakan,INT,injured,midfielder,9.5
+1183295,4721388,Provedel,Ivan,INT,expected,goalkeeper,7.2
+1183295,4721390,Barella,Nicolò,INT,expected,midfielder,9.4
+1183295,4721391,Henrique,Luis,INT,unexpected,midfielder,7.5
+1183295,4721392,Bonny,Ange-Yoan,INT,injured,forward,9.8
+1183295,4721393,Mkhitaryan,Henrikh,INT,expected,midfielder,9
+1183295,4721394,Sučić,Petar,INT,expected,midfielder,9.2
+1183295,4721395,Akanji,Manuel,INT,expected,defender,6.7
+1183295,4721396,Martínez ,Lautaro,INT,possible,forward,10.4
+1183295,4721397,Martínez,Josep,INT,injured,goalkeeper,7.3
+1183295,4721398,Spence,Djed,INT,expected,defender,7
+1183295,4721399,Dimarco,Federico,INT,expected,defender,7.1
+1183295,4721400,Stanković,Aleksandar,INT,unexpected,midfielder,7.7
+1183295,4721401,Augusto,Carlos,INT,possible,defender,7.2
+1183295,4721402,Bastoni,Alessandro,INT,injured,defender,6.6
+1183295,4721403,Stones,John,INT,possible,defender,6.5
+1183295,4721404,Diouf,Andy,INT,possible,midfielder,7.8
+1183295,4721405,Bisseck,Yann,INT,expected,defender,6.8
+1183295,4721406,Pavard,Benjamin,INT,unexpected,defender,6.4
+1183295,4721407,Schützenauer,Tobias,ASK,unexpected,goalkeeper,6.4
+1183295,4721408,Schillinger,Fabian,ASK,unexpected,goalkeeper,6.3
+1183295,4721409,Andrade,Andrés,ASK,injured,defender,6.3
+1183295,4721410,Jungwirth,Lukas,ASK,expected,goalkeeper,6.6
+1183295,4721411,Mbuyamba,Xavier,ASK,expected,defender,6.1
+1183295,4721412,Alemão,Joao,ASK,expected,defender,6.2
+1183295,4721414,Dibango,Yvan,ASK,expected,defender,6.5
+1183295,4721416,Jørgensen,Kasper,ASK,expected,defender,6.7
+1183295,4721417,Flecker,Florian,ASK,unexpected,midfielder,9.2
+1183295,4721418,Bogarde,Melayro,ASK,possible,midfielder,6
+1183295,4721419,Usor,Moses,ASK,expected,forward,8.6
+1183295,4721420,Freckleton,Miguel,ASK,expected,defender,5.8
+1183295,4721421,Adeniran,Samuel,ASK,possible,forward,9.3
+1183295,4721422,Danek,Krystof,ASK,unexpected,midfielder,8.9
+1183295,4721423,Bello,George,ASK,unexpected,defender,6
+1183295,4721424,Verhaeghe,Manoël,ASK,unexpected,defender,5.7
+1183295,4721425,Schöpf,Alessandro,ASK,unexpected,midfielder,8.1
+1183295,4721427,Ljubicic,Robert,ASK,expected,midfielder,9.5
+1183295,4721428,Lang,Christoph,ASK,unexpected,midfielder,9
+1183295,4721429,Horvath,Sascha,ASK,expected,midfielder,8.7
+1183295,4721430,Thauvin,Florian,LEN,expected,midfielder,12.1
+1183295,4721432,Aguilar,Ruben,LEN,injured,defender,7.4
+1183295,4721433,Baidoo ,Samson,LEN,expected,defender,6.8
+1183295,4721434,Cuisance,Michaël,LEN,expected,midfielder,6.6
+1183295,4721435,Gorgelin,Mathieu,LEN,unexpected,goalkeeper,7.5
+1183295,4721436,Haidara,Amadou,LEN,expected,midfielder,6.7
+1183295,4721437,Sima,Abdallah,LEN,expected,midfielder,11.6
+1183295,4721438,Gradit ,Jonathan,LEN,unexpected,defender,6.5
+1183295,4721439,Titraoui,Yassine,LEN,expected,midfielder,10
+1183295,4721440,Antonio,Kyllian,LEN,unexpected,defender,6.9
+1183295,4721442,Gurtner,Régis,LEN,unexpected,goalkeeper,7.3
+1183295,4721443,Abdulhamid,Saud,LEN,expected,defender,7.1
+1183295,4721444,Ganiou,Ismaëlo,LEN,possible,defender,7
+1183295,4721445,Risser,Robin,LEN,expected,goalkeeper,7.6
+1183295,4721446,Celik ,Nidal,LEN,unexpected,defender,6.4
+1183295,4721447,Hazard,Thorgan,LEN,unexpected,midfielder,10.6
+1183295,4721448,Bulatovic,Andrija,LEN,unexpected,midfielder,10.3
+1183295,4721449,Udol,Matthieu,LEN,expected,defender,7.2
+1183295,4721450,Skoras,Michal,LEN,unexpected,midfielder,10.7
+1183295,4721451,Édouard,Odsonne,LEN,injured,forward,11.7
+1183295,4721453,Ivanović,Franjo,LEN,possible,forward,11.4
+1183295,4721454,Sotoca,Florian,LEN,expected,forward,10.1
+1183295,4721455,Özer,Berke,LOSC,expected,goalkeeper,4.9
+1183295,4721456,André,Benjamin,LOSC,expected,midfielder,6.1
+1183295,4721457,Sahraoui,Osame,LOSC,unexpected,midfielder,6.4
+1183295,4721459,Haraldsson,Hákon Arnar ,LOSC,expected,midfielder,7.2
+1183295,4721460,Srdanovic,Loun,LOSC,unexpected,defender,3.6
+1183295,4721461,Önal,Başar,LOSC,unexpected,midfielder,6.5
+1183295,4721463,Mukau,Ngal'ayel,LOSC,unexpected,midfielder,6
+1183295,4721464,Santos,Tiago,LOSC,injured,defender,4
+1183295,4721465,Perraud,Romain,LOSC,expected,defender,4.1
+1183295,4721466,Nianzou,Tanguy,LOSC,injured,defender,3.9
+1183295,4721467,Bentaleb,Nabil,LOSC,expected,midfielder,4
+1183295,4721468,Cossier,Isaac,LOSC,possible,defender,3.8
+1183295,4721469,Ngoy,Nathan,LOSC,expected,defender,4.3
+1183295,4721470,Alexsandro,Alexsandro,LOSC,expected,defender,4.6
+1183295,4721471,Gill,Orlando,LOSC,unexpected,goalkeeper,4.8
+1183295,4721472,Verdonk,Calvin,LOSC,unexpected,defender,4.2
+1183295,4721474,Diaoune,Soriba,LOSC,expected,midfielder,7.4
+1183295,4721475,Mbappé,Ethan,LOSC,expected,midfielder,7
+1183295,4721477,Perrin,Gaëtan,LOSC,unexpected,midfielder,6.8
+1183295,4721478,Bakwa,Dilane,LOSC,possible,midfielder,6.7
+1183295,4721482,Giroud,Olivier,LOSC,possible,forward,6.9
+1183295,4721483,Nyoni,Trey,LIV,expected,midfielder,11.9
+1183295,4721484,Szoboszlai,Dominik,LIV,expected,midfielder,13.1
+1183295,4721485,Kerkez,Milos,LIV,expected,defender,9.5
+1183295,4721487,Gakpo,Cody,LIV,unexpected,midfielder,13.2
+1183295,4721488,Jaros ,Vitezslav,LIV,injured,goalkeeper,10.1
+1183295,4721489,van Dijk ,Virgil,LIV,expected,defender,9.6
+1183295,4721490,Jacquet,Jérémy,LIV,unexpected,defender,9.7
+1183295,4721491,Mac Allister,Alexis,LIV,possible,midfielder,13.4
+1183295,4721492,Wirtz,Florian,LIV,expected,midfielder,13.6
+1183295,4721493,Tsimikas,Konstantinos,LIV,possible,defender,10
+1183295,4721494,Araujo,Ronald,LIV,expected,defender,10.2
+1183295,4721495,Frimpong,Jeremie,LIV,expected,defender,10.1
+1183295,4721496,Alisson,Alisson,LIV,expected,goalkeeper,10.4
+1183295,4721497,Bradley ,Conor,LIV,injured,defender,9.3
+1183295,4721498,Mamardashvili,Giorgi,LIV,unexpected,goalkeeper,10.3
+1183295,4721501,Gravenberch,Ryan,LIV,injured,midfielder,11.5
+1183295,4721502,Leoni ,Giovanni,LIV,injured,defender,9.2
+1183295,4721503,Gomez ,Joe,LIV,unexpected,defender,9.4
+1183295,4721505,Ngumoha,Rio,LIV,possible,midfielder,12.8
+1183295,4721506,Muñoz,Víctor,LIV,expected,midfielder,12.5
+1183295,4721507,Isak,Alexander,LIV,expected,forward,14.1
+1183295,4721508,Ekitiké ,Hugo,LIV,injured,forward,13.8
+1183295,4721594,Sanusi,Zaidu,FCP,expected,defender,3.5
+1183295,4721595,Varela,Alan,FCP,unexpected,midfielder,5.7
+1183295,4721596,Veiga,Gabri,FCP,expected,midfielder,6.9
+1183295,4721597,Pérez,Nehuén,FCP,unexpected,defender,3.4
+1183295,4721598,Froholdt,Victor,FCP,expected,midfielder,6.1
+1183295,4721599,Bednarek,Jan,FCP,expected,defender,3.9
+1183295,4721600,Costa,Alberto,FCP,expected,defender,3.7
+1183295,4721601,Pietuszewski,Oskar,FCP,expected,midfielder,5.8
+1183295,4721602,Hwang,In-beom,FCP,unexpected,midfielder,5.4
+1183295,4721603,Sainz,Borja,FCP,unexpected,midfielder,6.4
+1183295,4721604,Rosario,Pablo,FCP,expected,midfielder,5.9
+1183295,4721605,Moura,Francisco,FCP,unexpected,defender,3.3
+1183295,4721606,Afonso,João,FCP,unexpected,goalkeeper,4.3
+1183295,4721607,Ramos,Cláudio,FCP,unexpected,goalkeeper,4.4
+1183295,4721608,Costa ,Diogo,FCP,expected,goalkeeper,4.5
+1183295,4721609,Fernandes,Martim,FCP,unexpected,defender,3.6
+1183295,4721611,Kiwior,Jakub,FCP,expected,defender,4
+1183295,4721613,Pepê,Pepê,FCP,expected,midfielder,6.5
+1183295,4721614,Gomes,William,FCP,possible,midfielder,6.3
+1183295,4721615,Fofana,Seko,FCP,possible,midfielder,4.9
+1183295,4721616,Silva,André,FCP,possible,forward,6
+1183295,4721617,Aghehowa ,Samu,FCP,possible,forward,6.8
+1183295,4721625,Barcola,Bradley,LIV,expected,midfielder,13.7
+1183295,4721644,Smolenaars,Tijn,PSV,unexpected,goalkeeper,5.1
+1183295,4721645,Júnior,Mauro,PSV,injured,defender,4.6
+1183295,4721647,van Bommel,Ruben,PSV,expected,midfielder,7.6
+1183295,4721648,Olij,Nick,PSV,unexpected,goalkeeper,5.2
+1183295,4721650,Dest,Sergiño,PSV,expected,defender,4.9
+1183295,4721651,Geertruida,Lutsharel,PSV,expected,defender,4.5
+1183295,4721652,Obispo,Armando,PSV,expected,defender,4.7
+1183295,4721653,Sildillia,Kiliann,PSV,possible,defender,4.1
+1183295,4721654,Fernandez,Noah,PSV,possible,midfielder,6.4
+1183295,4721655,Flamingo,Ryan,PSV,unexpected,defender,4.2
+1183295,4721656,Gasiorowski,Yarek,PSV,possible,defender,4.3
+1183295,4721657,Til,Guus,PSV,expected,midfielder,8.7
+1183295,4721658,Kostic,Filip,PSV,expected,defender,4.4
+1183295,4721659,Wanner,Paul,PSV,expected,midfielder,7.5
+1183295,4721660,Sano,Kodai,PSV,expected,midfielder,7.9
+1183295,4721661,Kovar,Matej,PSV,expected,goalkeeper,5.3
+1183295,4721662,Perisic,Ivan,PSV,unexpected,midfielder,8.6
+1183295,4721663,Bajraktarevic,Esmir,PSV,unexpected,midfielder,8
+1183295,4721664,Man,Dennis,PSV,unexpected,midfielder,8.1
+1183295,4721666,Pepi,Ricardo,PSV,expected,forward,8.2
+1183295,4721667,Pléa,Alassane,PSV,injured,forward,7.2
+1183295,4721670,Mijnans,Sven,PSV,expected,midfielder,8.5
+1183295,4721700,Rüdiger,Antonio,RMA,expected,defender,5.6
+1183295,4721701,Carreras,Álvaro,RMA,unexpected,defender,5.3
+1183295,4721702,Lunin,Andriy,RMA,unexpected,goalkeeper,6.2
+1183295,4721703,Courtois,Thibaut,RMA,expected,goalkeeper,6.3
+1183295,4721704,Militão ,Éder,RMA,expected,defender,5.2
+1183295,4721705,Huijsen,Dean,RMA,possible,defender,5.4
+1183295,4721706,Asencio ,Raúl,RMA,injured,defender,5.1
+1183295,4721708,Rodrygo,Rodrygo,RMA,injured,midfielder,7.1
+1183295,4721709,Cucurella,Marc,RMA,expected,defender,6
+1183295,4721710,Konaté,Ibrahima,RMA,unexpected,defender,5.5
+1183295,4721711,Valverde ,Federico,RMA,expected,midfielder,7.7
+1183295,4721712,Alexander-Arnold,Trent,RMA,unexpected,defender,5.7
+1183295,4721713,Güler,Arda,RMA,expected,midfielder,8.3
+1183295,4721714,Camavinga,Eduardo,RMA,possible,midfielder,5.2
+1183295,4721716,Dumfries,Denzel,RMA,possible,defender,5.9
+1183295,4721717,Tchouaméni,Aurélien,RMA,expected,midfielder,5.3
+1183295,4721718,Bellingham,Jude,RMA,expected,midfielder,8.4
+1183295,4721719,Vinicius Junior,Vinicius Junior,RMA,expected,midfielder,7.9
+1183295,4721720,Pitarch ,Thiago,RMA,unexpected,midfielder,5
+1183295,4721721,Díaz,Brahim,RMA,possible,midfielder,7.8
+1183295,4721722,Silva,Bernardo,RMA,possible,midfielder,6.8
+1183295,4721723,Diomande,Yan,RMA,expected,midfielder,8.1
+1183295,4721724,Espí,Carlos,RMA,unexpected,forward,7.3
+1183295,4721725,Mbappé ,Kylian,RMA,expected,forward,9
+1183295,4721726,Endrick,Endrick,RMA,injured,forward,7.5
+1183295,4722532,Al-Dakhil,Ameen,VFB,unexpected,defender,8.6
+1183295,4722533,Mittelstädt,Maximilian,VFB,expected,defender,9
+1183295,4722534,Hendriks,Ramon,VFB,expected,defender,8.8
+1183295,4722536,Seimen ,Dennis,VFB,expected,goalkeeper,9.4
+1183295,4722537,Jeltsch,Finn,VFB,expected,defender,8.9
+1183295,4722538,Assignon ,Lorenz,VFB,unexpected,defender,8.7
+1183295,4722539,Chabot,Jeff,VFB,expected,defender,9.1
+1183295,4722541,Nartey ,Nikolas,VFB,expected,midfielder,11.2
+1183295,4722543,Führich ,Chris,VFB,expected,midfielder,12.3
+1183295,4722544,Vagnoman,Josha,VFB,expected,defender,9.3
+1183295,4722545,Sauer ,Leo,VFB,unexpected,midfielder,11.3
+1183295,4722546,Prömel,Grischa,VFB,expected,midfielder,8.7
+1183295,4722547,Karazor,Atakan,VFB,possible,midfielder,8.5
+1183295,4722548,Jaquez ,Luca,VFB,possible,defender,8.5
+1183295,4722550,El Khannouss,Bilal,VFB,expected,midfielder,12.2
+1183295,4722552,Bredlow,Fabian,VFB,unexpected,goalkeeper,9.5
+1183295,4722553,Stiller,Angelo,VFB,possible,midfielder,12.7
+1183295,4722554,Funk,Marius,VFB,unexpected,goalkeeper,9.2
+1183295,4722555,Malanga,Jarzinho,VFB,unexpected,midfielder,8.3
+1183295,4722557,Leweling,Jamie,VFB,possible,midfielder,12.6
+1183295,4722558,Tomás,Tiago,VFB,unexpected,midfielder,11.8
+1183295,4722560,Demirovic,Ermedin,VFB,expected,forward,13.3
+1183295,4722561,Undav ,Deniz,VFB,possible,forward,13
+1183295,4722563,Pejcinovic,Dzenan,VFB,unexpected,forward,11.9
+1183295,4722564,Peprah Oppong,Kojo,FEN,expected,defender,7.4
+1183295,4723768,Kalajdzic,Sasa,ASK,expected,forward,8.8
+1183295,4725122,Gimenez ,Santiago,FCP,expected,forward,6.2
+1183295,4725123,Souza,Souza,FCP,unexpected,defender,3.2
+1183295,4725124,Kadile,Junior,LEN,unexpected,midfielder,10.4
+1183295,4725127,Kjærgaard,Maurits,LOSC,possible,midfielder,3.9
+1183295,4725128,Todibo,Jean-Clair,LEN,expected,defender,6.7
+1183295,4725131,David,Jonathan,ATM,possible,forward,11.9
+1183295,4725381,Domínguez,Jorge,ATM,unexpected,defender,7.5
+1183295,4725450,Santos,Ayoni,PSV,unexpected,midfielder,7.1
+1183295,4725451,Ouaissa,Sami,PSV,injured,midfielder,7.3
+1183295,4725452,Lammers,Sam,PSV,possible,forward,7.7
+1183295,4725942,Elfadli,Daniel,ASK,expected,defender,5.9
+1183295,4725945,Elmaz,Bartuğ,FEN,unexpected,midfielder,7.1
+1183295,4725946,Sagnan,Souleymane,LEN,unexpected,defender,6.6
+1183295,4729496,Koumas,Lewis,LIV,unexpected,midfielder,12.9
+1183295,4729500,Chambers,Luke,LIV,unexpected,defender,9.1
+1183295,4731044,Mesloub,Mezian,LEN,unexpected,midfielder,11.3
+1183295,4741108,Goffi,Maxima,LOSC,expected,defender,3.7
+1183295,4741575,Kane,Nael,ASK,unexpected,midfielder,5.9
+1183295,4744687,McConnell,James,LIV,unexpected,midfielder,9.2
+1183295,4749785,Spalt,Yanik,VFB,unexpected,midfielder,8.4
+1183295,4750081,Castillo,Jorge,ATM,unexpected,midfielder,7.2
+1183295,4750082,Hueso,Romeo,ATM,unexpected,defender,7.4
+1183295,4750599,Lanssade,Zadig,LOSC,unexpected,goalkeeper,4.7
+1183295,4750600,Traoré,Yéli,LOSC,unexpected,midfielder,3.8

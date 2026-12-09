@@ -182,7 +182,7 @@
   "captains": 2,
   "transferPenalty": 4,
   "passwordProtected": false,
-  "fantasyTeamsCount": "51",
+  "fantasyTeamsCount": "206",
   "prizePoolAmount": "1840.00",
   "status": "waiting"
  },
@@ -227,149 +227,18 @@
   "hasNonBouts": "true",
   "ruleVersion": 13
  },
- "tournamentBuyins": [
-  {
-   "id": "1183295|1|BGN",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "BGN",
-   "multiplier": 1.95,
-   "buyIn": 3.86,
-   "rake": 0.62,
-   "cost": 4.48
-  },
-  {
-   "id": "1183295|1|BRL",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "BRL",
-   "multiplier": 6.52173913,
-   "buyIn": 12.91,
-   "rake": 2.09,
-   "cost": 15
-  },
-  {
-   "id": "1183295|1|CAD",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "CAD",
-   "multiplier": 1.6,
-   "buyIn": 3.17,
-   "rake": 0.51,
-   "cost": 3.68
-  },
-  {
-   "id": "1183295|1|CNY",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "CNY",
-   "multiplier": 8,
-   "buyIn": 15.84,
-   "rake": 2.56,
-   "cost": 18.4
-  },
-  {
-   "id": "1183295|1|GBP",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "GBP",
-   "multiplier": 0.86956522,
-   "buyIn": 1.72,
-   "rake": 0.28,
-   "cost": 2
-  },
-  {
-   "id": "1183295|1|GHS",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "GHS",
-   "multiplier": 12.5,
-   "buyIn": 24.75,
-   "rake": 4,
-   "cost": 28.75
-  },
-  {
-   "id": "1183295|1|IDR",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "IDR",
-   "multiplier": 19000,
-   "buyIn": 37620,
-   "rake": 6080,
-   "cost": 43700
-  },
-  {
-   "id": "1183295|1|INR",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "INR",
-   "multiplier": 115,
-   "buyIn": 227.7,
-   "rake": 36.8,
-   "cost": 264.5
-  },
-  {
-   "id": "1183295|1|KZT",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "KZT",
-   "multiplier": 635,
-   "buyIn": 1257.3,
-   "rake": 203.2,
-   "cost": 1460.5
-  },
-  {
-   "id": "1183295|1|MXN",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "MXN",
-   "multiplier": 21.5,
-   "buyIn": 42.57,
-   "rake": 6.88,
-   "cost": 49.45
-  },
-  {
-   "id": "1183295|1|PHP",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "PHP",
-   "multiplier": 65,
-   "buyIn": 128.7,
-   "rake": 20.8,
-   "cost": 149.5
-  },
-  {
-   "id": "1183295|1|USD",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "USD",
-   "multiplier": 1,
-   "buyIn": 1.98,
-   "rake": 0.32,
-   "cost": 2.3
-  },
-  {
-   "id": "1183295|1|ZMW",
-   "tournamentId": 1183295,
-   "whiteLabelId": 1,
-   "currency": "ZMW",
-   "multiplier": 27.5,
-   "buyIn": 54.45,
-   "rake": 8.8,
-   "cost": 63.25
-  }
- ],
+ "tournamentBuyins": [],
  "tournamentConnections": [
   {
    "id": "1183295|1",
    "tournamentId": 1183295,
    "whiteLabelId": 1,
    "highlightPriority": null,
-   "clientFantasyTeamsCount": 6,
-   "clientEntrantsCount": 6
+   "clientFantasyTeamsCount": 70,
+   "clientEntrantsCount": 36
   }
  ],
- "total": "51",
+ "total": "206",
  "realMatches": [
   {
    "id": 4498531,
