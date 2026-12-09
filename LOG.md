@@ -200,3 +200,6 @@
 
 ## 2026-12-08 19:15 UTC - props/pool refresh before Tue Main lock
 - Props --hours 3 (7 games, credits left 18973), pool re-pulled; re-projected 1183227, 1183262, 1183295 (not frozen); slates republished. Early Event 1183194 has no frozen projection (lock passed 17:45 UTC without a freeze in the repo).
+
+## 2026-12-09 14:35 UTC - Wed props/pool refresh
+- Props --hours 7 (9 games, credits left 18814), pool re-pulled for 1183262 and 1183295; both re-projected (not frozen); slates republished. Fallback (no props): SLV in Early, FCP in Main.
